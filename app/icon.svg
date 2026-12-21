@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#180205"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#dc1424" stroke-width="2.5"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#f5f0ec" font-family="Impact, Arial Black, sans-serif" font-size="38" letter-spacing="1">S</text>
+  <circle cx="49" cy="15" r="4" fill="#ff293b"/>
+</svg>
