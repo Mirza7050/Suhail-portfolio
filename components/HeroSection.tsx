@@ -76,7 +76,7 @@ export function HeroSection() {
             data-build="wipe"
             data-build-priority="10"
             data-build-label="BACKDROP"
-            className="font-display-cinema text-gloss-crimson block whitespace-nowrap text-center text-[clamp(5.2rem,23.5vw,11.5rem)] leading-[0.82] tracking-[0.015em] md:text-[clamp(10.5rem,21.5vw,22rem)]"
+            className="font-display-cinema text-black-glass block whitespace-nowrap text-center text-[clamp(5.2rem,23.5vw,11.5rem)] leading-[0.82] tracking-[0.015em] md:text-[clamp(10.5rem,21.5vw,22rem)]"
           >
             {hero.backdropWord}
           </span>

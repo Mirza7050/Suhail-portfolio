@@ -188,7 +188,7 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Glossy crimson giant backdrop wordmark ("PORTFOLIO") */
+/* Glossy crimson giant backdrop wordmark (used on Contact accent) */
 .text-gloss-crimson {
   background: linear-gradient(
     180deg,
@@ -201,6 +201,32 @@ body {
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 16px 48px rgba(255, 36, 58, 0.34));
+}
+
+/* Smoked black liquid glass wordmark ("PORTFOLIO") */
+.text-black-glass {
+  background: linear-gradient(
+    176deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(64, 30, 38, 0.68) 18%,
+    rgba(12, 4, 7, 0.88) 44%,
+    rgba(5, 2, 3, 0.92) 60%,
+    rgba(62, 18, 28, 0.72) 84%,
+    rgba(255, 175, 188, 0.28) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.24);
+  filter:
+    drop-shadow(0 20px 44px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 32px rgba(255, 58, 79, 0.24));
+}
+
+@media (max-width: 767px) {
+  .text-black-glass {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+  }
 }
 
 /* Subtle glossy white-to-blush sheen on headings */
@@ -430,8 +456,8 @@ html.build-active [data-build="type"][data-build-state="revealing"]::after {
 html.build-active [data-build="pop"][data-build-state="revealing"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.build-active [data-build="wipe"][data-build-state="revealing"] {

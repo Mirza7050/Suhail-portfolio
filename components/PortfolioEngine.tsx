@@ -492,7 +492,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
           metaMap.forEach((meta) => {
             if (meta.state !== "pending") return;
             const rect = meta.el.getBoundingClientRect();
-            if (rect.bottom < -160) {
+            if (rect.bottom < -320) {
               finalizeElement(meta);
             } else if (rect.top < window.innerHeight + 90 && rect.bottom > -90) {
               enqueueIfNeeded(meta);
@@ -507,7 +507,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
             continue;
           }
           const rect = item.el.getBoundingClientRect();
-          if (rect.bottom < -180) {
+          if (rect.bottom < -320) {
             finalizeElement(item);
             queue.splice(i, 1);
           }
@@ -584,13 +584,13 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
               const rect = nextMeta.el.getBoundingClientRect();
               const dist = Math.hypot(rect.left - cursor.x, rect.top - cursor.y);
               const isPhone = window.innerWidth < 768;
-              cursor.duration = Math.min(isPhone ? 210 : 320, Math.max(120, dist * 0.34));
+              cursor.duration = Math.min(isPhone ? 460 : 680, Math.max(280, dist * 0.85));
             }
           }
 
           if (!cursor.busy || !cursor.target) {
             cursor.idleTime += dt;
-            if (cursorEl && cursor.idleTime > 420) {
+            if (cursorEl && cursor.idleTime > 850) {
               cursorEl.style.opacity = "0";
             }
             if (wireEl) wireEl.style.opacity = "0";
@@ -627,7 +627,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
               cursor.phase = "drag";
               cursor.elapsed = 0;
               const isPhone = window.innerWidth < 768;
-              cursor.duration = isPhone ? 150 : meta.mode === "pop" ? 180 : meta.mode === "wipe" ? 200 : 170;
+              cursor.duration = isPhone ? 360 : meta.mode === "pop" ? 440 : meta.mode === "wipe" ? 480 : 420;
             }
           } else if (cursor.phase === "drag") {
             const eased = easeOutCubic(rawT);
@@ -658,14 +658,14 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
 
               if (meta.mode === "type") {
                 const charCount = (meta.originalText ?? meta.el.textContent ?? "").length;
-                cursor.duration = Math.min(380, Math.max(170, charCount * 20));
+                cursor.duration = Math.min(920, Math.max(420, charCount * 46));
                 if (meta.canSliceText) {
                   meta.el.textContent = "";
                 }
               } else if (meta.mode === "wipe") {
-                cursor.duration = 260;
+                cursor.duration = 620;
               } else {
-                cursor.duration = 160;
+                cursor.duration = 400;
               }
             }
           } else if (cursor.phase === "reveal") {
