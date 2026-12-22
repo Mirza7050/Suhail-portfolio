@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Film } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { SITE_CONTENT } from "@/lib/content";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface RenderLoaderProps {
   onComplete: () => void;
@@ -10,16 +10,48 @@ interface RenderLoaderProps {
 }
 
 const TOTAL_FRAMES = 120;
+const EXIT_DURATION_MS = 620;
 
 export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
   const [progress, setProgress] = useState(reducedMotion ? 100 : 0);
   const [exiting, setExiting] = useState(false);
+  const [flyTransform, setFlyTransform] = useState<string | null>(null);
+  const logoRef = useRef<HTMLDivElement | null>(null);
+  const exitStartedRef = useRef(false);
+
+  const beginExit = useCallback(() => {
+    if (exitStartedRef.current) return;
+    exitStartedRef.current = true;
+
+    // Measure exact flight vector from centered loader logo -> navbar logo slot
+    const sourceEl = logoRef.current;
+    const targetEl = document.getElementById("navbar-brand-logo");
+    if (!reducedMotion && sourceEl && targetEl) {
+      const src = sourceEl.getBoundingClientRect();
+      const dst = targetEl.getBoundingClientRect();
+      if (src.width > 0 && dst.width > 0) {
+        const srcCx = src.left + src.width / 2;
+        const srcCy = src.top + src.height / 2;
+        const dstCx = dst.left + dst.width / 2;
+        const dstCy = dst.top + dst.height / 2;
+        const dx = dstCx - srcCx;
+        const dy = dstCy - srcCy;
+        const scale = dst.width / src.width;
+        setFlyTransform(
+          `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
+        );
+      }
+    }
+
+    setExiting(true);
+    window.setTimeout(() => {
+      onComplete();
+    }, reducedMotion ? 120 : EXIT_DURATION_MS);
+  }, [onComplete, reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) {
-      const id = window.setTimeout(() => {
-        onComplete();
-      }, 120);
+      const id = window.setTimeout(onComplete, 120);
       return () => window.clearTimeout(id);
     }
 
@@ -28,6 +60,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     const start = performance.now();
 
     const tick = (now: number) => {
+      if (exitStartedRef.current) return;
       const raw = Math.min(1, (now - start) / duration);
       // Slight stepped easing reminiscent of a video render queue
       const eased =
@@ -42,16 +75,13 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
       if (raw < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setExiting(true);
-        window.setTimeout(() => {
-          onComplete();
-        }, 420);
+        beginExit();
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [onComplete, reducedMotion]);
+  }, [beginExit, onComplete, reducedMotion]);
 
   const currentFrame = String(
     Math.min(TOTAL_FRAMES, Math.max(1, Math.round((progress / 100) * TOTAL_FRAMES)))
@@ -59,33 +89,70 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
 
   const handleSkip = () => {
     setProgress(100);
-    setExiting(true);
-    window.setTimeout(onComplete, 180);
+    beginExit();
   };
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0d0204] px-6 transition-all duration-500 ${
-        exiting ? "pointer-events-none opacity-0 scale-[1.03]" : "opacity-100 scale-100"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 ${
+        exiting ? "pointer-events-none" : ""
       }`}
       role="status"
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      {/* Subtle crimson radial bloom */}
+      {/* Background fades out while logo flies smoothly to the navbar slot */}
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(168, 10, 22, 0.24) 0%, rgba(13, 2, 4, 0) 62%)",
-        }}
-      />
+        className={`absolute inset-0 bg-[#0d0204] transition-opacity duration-500 ${
+          exiting ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        {/* Subtle crimson radial bloom */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(168, 10, 22, 0.24) 0%, rgba(13, 2, 4, 0) 62%)",
+          }}
+        />
+      </div>
 
-      <div className="liquid-glass-pill relative z-10 w-full max-w-md rounded-3xl p-5 sm:p-6">
+      {/* Big logo centered above the card — shrinks & flies into navbar logo spot on finish */}
+      <div
+        ref={logoRef}
+        className="relative z-20 mb-6 flex items-center justify-center will-change-transform"
+        style={{
+          transform: exiting && flyTransform ? flyTransform : undefined,
+          transition: exiting
+            ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease"
+            : undefined,
+          opacity: exiting && !flyTransform ? 0 : 1,
+        }}
+      >
+        <div className={exiting ? "" : "logo-pulse"}>
+          <BrandLogo
+            className="h-[72px] w-[72px] sm:h-[88px] sm:w-[88px]"
+            borderWidth={3}
+            hoverScale={false}
+          />
+        </div>
+      </div>
+
+      {/* Render card */}
+      <div
+        className={`liquid-glass-pill relative z-10 w-full max-w-md rounded-3xl p-5 transition-all duration-400 sm:p-6 ${
+          exiting ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"
+        }`}
+      >
         {/* Top bar */}
         <div className="mb-4 flex items-center justify-between border-b border-[#f5f0ec]/10 pb-3">
           <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#f5f0ec]/80 sm:text-[11px]">
-            <Film className="h-3.5 w-3.5 text-[#ff293b]" />
+            <BrandLogo
+              className="h-5 w-5"
+              borderWidth={2}
+              hoverScale={false}
+              alt=""
+            />
             <span>
               {progress >= 100 ? SITE_CONTENT.loader.readyLabel : SITE_CONTENT.loader.statusLabel}
             </span>

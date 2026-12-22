@@ -32,6 +32,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: SITE_CONTENT.meta.title,
   description: SITE_CONTENT.meta.description,
+  icons: {
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    shortcut: ["/icon.png"],
+    apple: [{ url: "/icon.png", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -51,6 +56,9 @@ export default function RootLayout({
       className={`${anton.variable} ${kaushanScript.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preload" as="image" href="/logo.png" />
+      </head>
       <body className="antialiased selection:bg-[#e81b31] selection:text-[#f8f3f0]">
         {children}
       </body>

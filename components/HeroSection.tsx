@@ -7,7 +7,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-16 sm:pt-20"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-[58px] sm:pt-[66px]"
     >
       {/* Layer 0: Full-bleed glossy crimson backdrop */}
       <img
@@ -23,26 +23,18 @@ export function HeroSection() {
         className="hero-gloss-sweep pointer-events-none absolute inset-0"
       />
 
-      {/* Subtle dark stage framing so giant crimson wordmark & portrait pop */}
+      {/* Subtle dark stage framing so giant wordmark & portrait pop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 60% at 50% 48%, rgba(255,46,66,0.22) 0%, rgba(45,4,10,0.28) 54%, rgba(14,2,5,0.82) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(20,3,7,0) 0%, rgba(20,3,7,0.75) 100%)",
+            "radial-gradient(ellipse 68% 60% at 50% 48%, rgba(255,46,66,0.26) 0%, rgba(45,4,10,0.28) 54%, rgba(14,2,5,0.82) 100%)",
         }}
       />
 
       {/* Top micro-strip inside hero */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 pt-2 sm:px-10 md:pt-4 lg:px-14">
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 pt-2.5 sm:px-10 md:pt-4 lg:px-14">
         <p
           data-build="wipe"
           data-build-priority="9"
@@ -65,32 +57,40 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Main layered poster stage: GIANT "PORTFOLIO" behind centered Suhail */}
+      {/* Main layered poster stage: GIANT smoked black glass "PORTFOLIO" behind centered Suhail */}
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end md:justify-center">
         {/* Layer 10: GIANT edge-to-edge "PORTFOLIO" behind portrait */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[6%] z-10 flex items-center justify-center overflow-hidden px-1 select-none sm:top-[10%] md:inset-y-0 md:top-0 md:-translate-y-[5%]"
+          className="pointer-events-none absolute inset-x-0 top-[9%] z-10 flex items-center justify-center overflow-hidden px-1 select-none sm:top-[12%] md:inset-y-0 md:top-0 md:-translate-y-[4%]"
         >
           <span
             data-build="wipe"
             data-build-priority="10"
             data-build-label="BACKDROP"
-            className="font-display-cinema text-black-glass block whitespace-nowrap text-center text-[clamp(5.2rem,23.5vw,11.5rem)] leading-[0.82] tracking-[0.015em] md:text-[clamp(10.5rem,21.5vw,22rem)]"
+            className="font-display-cinema text-black-glass block whitespace-nowrap text-center text-[clamp(5rem,23vw,11rem)] leading-[0.82] tracking-[0.015em] md:text-[clamp(10rem,21.5vw,21.5rem)]"
           >
             {hero.backdropWord}
           </span>
         </div>
 
-        {/* Layer 20: Larger Centered Portrait standing boldly in front of "PORTFOLIO" */}
-        <div className="pointer-events-none relative z-20 -mb-20 flex w-full items-end justify-center sm:-mb-24 md:absolute md:inset-x-0 md:bottom-0 md:mb-0 md:translate-y-[9%]">
-          {/* Soft crimson backlight halo strictly behind cutout */}
+        {/* Layer 20: Red-rim-lit centered portrait with seamless studio glow (zero box/border artifacts) */}
+        <div className="pointer-events-none relative z-20 mb-2 flex w-full items-end justify-center md:absolute md:inset-x-0 md:bottom-0 md:mb-0">
+          {/* Matched dual crimson studio backlight behind hair & right rim-lit side */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-[88%] w-[86%] -translate-x-1/2 -translate-y-[44%] rounded-full blur-3xl md:w-[50%]"
+            className="pointer-events-none absolute top-[46%] left-1/2 h-[82%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:h-[88%] md:w-[44%]"
             style={{
               background:
-                "radial-gradient(circle, rgba(255, 58, 79, 0.5) 0%, rgba(180, 12, 32, 0.28) 46%, rgba(14, 2, 5, 0) 76%)",
+                "radial-gradient(circle at 58% 36%, rgba(255, 58, 79, 0.62) 0%, rgba(210, 16, 40, 0.34) 44%, rgba(14, 2, 5, 0) 76%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-[28%] left-[55%] h-[42%] w-[46%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl md:h-[44%] md:w-[24%]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(255, 86, 102, 0.5) 0%, rgba(255, 36, 58, 0) 72%)",
             }}
           />
 
@@ -98,30 +98,40 @@ export function HeroSection() {
             data-build="pop"
             data-build-priority="9"
             data-build-label="PORTRAIT"
-            className="relative z-20 w-[94%] max-w-[375px] sm:max-w-[470px] md:w-auto md:max-w-none"
+            className="relative z-20 flex items-end justify-center"
           >
             <img
               src={hero.portraitSrc}
               alt={hero.portraitAlt}
-              className="block h-auto w-full select-none object-contain object-bottom drop-shadow-[0_26px_60px_rgba(0,0,0,0.72)] md:h-[98vh] md:max-h-[960px] md:w-auto lg:h-[104vh] lg:max-h-[1040px]"
+              className="block h-[49svh] max-h-[430px] min-h-[290px] w-auto select-none object-contain object-bottom md:h-[calc(100svh-84px)] md:max-h-[820px]"
               style={{
-                maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+                maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
               }}
               draggable={false}
             />
           </div>
         </div>
 
+        {/* Seamless bottom stage vignette blending lower hero edge into page background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-25 h-24 md:h-28"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(20,3,7,0) 0%, rgba(20,3,7,0.58) 65%, rgba(20,3,7,0.92) 100%)",
+          }}
+        />
+
         {/* Layer 30: Editorial mixed typography (left) + Floating Glass Highlights (right) */}
-        <div className="relative z-30 flex w-full flex-col justify-end px-5 pb-24 sm:px-10 md:pointer-events-none md:min-h-[74vh] md:flex-row md:items-center md:justify-between md:pb-16 lg:px-14">
+        <div className="relative z-30 flex w-full flex-col justify-end px-5 pb-[82px] sm:px-10 md:pointer-events-none md:min-h-[calc(100svh-120px)] md:flex-row md:items-center md:justify-between md:pb-16 lg:px-14">
           {/* Left editorial block */}
           <div className="pointer-events-auto max-w-[360px] md:max-w-[390px] lg:max-w-[430px]">
             <p
               data-build="wipe"
               data-build-priority="9"
               data-build-label="SCRIPT"
-              className="font-script-accent mb-1 -rotate-2 text-[2.1rem] text-[#ffffff] drop-shadow-[0_6px_24px_rgba(0,0,0,0.55)] sm:text-[2.7rem] md:text-[3.4rem]"
+              className="font-script-accent mb-0.5 -rotate-2 text-[2rem] text-[#ffffff] drop-shadow-[0_6px_24px_rgba(0,0,0,0.55)] sm:text-[2.6rem] md:mb-1 md:text-[3.4rem]"
             >
               {hero.greeting}
             </p>
@@ -130,7 +140,7 @@ export function HeroSection() {
               data-build="type"
               data-build-priority="10"
               data-build-label="TITLE"
-              className="font-display-cinema text-gloss-white mt-0.5 text-[clamp(2.55rem,11.2vw,4.35rem)] leading-[0.88] drop-shadow-[0_10px_28px_rgba(0,0,0,0.58)] md:text-[clamp(2.85rem,4.1vw,4.3rem)]"
+              className="font-display-cinema text-gloss-white mt-0.5 text-[clamp(2.45rem,11vw,4.3rem)] leading-[0.88] drop-shadow-[0_10px_28px_rgba(0,0,0,0.58)] md:text-[clamp(2.85rem,4.1vw,4.3rem)]"
             >
               {hero.name}
             </h1>
@@ -139,7 +149,7 @@ export function HeroSection() {
               data-build="wipe"
               data-build-priority="8"
               data-build-label="ROLE"
-              className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5b6c] sm:text-xs md:mt-2.5"
+              className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ff5b6c] sm:text-xs md:mt-2.5"
             >
               {hero.role}
             </p>
@@ -149,7 +159,7 @@ export function HeroSection() {
               data-build="pop"
               data-build-priority="7"
               data-build-label="ACTIONS"
-              className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-6"
+              className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-6"
             >
               <a
                 href={hero.primaryCta.href}
@@ -168,7 +178,7 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Location line mirroring reference photo */}
+            {/* Location line */}
             <div
               data-build="pop"
               data-build-priority="5"

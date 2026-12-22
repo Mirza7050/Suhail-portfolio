@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { SITE_CONTENT } from "@/lib/content";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface TopTimelineProps {
   timecodeRef: React.RefObject<HTMLSpanElement | null>;
@@ -28,27 +29,33 @@ export function TopTimeline({
 
   return (
     <header className="fixed top-0 right-0 left-0 z-45 border-b border-white/16 bg-gradient-to-b from-white/[0.10] via-[#2b050d]/60 to-[#180307]/68 shadow-[inset_0_-1px_0_rgba(255,255,255,0.08),0_10px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-180">
-      <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-14 sm:px-8">
-        {/* Brand */}
+      <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-14 sm:gap-3 sm:px-8">
+        {/* Brand clickable group: logo + name + REEL // 26 aligned on one line */}
         <a
           href="#top"
-          className="flex shrink-0 items-center gap-2 whitespace-nowrap transition-opacity hover:opacity-85"
+          className="group flex shrink-0 items-center gap-[10px] whitespace-nowrap transition-opacity hover:opacity-90"
         >
-          <span className="rec-dot h-2 w-2 rounded-full bg-[#ff3a4f] shadow-[0_0_10px_#ff3a4f]" />
-          <span className="font-display-cinema text-sm tracking-[0.05em] text-[#f8f3f0] sm:text-lg">
-            {SITE_CONTENT.meta.brand}
-          </span>
-          <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[#d6c8c3]/75 lg:inline">
-            {SITE_CONTENT.meta.brandTag}
+          <BrandLogo
+            id="navbar-brand-logo"
+            className="h-[34px] w-[34px] sm:h-10 sm:w-10"
+            borderWidth={3}
+          />
+          <span className="flex items-baseline gap-2.5">
+            <span className="font-display-cinema text-[13px] leading-none tracking-[0.05em] text-[#f8f3f0] sm:text-lg">
+              {SITE_CONTENT.meta.brand}
+            </span>
+            <span className="hidden font-mono text-[10px] leading-none tracking-[0.2em] text-[#d6c8c3]/75 lg:inline">
+              {SITE_CONTENT.meta.brandTag}
+            </span>
           </span>
         </a>
 
         {/* Live Timecode Counter — mutated directly inside rAF loop */}
         <div
-          className="flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-3 py-1 font-mono text-[11px] tabular-nums tracking-[0.12em] text-[#f8f3f0] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] sm:px-3.5 sm:text-xs"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.08] px-2.5 py-1 font-mono text-[10px] tabular-nums tracking-[0.08em] text-[#f8f3f0] shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] sm:gap-2 sm:px-3.5 sm:text-xs sm:tracking-[0.12em]"
           aria-label="Scroll timeline timecode"
         >
-          <span className="text-[9px] font-semibold tracking-[0.18em] text-[#ff475a] sm:text-[10px]">
+          <span className="text-[9px] font-semibold tracking-[0.16em] text-[#ff475a] sm:text-[10px] sm:tracking-[0.18em]">
             TC
           </span>
           <span ref={timecodeRef}>00:00:00:00</span>
@@ -70,7 +77,7 @@ export function TopTimeline({
         {/* Compact mobile contact jump */}
         <a
           href="#contact"
-          className="rounded-full border border-white/25 bg-[#e81b31]/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f8f3f0] shadow-[inset_0_1px_0_rgba(255,255,255,0.32)] transition-colors hover:bg-[#e81b31]/55 md:hidden"
+          className="shrink-0 rounded-full border border-white/25 bg-[#e81b31]/35 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#f8f3f0] shadow-[inset_0_1px_0_rgba(255,255,255,0.32)] transition-colors hover:bg-[#e81b31]/55 md:hidden"
         >
           Contact
         </a>

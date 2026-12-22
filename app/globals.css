@@ -485,6 +485,15 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
   animation: rec-pulse 1.5s ease-in-out infinite;
 }
 
+@keyframes logo-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.logo-pulse {
+  animation: logo-pulse 2s ease-in-out infinite;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
@@ -511,6 +520,7 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
   }
 
   .rec-dot,
+  .logo-pulse,
   .liquid-orb,
   .hero-gloss-sweep {
     animation: none !important;
