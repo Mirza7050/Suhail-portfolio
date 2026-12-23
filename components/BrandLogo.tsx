@@ -13,8 +13,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Reusable circular brand logo using untouched /public/logo.png
- * with solid black outline + outer crimson ring & glow.
+ * Reusable circular brand logo using /public/logo.png
+ * with solid black outline + outer Teal Ocean cyan ring & glow.
  */
 export function BrandLogo({
   className = "h-10 w-10",
@@ -25,14 +25,14 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const style: CSSProperties = {
     border: `${borderWidth}px solid #000`,
-    boxShadow: "0 0 0 2px #e11d2e, 0 0 16px rgba(225,29,46,0.55)",
+    boxShadow: "0 0 0 2px #2ED4C7, 0 0 18px rgba(46,212,199,0.58)",
   };
 
   return (
     <span
       id={id}
       style={style}
-      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-black ${
+      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-[#062C30] ${
         hoverScale ? "transition-transform duration-200 ease-out hover:scale-[1.08]" : ""
       } ${className}`}
     >

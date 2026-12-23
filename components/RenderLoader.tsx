@@ -23,7 +23,6 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     if (exitStartedRef.current) return;
     exitStartedRef.current = true;
 
-    // Measure exact flight vector from centered loader logo -> navbar logo slot
     const sourceEl = logoRef.current;
     const targetEl = document.getElementById("navbar-brand-logo");
     if (!reducedMotion && sourceEl && targetEl) {
@@ -56,13 +55,12 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     }
 
     let rafId = 0;
-    const duration = 1280; // Crisp render feel without dragging
+    const duration = 1280;
     const start = performance.now();
 
     const tick = (now: number) => {
       if (exitStartedRef.current) return;
       const raw = Math.min(1, (now - start) / duration);
-      // Slight stepped easing reminiscent of a video render queue
       const eased =
         raw < 0.35
           ? raw * 1.15
@@ -103,16 +101,15 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     >
       {/* Background fades out while logo flies smoothly to the navbar slot */}
       <div
-        className={`absolute inset-0 bg-[#0d0204] transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-[#041d20] transition-opacity duration-500 ${
           exiting ? "opacity-0" : "opacity-100"
         }`}
       >
-        {/* Subtle crimson radial bloom */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(168, 10, 22, 0.24) 0%, rgba(13, 2, 4, 0) 62%)",
+              "radial-gradient(circle at 50% 50%, rgba(15, 163, 168, 0.28) 0%, rgba(4, 29, 32, 0) 62%)",
           }}
         />
       </div>
@@ -145,8 +142,8 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
         }`}
       >
         {/* Top bar */}
-        <div className="mb-4 flex items-center justify-between border-b border-[#f5f0ec]/10 pb-3">
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#f5f0ec]/80 sm:text-[11px]">
+        <div className="mb-4 flex items-center justify-between border-b border-[#D9FAF6]/12 pb-3">
+          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#D9FAF6]/85 sm:text-[11px]">
             <BrandLogo
               className="h-5 w-5"
               borderWidth={2}
@@ -157,46 +154,45 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
               {progress >= 100 ? SITE_CONTENT.loader.readyLabel : SITE_CONTENT.loader.statusLabel}
             </span>
           </div>
-          <span className="font-mono text-[10px] text-[#f5f0ec]/60">
+          <span className="font-mono text-[10px] text-[#bceae5]/70">
             {currentFrame} / {String(TOTAL_FRAMES).padStart(4, "0")}
           </span>
         </div>
 
         {/* File name & percentage */}
         <div className="mb-2.5 flex items-baseline justify-between gap-3">
-          <p className="truncate font-mono text-xs text-[#f5f0ec] sm:text-sm">
+          <p className="truncate font-mono text-xs text-[#f0fdfb] sm:text-sm">
             {SITE_CONTENT.loader.filename}
           </p>
-          <span className="shrink-0 font-display-cinema text-3xl text-[#f5f0ec] sm:text-4xl">
+          <span className="shrink-0 font-display-cinema text-xl font-black text-[#f0fdfb] sm:text-2xl">
             {progress}%
           </span>
         </div>
 
         {/* Render bar track */}
-        <div className="relative h-2.5 w-full overflow-hidden border border-[#f5f0ec]/15 bg-[#090102]">
+        <div className="relative h-2.5 w-full overflow-hidden rounded-full border border-[#D9FAF6]/16 bg-[#03181b]">
           <div
-            className="h-full transition-[width] duration-75"
+            className="h-full rounded-full transition-[width] duration-75"
             style={{
               width: `${progress}%`,
               background:
-                "linear-gradient(90deg, #5e050d 0%, #c81020 58%, #ff3b4c 100%)",
-              boxShadow: "0 0 18px rgba(255, 41, 59, 0.55)",
+                "linear-gradient(90deg, #0B6B6E 0%, #0FA3A8 48%, #2ED4C7 82%, #82ECE4 100%)",
+              boxShadow: "0 0 18px rgba(46, 212, 199, 0.58)",
             }}
           />
-          {/* Tiny playhead marker */}
           <div
-            className="absolute top-0 bottom-0 w-[2px] bg-[#f5f0ec]"
+            className="absolute top-0 bottom-0 w-[2px] bg-[#D9FAF6]"
             style={{ left: `calc(${progress}% - 1px)` }}
           />
         </div>
 
         {/* Spec strip + skip */}
-        <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.12em] text-[#c9bbb5]/70">
+        <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.12em] text-[#bceae5]/75">
           <span className="truncate">{SITE_CONTENT.loader.spec}</span>
           <button
             type="button"
             onClick={handleSkip}
-            className="shrink-0 text-[#f5f0ec]/70 underline-offset-4 transition-colors hover:text-[#ff293b] hover:underline"
+            className="shrink-0 text-[#f0fdfb]/80 underline-offset-4 transition-colors hover:text-[#2ED4C7] hover:underline"
           >
             {SITE_CONTENT.loader.skipLabel}
           </button>

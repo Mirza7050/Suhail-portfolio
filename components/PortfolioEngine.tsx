@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RenderLoader } from "@/components/RenderLoader";
 import { TopTimeline } from "@/components/TopTimeline";
-import { BottomDock } from "@/components/BottomDock";
 
 type BuildMode = "type" | "pop" | "wipe";
 type CursorPhase = "fly" | "drag" | "reveal";
@@ -15,12 +14,12 @@ interface CursorPersona {
 }
 
 const PERSONAS: CursorPersona[] = [
-  { name: "SELECT", color: "#ff293b", glow: "rgba(255,41,59,0.45)" },
-  { name: "CUT", color: "#f5f0ec", glow: "rgba(245,240,236,0.35)" },
-  { name: "TYPE", color: "#f2c97d", glow: "rgba(242,201,125,0.4)" },
-  { name: "MASK", color: "#ff6b78", glow: "rgba(255,107,120,0.4)" },
-  { name: "GRADE", color: "#e5a07a", glow: "rgba(229,160,122,0.4)" },
-  { name: "TRIM", color: "#d6d1ff", glow: "rgba(214,209,255,0.35)" },
+  { name: "SELECT", color: "#2ED4C7", glow: "rgba(46,212,199,0.5)" },
+  { name: "CUT", color: "#D9FAF6", glow: "rgba(217,250,246,0.42)" },
+  { name: "TYPE", color: "#f2c97d", glow: "rgba(242,201,125,0.42)" },
+  { name: "MASK", color: "#82ECE4", glow: "rgba(130,236,228,0.45)" },
+  { name: "GRADE", color: "#0FA3A8", glow: "rgba(15,163,168,0.5)" },
+  { name: "TRIM", color: "#b6e6ff", glow: "rgba(182,230,255,0.4)" },
 ];
 
 interface ElementMeta {
@@ -59,17 +58,6 @@ function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function formatTimecode(ratio: number): string {
-  // Maps 0..1 page scroll to a fictional 01:00:00 (60s) master reel at 24fps
-  const totalFrames = Math.round(Math.min(1, Math.max(0, ratio)) * 60 * 24);
-  const frames = totalFrames % 24;
-  const totalSeconds = Math.floor(totalFrames / 24);
-  const seconds = totalSeconds % 60;
-  const minutes = Math.floor(totalSeconds / 60);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `00:${pad(minutes)}:${pad(seconds)}:${pad(frames)}`;
-}
-
 function findBuildParent(el: HTMLElement): HTMLElement | null {
   let node = el.parentElement;
   while (node) {
@@ -89,7 +77,6 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
   const [activeCursorCount, setActiveCursorCount] = useState(0);
 
   // Direct DOM refs updated inside the single requestAnimationFrame loop (zero React churn)
-  const timecodeRef = useRef<HTMLSpanElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const playheadRef = useRef<HTMLDivElement | null>(null);
   const cursorElsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -458,9 +445,6 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
       const maxScroll = Math.max(1, docHeight - winHeight);
       const scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-      if (timecodeRef.current) {
-        timecodeRef.current.textContent = formatTimecode(scrollRatio);
-      }
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${scrollRatio})`;
       }
@@ -847,15 +831,14 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
       <div className="cinema-vignette" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
 
-      {/* Top NLE timecode + interactive timeline scrubber */}
+      {/* Top NLE interactive timeline scrubber */}
       <TopTimeline
-        timecodeRef={timecodeRef}
         progressBarRef={progressBarRef}
         playheadRef={playheadRef}
       />
 
       {/* Page content */}
-      <main id="top" className="relative z-10 pb-24">
+      <main id="top" className="relative z-10 pb-6">
         {children}
       </main>
 
@@ -871,25 +854,25 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
               className="fixed top-0 left-0 opacity-0"
               style={{
                 border: `1px dashed ${persona.color}`,
-                backgroundColor: "rgba(18, 2, 5, 0.14)",
+                backgroundColor: "rgba(6, 44, 48, 0.2)",
                 boxShadow: `0 0 18px ${persona.glow}`,
               }}
             >
               {/* Four corner anchor handles */}
               <span
-                className="absolute -top-1 -left-1 h-2 w-2 bg-[#f5f0ec]"
+                className="absolute -top-1 -left-1 h-2 w-2 bg-[#f0fdfb]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -top-1 -right-1 h-2 w-2 bg-[#f5f0ec]"
+                className="absolute -top-1 -right-1 h-2 w-2 bg-[#f0fdfb]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#f5f0ec]"
+                className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#f0fdfb]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -right-1 -bottom-1 h-2 w-2 bg-[#f5f0ec]"
+                className="absolute -right-1 -bottom-1 h-2 w-2 bg-[#f0fdfb]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               {/* Dimension readout tag */}
@@ -897,14 +880,14 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
                 ref={(el) => {
                   wireSizeElsRef.current[i] = el;
                 }}
-                className="absolute -top-5 left-0 px-1 py-0.5 font-mono text-[9px] font-medium leading-none tracking-[0.06em] text-[#0e0204]"
+                className="absolute -top-5 left-0 px-1 py-0.5 font-mono text-[9px] font-medium leading-none tracking-[0.06em] text-[#041d20]"
                 style={{ backgroundColor: persona.color }}
               >
                 0×0
               </span>
             </div>
 
-            {/* Leading crimson scanline for wipe reveals */}
+            {/* Leading scanline for wipe reveals */}
             <div
               ref={(el) => {
                 wipeLineElsRef.current[i] = el;
@@ -935,13 +918,13 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
                 <path
                   d="M1 1L14.5 10.5L8.2 11.8L5.2 18.2L1 1Z"
                   fill={persona.color}
-                  stroke="#0e0204"
+                  stroke="#041d20"
                   strokeWidth="1.25"
                   strokeLinejoin="round"
                 />
               </svg>
               <span
-                className="mt-3 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none tracking-[0.12em] text-[#0e0204] shadow-md"
+                className="mt-3 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none tracking-[0.12em] text-[#041d20] shadow-md"
                 style={{ backgroundColor: persona.color }}
               >
                 {persona.name}
@@ -950,19 +933,6 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
           </div>
         ))}
       </div>
-
-      {/* Floating bottom dock */}
-      <BottomDock
-        touring={touring}
-        animationsEnabled={animationsEnabled}
-        paused={paused}
-        activeCursorCount={activeCursorCount}
-        maxCursors={maxCursors}
-        onToggleTour={handleToggleTour}
-        onToggleAnimations={handleToggleAnimations}
-        onTogglePause={handleTogglePause}
-        onReplay={handleReplay}
-      />
     </>
   );
 }

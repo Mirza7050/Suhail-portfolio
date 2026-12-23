@@ -56,40 +56,10 @@ export interface TestimonialItem {
   clientRole: string;
 }
 
-const WORK_ITEMS: WorkItem[] = [
+const LONG_VIDEO_ITEMS: WorkItem[] = [
   {
-    id: "clip-01",
-    clipCode: "CL_01",
-    timecode: "00:00:12:04",
-    category: "Reels",
-    aspect: "9:16",
-    title: "[TITLE]",
-    client: "[CLIENT]",
-    role: "[ROLE]",
-    duration: "[DUR]",
-    video: {
-      type: "mp4",
-      src: "",
-    },
-  },
-  {
-    id: "clip-02",
-    clipCode: "CL_02",
-    timecode: "00:00:28:19",
-    category: "Reels",
-    aspect: "9:16",
-    title: "[TITLE]",
-    client: "[CLIENT]",
-    role: "[ROLE]",
-    duration: "[DUR]",
-    video: {
-      type: "youtube",
-      src: "",
-    },
-  },
-  {
-    id: "clip-03",
-    clipCode: "CL_03",
+    id: "long-01",
+    clipCode: "LV_01",
     timecode: "00:01:04:08",
     category: "YouTube",
     aspect: "16:9",
@@ -97,55 +67,142 @@ const WORK_ITEMS: WorkItem[] = [
     client: "[CLIENT]",
     role: "[ROLE]",
     duration: "[DUR]",
-    video: {
-      type: "youtube",
-      src: "",
-    },
+    video: { type: "youtube", src: "" },
   },
   {
-    id: "clip-04",
-    clipCode: "CL_04",
-    timecode: "00:01:47:15",
+    id: "long-02",
+    clipCode: "LV_02",
+    timecode: "00:02:18:02",
     category: "YouTube",
     aspect: "16:9",
     title: "[TITLE]",
     client: "[CLIENT]",
     role: "[ROLE]",
     duration: "[DUR]",
-    video: {
-      type: "drive",
-      src: "",
-    },
+    video: { type: "youtube", src: "" },
   },
   {
-    id: "clip-05",
-    clipCode: "CL_05",
-    timecode: "00:02:18:02",
+    id: "long-03",
+    clipCode: "LV_03",
+    timecode: "00:04:12:15",
+    category: "YouTube",
+    aspect: "16:9",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "drive", src: "" },
+  },
+  {
+    id: "long-04",
+    clipCode: "LV_04",
+    timecode: "00:06:08:21",
     category: "Ads",
     aspect: "16:9",
     title: "[TITLE]",
     client: "[CLIENT]",
     role: "[ROLE]",
     duration: "[DUR]",
-    video: {
-      type: "mp4",
-      src: "",
-    },
+    video: { type: "mp4", src: "" },
   },
   {
-    id: "clip-06",
-    clipCode: "CL_06",
-    timecode: "00:02:51:21",
+    id: "long-05",
+    clipCode: "LV_05",
+    timecode: "00:08:44:04",
+    category: "YouTube",
+    aspect: "16:9",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "youtube", src: "" },
+  },
+  {
+    id: "long-06",
+    clipCode: "LV_06",
+    timecode: "00:11:19:12",
+    category: "Other",
+    aspect: "16:9",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "drive", src: "" },
+  },
+];
+
+const SHORT_VIDEO_ITEMS: WorkItem[] = [
+  {
+    id: "short-01",
+    clipCode: "SV_01",
+    timecode: "00:00:12:04",
+    category: "Reels",
+    aspect: "9:16",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "mp4", src: "" },
+  },
+  {
+    id: "short-02",
+    clipCode: "SV_02",
+    timecode: "00:00:28:19",
+    category: "Reels",
+    aspect: "9:16",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "youtube", src: "" },
+  },
+  {
+    id: "short-03",
+    clipCode: "SV_03",
+    timecode: "00:00:44:07",
+    category: "Reels",
+    aspect: "9:16",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "drive", src: "" },
+  },
+  {
+    id: "short-04",
+    clipCode: "SV_04",
+    timecode: "00:00:58:14",
+    category: "Ads",
+    aspect: "9:16",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "mp4", src: "" },
+  },
+  {
+    id: "short-05",
+    clipCode: "SV_05",
+    timecode: "00:01:15:22",
+    category: "Reels",
+    aspect: "9:16",
+    title: "[TITLE]",
+    client: "[CLIENT]",
+    role: "[ROLE]",
+    duration: "[DUR]",
+    video: { type: "youtube", src: "" },
+  },
+  {
+    id: "short-06",
+    clipCode: "SV_06",
+    timecode: "00:01:32:09",
     category: "Other",
     aspect: "9:16",
     title: "[TITLE]",
     client: "[CLIENT]",
     role: "[ROLE]",
     duration: "[DUR]",
-    video: {
-      type: "drive",
-      src: "",
-    },
+    video: { type: "drive", src: "" },
   },
 ];
 
@@ -176,10 +233,9 @@ const EDITED_FOR_ITEMS: EditedForItem[] = [
 export const SITE_CONTENT = {
   meta: {
     brand: "SUHAIL.EDITZZZ",
-    brandTag: "REEL // 26",
-    title: "SUHAIL.EDITZZZ — Video Editor | Reels & Shorts Specialist",
+    title: "SUHAIL.EDITZZZ — Video Editor | Content Strategist",
     description:
-      "Crafting high-impact edits that grab attention and drive engagement. Reels, shorts, corporate videos, and creative edits.",
+      "Crafting high-impact edits that grab attention and drive engagement. Video editing, content strategy, corporate videos, and creative edits.",
     totalTimelineLabel: "01:00:00",
     copyright: "© 2026 SUHAIL.EDITZZZ. ALL RIGHTS RESERVED.",
   },
@@ -193,7 +249,8 @@ export const SITE_CONTENT = {
   },
 
   nav: [
-    { label: "Work", href: "#work" },
+    { label: "Long", href: "#long-videos" },
+    { label: "Shorts", href: "#short-videos" },
     { label: "Edited For", href: "#edited-for" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
@@ -202,34 +259,26 @@ export const SITE_CONTENT = {
 
   hero: {
     eyebrow: "REELS • SHORTS • CORPORATE • CREATIVE",
-    statusPill: "REEL MASTER • 24FPS",
     backdropWord: "PORTFOLIO",
-    greeting: "Hello, I’m",
+    studioLines: ["KEYFRAME", "STUDIOZZZ"],
     name: "SUHAIL.EDITZZZ",
-    role: "Video Editor | Reels & Shorts Specialist",
+    role: "Video Editor | Content Strategist",
     locationBadge: "INDIA • ENGLISH, HINDI",
     portraitSrc: "/suhail-cutout.png",
     portraitAlt: "Portrait of video editor Suhail",
-    backgroundSrc: "/red-gradient-bg.jpg",
     primaryCta: {
       label: "See my work",
-      href: "#work",
+      href: "#long-videos",
     },
     secondaryCta: {
       label: "Contact",
       href: "#contact",
     },
-    /** Factual highlights matching the real info provided in About & Services */
     highlights: [
       { value: "2", label: "Languages", sub: "English • Hindi" },
-      { value: "4", label: "Editing Tools", sub: "Premiere • CapCut • VN • Filmora" },
       { value: "3", label: "Services", sub: "Reels • Corporate • Creative" },
+      { value: "4", label: "Editing Tools", sub: "Premiere • CapCut • VN • Filmora" },
     ],
-    viewfinderLabels: {
-      topLeft: "CAM A • 24FPS",
-      topRight: "ISO 800 • 1/48",
-      bottomLeft: "16:9 / 9:16 MASTER",
-    },
   },
 
   stats: {
@@ -238,44 +287,55 @@ export const SITE_CONTENT = {
     items: [
       {
         id: "years",
-        value: "[YEARS]",
-        label: "Years Editing",
+        value: "5+ yrs",
+        label: "Experience",
         tag: "EXP",
       },
       {
         id: "projects",
-        value: "[PROJECTS]",
-        label: "Projects Cut",
+        value: "200+",
+        label: "Projects Delivered",
         tag: "DELIVERED",
       },
       {
         id: "clients",
-        value: "[CLIENTS]",
-        label: "Clients Served",
+        value: "50+",
+        label: "Clients",
         tag: "PARTNERS",
       },
     ] satisfies StatItem[],
   },
 
   work: {
-    sectionCode: "TRACK 02",
-    heading: "SELECTED WORK",
-    subheading: "Filter by format. Click any clip to preview or load media on demand.",
     comingSoonLabel: "Video coming soon",
     emptyHint:
       "Add a local MP4 path, YouTube link, or Google Drive link in lib/content.ts to play this clip.",
-    tabs: ["All", "Reels", "YouTube", "Ads", "Other"] as const,
-    items: WORK_ITEMS,
+    longVideos: {
+      sectionCode: "TRACK 02",
+      heading: "BEST LONG VIDEOS",
+      subheading: "6 featured widescreen edits. Click any clip to load video on demand.",
+      items: LONG_VIDEO_ITEMS,
+    },
+    shortVideos: {
+      sectionCode: "TRACK 03",
+      heading: "BEST SHORT VIDEOS",
+      subheading: "6 featured Reels & Shorts. Click any clip to load video on demand.",
+      moreButton: {
+        label: "Dont Click or u will be Amazed",
+        href: "/more-shorts",
+      },
+      items: SHORT_VIDEO_ITEMS,
+    },
   },
 
   editedFor: {
-    sectionCode: "TRACK 03",
+    sectionCode: "TRACK 04",
     heading: "EDITED FOR",
     items: EDITED_FOR_ITEMS,
   },
 
   about: {
-    sectionCode: "TRACK 04",
+    sectionCode: "TRACK 05",
     heading: "ABOUT THE EDITOR",
     locationLabel: "Location",
     location: "India",
@@ -285,64 +345,28 @@ export const SITE_CONTENT = {
     bio: "Crafting high-impact edits that grab attention and drive engagement. I specialize in reels, shorts, and vertical content that tell stories fast and powerfully — but I also work across all video formats, from corporate to creative. Let’s turn your raw footage into scroll-stopping content.",
     softwareLabel: "EDITING TOOLS",
     software: ["Adobe Premiere Pro", "CapCut", "VN", "Filmora"],
-    skillsLabel: "SKILLS",
-    skills: [
-      "[SKILLS]",
-      "[SKILL 2]",
-      "[SKILL 3]",
-      "[SKILL 4]",
-      "[SKILL 5]",
-      "[SKILL 6]",
-    ],
   },
 
   services: {
-    sectionCode: "TRACK 05",
+    sectionCode: "TRACK 06",
     heading: "SERVICES",
     items: [
       {
         id: "service-1",
         trackCode: "V1",
         title: "Reels and Shorts",
-        description: "[DESCRIPTION]",
-        deliverable: "[DELIVERABLE]",
       },
       {
         id: "service-2",
         trackCode: "V2",
         title: "Corporate videos",
-        description: "[DESCRIPTION]",
-        deliverable: "[DELIVERABLE]",
       },
       {
         id: "service-3",
         trackCode: "V3",
         title: "Creative edits",
-        description: "[DESCRIPTION]",
-        deliverable: "[DELIVERABLE]",
       },
-    ] satisfies ServiceItem[],
-  },
-
-  testimonials: {
-    sectionCode: "TRACK 06",
-    heading: "CLIENT NOTES",
-    items: [
-      {
-        id: "testimonial-1",
-        clipCode: "NOTE_01",
-        quote: "[QUOTE]",
-        clientName: "[CLIENT NAME]",
-        clientRole: "[CLIENT ROLE]",
-      },
-      {
-        id: "testimonial-2",
-        clipCode: "NOTE_02",
-        quote: "[QUOTE]",
-        clientName: "[CLIENT NAME]",
-        clientRole: "[CLIENT ROLE]",
-      },
-    ] satisfies TestimonialItem[],
+    ],
   },
 
   contact: {
@@ -362,21 +386,18 @@ export const SITE_CONTENT = {
     },
     youtube: {
       label: "YouTube",
-      value: "[YOUTUBE LINK]",
-      /** Replace with your YouTube channel URL when ready */
-      href: "",
+      value: "@suhail.editzzzzz",
+      href: "https://youtube.com/@suhail.editzzzzz?si=yplDfImZU9e5aFrg",
     },
     email: {
       label: "Email",
-      value: "[EMAIL]",
-      /** Replace with your real email address (without mailto:) when ready */
-      href: "",
+      value: "suhail.editzzz@gmail.com",
+      href: "suhail.editzzz@gmail.com",
     },
     whatsapp: {
       label: "WhatsApp",
-      value: "[WHATSAPP]",
-      /** Replace with full international link e.g. "https://wa.me/918743823011" when ready */
-      href: "",
+      value: "+91 8743823011",
+      href: "https://wa.me/918743823011",
     },
   },
 } as const;

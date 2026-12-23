@@ -1,4 +1,4 @@
-import { Layers, SlidersHorizontal, FileText, MapPin, Languages } from "lucide-react";
+import { Layers, FileText, MapPin, Languages } from "lucide-react";
 import { SITE_CONTENT } from "@/lib/content";
 import { PlaceholderText } from "@/components/PlaceholderText";
 
@@ -9,24 +9,21 @@ export function AboutSection() {
     <section
       id="about"
       aria-label="About"
-      className="relative scroll-mt-16 border-t border-white/12 bg-white/[0.02] py-20 sm:py-28"
+      className="relative scroll-mt-16 border-t border-[#D9FAF6]/14 bg-[#D9FAF6]/[0.02] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-        <div className="mb-10 border-b border-[#f5f0ec]/12 pb-5">
+        <div className="mb-10 border-b border-[#D9FAF6]/14 pb-5">
           <p
             data-build="wipe"
             data-build-label="TRACK"
-            className="mb-1 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#ff475a] sm:text-[11px]"
+            className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
           >
             {about.sectionCode}
-          </p>
-          <p className="font-script-accent mb-1 -rotate-1 text-3xl text-[#ff6b7c] sm:text-4xl">
-            Behind the timeline
           </p>
           <h2
             data-build="type"
             data-build-label="HEADING"
-            className="font-display-cinema text-gloss-white text-[clamp(3rem,10vw,5.5rem)]"
+            className="font-display-cinema text-gloss-white text-[clamp(1.7rem,5vw,3.5rem)] font-black"
           >
             {about.heading}
           </h2>
@@ -42,35 +39,35 @@ export function AboutSection() {
             <div className="sprocket-bar h-2 w-full opacity-55" aria-hidden="true" />
             <div className="flex h-full flex-col justify-between gap-6 p-6 sm:p-8">
               <div>
-                <div className="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff3b4c]">
+                <div className="mb-4 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#82ECE4]">
                   <FileText className="h-3.5 w-3.5" />
                   <span>{about.bioLabel}</span>
                 </div>
-                <p className="text-base leading-relaxed text-[#f5f0ec]/92 sm:text-lg">
+                <p className="text-lg font-medium leading-relaxed text-[#f0fdfb]/96 sm:text-xl">
                   {about.bio}
                 </p>
               </div>
 
               {/* Location & Languages metadata strip */}
-              <div className="grid grid-cols-2 gap-4 border-t border-[#f5f0ec]/10 pt-5">
+              <div className="grid grid-cols-2 gap-4 border-t border-[#D9FAF6]/12 pt-5">
                 <div className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ff3b4c]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2ED4C7]" />
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#a59089]">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#82ECE4]/80">
                       {about.locationLabel}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-[#f5f0ec]">
+                    <p className="mt-0.5 text-sm font-medium text-[#f0fdfb]">
                       {about.location}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Languages className="mt-0.5 h-4 w-4 shrink-0 text-[#ff3b4c]" />
+                  <Languages className="mt-0.5 h-4 w-4 shrink-0 text-[#2ED4C7]" />
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#a59089]">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#82ECE4]/80">
                       {about.languagesLabel}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-[#f5f0ec]">
+                    <p className="mt-0.5 text-sm font-medium text-[#f0fdfb]">
                       {about.languages.join(", ")}
                     </p>
                   </div>
@@ -79,63 +76,31 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Software & Skills column */}
-          <div className="flex flex-col gap-5 lg:col-span-6 lg:gap-6">
-            {/* EDITING TOOLS rack */}
-            <div
-              data-build="pop"
-              data-build-label="TOOLS"
-              className="clip-card"
-            >
-              <div className="p-6 sm:p-7">
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff3b4c]">
-                    <Layers className="h-3.5 w-3.5" />
-                    <span>{about.softwareLabel}</span>
-                  </div>
-                  <span className="font-mono text-[10px] text-[#a59089]">
-                    BIN // TOOLS
-                  </span>
+          {/* EDITING TOOLS rack (Skills removed) */}
+          <div
+            data-build="pop"
+            data-build-label="TOOLS"
+            className="clip-card lg:col-span-6"
+          >
+            <div className="flex h-full flex-col justify-center p-6 sm:p-8">
+              <div className="mb-5 flex items-center justify-between">
+                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#82ECE4]">
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>{about.softwareLabel}</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {about.software.map((tool) => (
-                    <div
-                      key={tool}
-                      className="flex items-center justify-center border border-[#f5f0ec]/16 bg-[#0c0103]/75 px-3 py-3 text-center font-mono text-xs text-[#f5f0ec] transition-colors hover:border-[#ff293b]/55"
-                    >
-                      <PlaceholderText text={tool} />
-                    </div>
-                  ))}
-                </div>
+                <span className="font-mono text-[10px] text-[#7fb8b3]">
+                  BIN // TOOLS
+                </span>
               </div>
-            </div>
-
-            {/* SKILLS rack */}
-            <div
-              data-build="pop"
-              data-build-label="SKILLS"
-              className="clip-card"
-            >
-              <div className="p-6 sm:p-7">
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#ff3b4c]">
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
-                    <span>{about.skillsLabel}</span>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
+                {about.software.map((tool) => (
+                  <div
+                    key={tool}
+                    className="flex items-center justify-center rounded-2xl border border-[#D9FAF6]/16 bg-[#041d20]/65 px-4 py-5 text-center text-sm font-bold tracking-[0.02em] text-[#f0fdfb] transition-colors hover:border-[#2ED4C7]/60 sm:text-base"
+                  >
+                    <PlaceholderText text={tool} />
                   </div>
-                  <span className="font-mono text-[10px] text-[#a59089]">
-                    FX // STACK
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {about.skills.map((skill, index) => (
-                    <div
-                      key={`${skill}-${index}`}
-                      className="border border-[#f5f0ec]/12 bg-[#0c0103]/75 px-3 py-2 text-xs"
-                    >
-                      <PlaceholderText text={skill} />
-                    </div>
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
           </div>

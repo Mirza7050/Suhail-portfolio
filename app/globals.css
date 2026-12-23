@@ -1,49 +1,64 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-void: #140307;
-  --color-maroon: #36050d;
-  --color-maroon-mid: #630815;
-  --color-crimson: #bd1124;
-  --color-crimson-bright: #e81b31;
-  --color-crimson-glow: #ff3a4f;
-  --color-ink: #f8f3f0;
-  --color-ink-muted: #d6c8c3;
-  --color-ink-dim: #a68f88;
-  --color-line: rgba(255, 255, 255, 0.16);
-  --color-line-strong: rgba(255, 255, 255, 0.3);
+  --color-void: #041d20;
+  --color-ocean-deep: #062c30;
+  --color-ocean-mid: #0b6b6e;
+  --color-teal: #0fa3a8;
+  --color-teal-bright: #2ed4c7;
+  --color-aqua: #82ece4;
+  --color-ice: #d9faf6;
+  --color-ink: #f0fdfb;
+  --color-ink-muted: #bceae5;
+  --color-ink-dim: #7fb8b3;
+  --color-line: rgba(217, 250, 246, 0.16);
+  --color-line-strong: rgba(130, 236, 228, 0.34);
   --color-placeholder: #f6d594;
-  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-display: "Monument Extended", var(--font-unbounded), "Arial Black", sans-serif;
+  --font-poster: var(--font-anton), "Impact", sans-serif;
   --font-script: var(--font-kaushan), "Brush Script MT", cursive;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --font-serif-quote: Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   color-scheme: dark;
-  --grain-opacity: 0.036;
+  --grain-opacity: 0.032;
+  --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --wide: "Monument Extended", var(--font-unbounded), "Arial Black", sans-serif;
 }
 
 html {
-  background-color: #140307;
-  color: #f8f3f0;
+  background-color: #062c30;
+  color: #f0fdfb;
   overflow-x: clip;
 }
 
 body {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, #6b0816 0%, #2a040a 48%, #120206 100%);
-  color: #f8f3f0;
-  font-family: var(--font-sans);
+  background: radial-gradient(
+    ellipse 95% 60% at 50% 0%,
+    #0b6b6e 0%,
+    #062c30 48%,
+    #03181b 100%
+  );
+  color: #f0fdfb;
+  font-family: var(--sans);
+  font-weight: 500;
   min-height: 100svh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+h1, h2, .display {
+  font-family: var(--wide);
+  font-weight: 800;
+}
+
 /* ============================================================
-   SHINY LIQUID CRIMSON AMBIENT BACKDROP
-   GPU-composited glossy ruby orbs + soft specular drift
+   SHINY LIQUID TEAL OCEAN AMBIENT BACKDROP
+   Matches 08. Teal Ocean (#062C30 -> #0B6B6E -> #0FA3A8 -> #2ED4C7 -> #82ECE4 -> #D9FAF6)
    ============================================================ */
 .liquid-bg {
   position: fixed;
@@ -52,38 +67,38 @@ body {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(120% 80% at 15% 12%, rgba(220, 22, 48, 0.34) 0%, transparent 55%),
-    radial-gradient(100% 70% at 88% 35%, rgba(190, 14, 38, 0.28) 0%, transparent 58%),
-    radial-gradient(95% 70% at 45% 88%, rgba(215, 24, 52, 0.26) 0%, transparent 60%),
-    linear-gradient(165deg, #2b030a 0%, #4b0612 36%, #240308 72%, #130205 100%);
+    radial-gradient(120% 80% at 10% 18%, rgba(46, 212, 199, 0.28) 0%, transparent 52%),
+    radial-gradient(100% 70% at 92% 30%, rgba(15, 163, 168, 0.3) 0%, transparent 56%),
+    radial-gradient(95% 70% at 48% 92%, rgba(130, 236, 228, 0.2) 0%, transparent 58%),
+    linear-gradient(165deg, #062c30 0%, #095256 38%, #063136 72%, #03171a 100%);
 }
 
 .liquid-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.6;
+  filter: blur(84px);
+  opacity: 0.62;
   will-change: transform;
 }
 
 .liquid-orb-1 {
-  top: -12%;
-  left: -8%;
-  width: 56vw;
-  height: 56vw;
+  top: -10%;
+  left: -10%;
+  width: 54vw;
+  height: 54vw;
   max-width: 720px;
   max-height: 720px;
   background: radial-gradient(
     circle,
-    rgba(255, 58, 79, 0.48) 0%,
-    rgba(195, 16, 40, 0.24) 44%,
+    rgba(46, 212, 199, 0.45) 0%,
+    rgba(15, 163, 168, 0.22) 44%,
     transparent 72%
   );
   animation: orb-drift-1 18s ease-in-out infinite alternate;
 }
 
 .liquid-orb-2 {
-  top: 28%;
+  top: 26%;
   right: -12%;
   width: 52vw;
   height: 52vw;
@@ -91,8 +106,8 @@ body {
   max-height: 680px;
   background: radial-gradient(
     circle,
-    rgba(255, 108, 128, 0.34) 0%,
-    rgba(180, 10, 34, 0.26) 46%,
+    rgba(130, 236, 228, 0.32) 0%,
+    rgba(11, 107, 110, 0.28) 46%,
     transparent 72%
   );
   animation: orb-drift-2 22s ease-in-out infinite alternate;
@@ -100,28 +115,28 @@ body {
 
 .liquid-orb-3 {
   bottom: -16%;
-  left: 22%;
+  left: 20%;
   width: 58vw;
   height: 44vw;
   max-width: 780px;
   max-height: 580px;
   background: radial-gradient(
     circle,
-    rgba(255, 66, 92, 0.38) 0%,
-    rgba(155, 10, 30, 0.22) 48%,
+    rgba(46, 212, 199, 0.34) 0%,
+    rgba(15, 163, 168, 0.2) 48%,
     transparent 72%
   );
   animation: orb-drift-3 24s ease-in-out infinite alternate;
 }
 
-/* Specular diagonal studio light gliding across hero crimson backdrop */
+/* Specular diagonal studio light gliding across hero ocean backdrop */
 .hero-gloss-sweep {
   background: linear-gradient(
     118deg,
     transparent 20%,
-    rgba(255, 92, 112, 0.16) 38%,
-    rgba(255, 224, 228, 0.11) 46%,
-    rgba(255, 78, 102, 0.12) 54%,
+    rgba(46, 212, 199, 0.14) 38%,
+    rgba(217, 250, 246, 0.11) 46%,
+    rgba(130, 236, 228, 0.1) 54%,
     transparent 72%
   );
   background-size: 220% 220%;
@@ -159,7 +174,7 @@ body {
   background-size: 220px 220px;
 }
 
-/* Lighter edge vignette so crimson glow stays shiny & vibrant */
+/* Lighter edge vignette so ocean glow stays shiny & vibrant */
 .cinema-vignette {
   position: fixed;
   inset: 0;
@@ -168,17 +183,33 @@ body {
   background: radial-gradient(
     ellipse at center,
     transparent 56%,
-    rgba(18, 2, 6, 0.28) 86%,
-    rgba(10, 1, 4, 0.54) 100%
+    rgba(4, 24, 27, 0.28) 86%,
+    rgba(2, 14, 16, 0.56) 100%
   );
 }
 
-/* Condensed uppercase display heading helper */
+/* Wide ultra-bold uppercase display heading helper (Monument Extended / Unbounded 800-900) */
 .font-display-cinema {
-  font-family: var(--font-display);
+  font-family: var(--wide);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.025em;
-  line-height: 0.92;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+}
+
+/* Poster / marquee font helper (Anton) */
+.font-poster-anton {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+}
+
+/* Pull-quote italic serif helper */
+.font-quote-italic {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
 }
 
 /* Handwritten script accent matching reference editorial look */
@@ -188,53 +219,79 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Glossy crimson giant backdrop wordmark (used on Contact accent) */
-.text-gloss-crimson {
+/* Glossy Teal Ocean gradient text (used on Contact accent) */
+.text-gloss-accent {
   background: linear-gradient(
     180deg,
-    #ff4b5e 0%,
-    #f01d34 34%,
-    #be0d22 72%,
-    #780715 100%
+    #d9faf6 0%,
+    #82ece4 30%,
+    #2ed4c7 68%,
+    #0fa3a8 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 16px 48px rgba(255, 36, 58, 0.34));
+  filter: drop-shadow(0 16px 46px rgba(46, 212, 199, 0.34));
 }
 
-/* Smoked black liquid glass wordmark ("PORTFOLIO") */
+/* Smoked black liquid glass wordmark ("PORTFOLIO") over Teal Ocean glow */
 .text-black-glass {
   background: linear-gradient(
     176deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(64, 30, 38, 0.68) 18%,
-    rgba(12, 4, 7, 0.88) 44%,
-    rgba(5, 2, 3, 0.92) 60%,
-    rgba(62, 18, 28, 0.72) 84%,
-    rgba(255, 175, 188, 0.28) 100%
+    rgba(217, 250, 246, 0.44) 0%,
+    rgba(11, 56, 62, 0.72) 18%,
+    rgba(4, 18, 20, 0.9) 44%,
+    rgba(2, 10, 12, 0.94) 60%,
+    rgba(11, 76, 80, 0.72) 84%,
+    rgba(130, 236, 228, 0.32) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.24);
+  -webkit-text-stroke: 1.5px rgba(217, 250, 246, 0.28);
   filter:
-    drop-shadow(0 20px 44px rgba(0, 0, 0, 0.72))
-    drop-shadow(0 0 32px rgba(255, 58, 79, 0.24));
+    drop-shadow(0 20px 44px rgba(0, 0, 0, 0.7))
+    drop-shadow(0 0 32px rgba(46, 212, 199, 0.28));
 }
 
 @media (max-width: 767px) {
   .text-black-glass {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.24);
+    -webkit-text-stroke: 1px rgba(217, 250, 246, 0.28);
   }
 }
 
-/* Subtle glossy white-to-blush sheen on headings */
+/* Subtle glossy ice-white sheen on headings */
 .text-gloss-white {
-  background: linear-gradient(180deg, #ffffff 0%, #f5eae8 68%, #dec7c5 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #e7fcf9 66%, #b5ece6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Refracted crystal liquid-glass wordmark ("KEYFRAME STUDIOZZZ", inspired by Emerald reference) */
+.text-emerald-glass {
+  background: linear-gradient(
+    112deg,
+    rgba(217, 250, 246, 0.92) 0%,
+    rgba(46, 212, 199, 0.56) 18%,
+    rgba(217, 250, 246, 0.95) 32%,
+    rgba(15, 163, 168, 0.48) 50%,
+    rgba(130, 236, 228, 0.92) 66%,
+    rgba(11, 107, 110, 0.52) 82%,
+    rgba(217, 250, 246, 0.9) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.75px rgba(217, 250, 246, 0.32);
+  filter: drop-shadow(0 8px 24px rgba(46, 212, 199, 0.34));
+  animation: crystal-caustic 10s ease-in-out infinite alternate;
+}
+
+@keyframes crystal-caustic {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
 
 /* Placeholder badge — visibly marks unedited fields without inventing data */
@@ -250,9 +307,7 @@ body {
 }
 
 /* ============================================================
-   APPLE LIQUID GLASS CARD & PANEL SYSTEM
-   Frosted blur + specular inner rim + hover light sweep +
-   pointer-reactive refraction spotlight (--mx, --my)
+   APPLE LIQUID GLASS CARD & PANEL SYSTEM (TEAL OCEAN)
    ============================================================ */
 .clip-card {
   position: relative;
@@ -260,18 +315,18 @@ body {
   border-radius: 1.25rem;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.105) 0%,
-    rgba(165, 24, 46, 0.12) 48%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(217, 250, 246, 0.11) 0%,
+    rgba(11, 107, 110, 0.16) 48%,
+    rgba(217, 250, 246, 0.04) 100%
   );
   backdrop-filter: blur(24px) saturate(185%);
   -webkit-backdrop-filter: blur(24px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(217, 250, 246, 0.18);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
-    0 20px 50px -24px rgba(0, 0, 0, 0.65),
-    0 8px 24px -12px rgba(220, 20, 46, 0.18);
+    inset 0 1px 0 0 rgba(217, 250, 246, 0.36),
+    inset 0 -1px 0 0 rgba(130, 236, 228, 0.08),
+    0 20px 50px -24px rgba(0, 0, 0, 0.62),
+    0 8px 26px -12px rgba(46, 212, 199, 0.18);
   transition:
     transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 280ms ease,
@@ -289,8 +344,8 @@ body {
   opacity: 0;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(255, 232, 236, 0.2) 0%,
-    rgba(255, 70, 96, 0.1) 36%,
+    rgba(217, 250, 246, 0.22) 0%,
+    rgba(46, 212, 199, 0.12) 38%,
     transparent 70%
   );
   transition: opacity 280ms ease;
@@ -309,7 +364,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.18) 50%,
+    rgba(217, 250, 246, 0.2) 50%,
     transparent 100%
   );
   transform: translate3d(0, 0, 0) skewX(-22deg);
@@ -324,11 +379,11 @@ body {
 
 .clip-card:hover {
   transform: translate3d(0, -3px, 0) scale(1.01);
-  border-color: rgba(255, 255, 255, 0.36);
+  border-color: rgba(130, 236, 228, 0.44);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 0 rgba(255, 160, 175, 0.14),
-    0 26px 60px -22px rgba(220, 20, 48, 0.38),
+    inset 0 1px 0 0 rgba(217, 250, 246, 0.56),
+    inset 0 -1px 0 0 rgba(130, 236, 228, 0.16),
+    0 26px 60px -22px rgba(46, 212, 199, 0.38),
     0 14px 36px -14px rgba(0, 0, 0, 0.68);
 }
 
@@ -348,18 +403,18 @@ body {
 .liquid-glass-pill {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(50, 8, 16, 0.52) 55%,
-    rgba(24, 3, 8, 0.68) 100%
+    rgba(217, 250, 246, 0.16) 0%,
+    rgba(6, 44, 48, 0.58) 55%,
+    rgba(4, 26, 29, 0.74) 100%
   );
   backdrop-filter: blur(28px) saturate(200%);
   -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(217, 250, 246, 0.24);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(217, 250, 246, 0.46),
+    inset 0 -1px 0 0 rgba(130, 236, 228, 0.1),
     0 18px 48px rgba(0, 0, 0, 0.55),
-    0 0 28px -8px rgba(232, 27, 49, 0.32);
+    0 0 30px -8px rgba(46, 212, 199, 0.34);
 }
 
 /* Shiny glass button helper */
@@ -370,7 +425,7 @@ body {
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 0 rgba(217, 250, 246, 0.48),
     0 12px 30px -10px rgba(0, 0, 0, 0.5);
   transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
     background 240ms ease,
@@ -386,12 +441,61 @@ body {
   transform: scale(0.97);
 }
 
+/* Playful interactive shimmer button ("Dont Click or u will be Amazed") */
+.amazed-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0b6b6e 0%, #0fa3a8 42%, #2ed4c7 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(217, 250, 246, 0.65),
+    0 0 0 1px rgba(130, 236, 228, 0.45),
+    0 16px 42px -12px rgba(46, 212, 199, 0.58);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    filter 280ms ease;
+}
+
+.amazed-btn::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -40%;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 100%
+  );
+  transform: skewX(-24deg);
+  animation: amazed-shimmer 3.2s ease-in-out infinite;
+}
+
+.amazed-btn:hover {
+  transform: translateY(-2px) scale(1.035) rotate(-0.6deg);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 1.5px rgba(217, 250, 246, 0.72),
+    0 22px 54px -10px rgba(46, 212, 199, 0.8);
+}
+
+.amazed-btn:active {
+  transform: scale(0.96);
+}
+
+@keyframes amazed-shimmer {
+  0%, 35% { left: -45%; }
+  75%, 100% { left: 135%; }
+}
+
 /* Sprocket strip along clip card top edge */
 .sprocket-bar {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.22) 0px,
-    rgba(255, 255, 255, 0.22) 5px,
+    rgba(217, 250, 246, 0.24) 0px,
+    rgba(217, 250, 246, 0.24) 5px,
     transparent 5px,
     transparent 12px
   );
@@ -401,8 +505,8 @@ body {
 .timeline-ticks {
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.26) 0px,
-    rgba(255, 255, 255, 0.26) 1px,
+    rgba(217, 250, 246, 0.26) 0px,
+    rgba(217, 250, 246, 0.26) 1px,
     transparent 1px,
     transparent 24px
   );
@@ -449,7 +553,7 @@ html.build-active [data-build="type"][data-build-state="revealing"]::after {
   height: 0.88em;
   margin-left: 3px;
   vertical-align: -0.1em;
-  background-color: #ff3a4f;
+  background-color: #2ed4c7;
   animation: caret-blink 550ms steps(2, start) infinite;
 }
 
@@ -501,16 +605,16 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
 }
 
 ::-webkit-scrollbar-track {
-  background: #140307;
+  background: #041d20;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(232, 27, 49, 0.85), rgba(145, 10, 28, 0.85));
+  background: linear-gradient(180deg, rgba(46, 212, 199, 0.85), rgba(11, 107, 110, 0.88));
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 58, 79, 0.95);
+  background: rgba(130, 236, 228, 0.96);
 }
 
 /* Respect reduced motion globally */
@@ -522,7 +626,9 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
   .rec-dot,
   .logo-pulse,
   .liquid-orb,
-  .hero-gloss-sweep {
+  .hero-gloss-sweep,
+  .amazed-btn::before,
+  .text-emerald-glass {
     animation: none !important;
   }
 

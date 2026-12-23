@@ -19,15 +19,15 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative scroll-mt-16 overflow-hidden border-t border-[#f5f0ec]/12 py-20 sm:py-28"
+      className="relative scroll-mt-16 overflow-hidden border-t border-[#D9FAF6]/14 py-20 sm:py-28"
     >
-      {/* Subtle deep crimson bottom glow */}
+      {/* Subtle deep ocean glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 100%, rgba(168, 10, 22, 0.32) 0%, rgba(14, 2, 4, 0) 68%)",
+            "radial-gradient(ellipse at 50% 100%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0) 68%)",
         }}
       />
 
@@ -36,30 +36,27 @@ export function ContactSection() {
           <p
             data-build="wipe"
             data-build-label="TRACK"
-            className="mb-1 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#ff475a] sm:text-[11px]"
+            className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
           >
             {contact.sectionCode}
-          </p>
-          <p className="font-script-accent mb-1 -rotate-1 text-4xl text-[#ff6b7c] sm:text-5xl">
-            Let’s collaborate
           </p>
           <h2
             data-build="type"
             data-build-label="CTA"
-            className="font-display-cinema text-gloss-white text-[clamp(3.2rem,12vw,7.5rem)] leading-[0.88]"
+            className="font-display-cinema text-gloss-white text-[clamp(1.95rem,5.8vw,4.3rem)] font-black leading-[0.96]"
           >
             {contact.heading}
           </h2>
           <p
             data-build="wipe"
             data-build-label="SUB"
-            className="font-display-cinema text-gloss-crimson mt-1 text-[clamp(2.4rem,9vw,5.4rem)] leading-[0.92]"
+            className="font-display-cinema text-gloss-accent mt-2 text-[clamp(1.5rem,4.5vw,3.25rem)] font-black leading-[1.02]"
           >
             {contact.headingAccent}
           </p>
           <p
             data-build="wipe"
-            className="mt-4 max-w-xl text-sm text-[#c9bbb5] sm:text-base"
+            className="mt-4 max-w-xl text-base font-medium text-[#bceae5] sm:text-lg"
           >
             {contact.subheading}
           </p>
@@ -67,7 +64,6 @@ export function ContactSection() {
 
         {/* Live contact cards: Phone (tap to call) & Instagram */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5">
-          {/* Phone (tap to call) */}
           <a
             href={contact.phone.href}
             data-build="pop"
@@ -75,22 +71,21 @@ export function ContactSection() {
             className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center border border-[#ff293b]/45 bg-[#dc1424]/18 text-[#ff3b4c]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
                 <Phone className="h-5 w-5" />
               </span>
-              <ArrowUpRight className="h-5 w-5 text-[#c9bbb5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff3b4c]" />
+              <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
             </div>
             <div>
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                 {contact.phone.label}
               </p>
-              <p className="font-display-cinema text-2xl tracking-[0.06em] text-[#f5f0ec] sm:text-3xl">
+              <p className="font-display-cinema text-lg font-black tracking-[0.02em] text-[#f0fdfb] sm:text-2xl">
                 {contact.phone.value}
               </p>
             </div>
           </a>
 
-          {/* Instagram (live) */}
           <a
             href={contact.instagram.url}
             target="_blank"
@@ -100,16 +95,16 @@ export function ContactSection() {
             className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center border border-[#ff293b]/45 bg-[#dc1424]/18 text-[#ff3b4c]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
                 <Instagram className="h-5 w-5" />
               </span>
-              <ArrowUpRight className="h-5 w-5 text-[#c9bbb5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff3b4c]" />
+              <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
             </div>
             <div>
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                 {contact.instagram.label}
               </p>
-              <p className="font-display-cinema text-2xl tracking-[0.06em] text-[#f5f0ec] sm:text-3xl">
+              <p className="font-display-cinema break-all text-base font-black tracking-[0.01em] text-[#f0fdfb] sm:text-xl lg:text-2xl">
                 {contact.instagram.handle}
               </p>
             </div>
@@ -118,7 +113,6 @@ export function ContactSection() {
 
         {/* Placeholder contact channels: Email, YouTube, WhatsApp */}
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-5 lg:gap-5">
-          {/* Email */}
           {hasEmailHref ? (
             <a
               href={`mailto:${contact.email.href}`}
@@ -127,16 +121,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/20 bg-[#f5f0ec]/6 text-[#f5f0ec]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
                   <Mail className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#c9bbb5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff3b4c]" />
+                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.email.label}
                 </p>
-                <p className="break-all text-sm text-[#f5f0ec] sm:text-base">
+                <p className="break-all text-base font-bold text-[#f0fdfb]">
                   {contact.email.value}
                 </p>
               </div>
@@ -148,15 +142,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/18 bg-[#f5f0ec]/5 text-[#f5f0ec]/80">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
                   <Mail className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#a59089]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.email.label}
                 </p>
                 <PlaceholderText text={contact.email.value} className="text-sm" />
@@ -164,7 +158,6 @@ export function ContactSection() {
             </div>
           )}
 
-          {/* YouTube */}
           {hasYoutubeHref ? (
             <a
               href={contact.youtube.href}
@@ -175,16 +168,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/20 bg-[#f5f0ec]/6 text-[#f5f0ec]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
                   <Youtube className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#c9bbb5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff3b4c]" />
+                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.youtube.label}
                 </p>
-                <p className="break-all text-sm text-[#f5f0ec] sm:text-base">
+                <p className="break-all text-base font-bold text-[#f0fdfb]">
                   {contact.youtube.value}
                 </p>
               </div>
@@ -196,15 +189,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/18 bg-[#f5f0ec]/5 text-[#f5f0ec]/80">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
                   <Youtube className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#a59089]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.youtube.label}
                 </p>
                 <PlaceholderText text={contact.youtube.value} className="text-sm" />
@@ -212,7 +205,6 @@ export function ContactSection() {
             </div>
           )}
 
-          {/* WhatsApp */}
           {hasWhatsappHref ? (
             <a
               href={contact.whatsapp.href}
@@ -223,16 +215,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/20 bg-[#f5f0ec]/6 text-[#f5f0ec]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
                   <MessageCircle className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#c9bbb5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff3b4c]" />
+                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.whatsapp.label}
                 </p>
-                <p className="text-sm text-[#f5f0ec] sm:text-base">
+                <p className="text-base font-bold text-[#f0fdfb]">
                   {contact.whatsapp.value}
                 </p>
               </div>
@@ -244,15 +236,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center border border-[#f5f0ec]/18 bg-[#f5f0ec]/5 text-[#f5f0ec]/80">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
                   <MessageCircle className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#a59089]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a59089]">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
                   {contact.whatsapp.label}
                 </p>
                 <PlaceholderText text={contact.whatsapp.value} className="text-sm" />
@@ -262,7 +254,7 @@ export function ContactSection() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-[#f5f0ec]/12 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#a59089] sm:flex-row sm:items-center">
+        <footer className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-[#D9FAF6]/14 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7fb8b3] sm:flex-row sm:items-center">
           <span>{meta.copyright}</span>
           <span>END OF SEQUENCE // {meta.totalTimelineLabel}</span>
         </footer>
