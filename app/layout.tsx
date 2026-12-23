@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   title: SITE_CONTENT.meta.title,
   description: SITE_CONTENT.meta.description,
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    shortcut: ["/icon.png"],
-    apple: [{ url: "/icon.png", type: "image/png" }],
+    icon: [{ url: "/icon-teal.png", type: "image/png" }],
+    shortcut: ["/icon-teal.png"],
+    apple: [{ url: "/icon-teal.png", type: "image/png" }],
   },
 };
 
@@ -58,7 +58,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="preload" as="image" href="/logo.png" />
+        <link rel="preload" as="image" href="/logo-teal.png" />
         {/* Free official Fontshare CDN for Satoshi (400, 500, 700) */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link

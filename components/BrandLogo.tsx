@@ -13,7 +13,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Reusable circular brand logo using /public/logo.png
+ * Reusable circular brand logo using /public/logo-teal.png
  * with solid black outline + outer Teal Ocean cyan ring & glow.
  */
 export function BrandLogo({
@@ -37,7 +37,7 @@ export function BrandLogo({
       } ${className}`}
     >
       <img
-        src="/logo.png"
+        src="/logo-teal.png"
         alt={alt}
         className="h-full w-full object-cover"
         draggable={false}

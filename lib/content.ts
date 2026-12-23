@@ -264,7 +264,7 @@ export const SITE_CONTENT = {
     name: "SUHAIL.EDITZZZ",
     role: "Video Editor | Content Strategist",
     locationBadge: "INDIA • ENGLISH, HINDI",
-    portraitSrc: "/suhail-cutout.png",
+    portraitSrc: "/suhail-cutout-teal.png",
     portraitAlt: "Portrait of video editor Suhail",
     primaryCta: {
       label: "See my work",

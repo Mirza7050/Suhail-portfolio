@@ -260,11 +260,11 @@ export function WorkSection() {
           >
             <Link
               href={work.shortVideos.moreButton.href}
-              className="amazed-btn group inline-flex items-center gap-3 rounded-full px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#03181b] sm:px-9 sm:py-4.5 sm:text-sm"
+              className="amazed-btn group inline-flex max-w-full items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#03181b] sm:gap-3 sm:px-9 sm:py-4.5 sm:text-sm sm:tracking-[0.14em]"
             >
-              <Sparkles className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
+              <Sparkles className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
               <span className="relative z-10">{work.shortVideos.moreButton.label}</span>
-              <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <ArrowRight className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </div>
         </div>

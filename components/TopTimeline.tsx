@@ -31,14 +31,14 @@ export function TopTimeline({
         {/* Brand clickable group: logo + bold wide name */}
         <a
           href="#top"
-          className="group flex shrink-0 items-center gap-[10px] whitespace-nowrap transition-opacity hover:opacity-90"
+          className="group flex min-w-0 shrink items-center gap-[8px] whitespace-nowrap transition-opacity hover:opacity-90 sm:gap-[10px]"
         >
           <BrandLogo
             id="navbar-brand-logo"
-            className="h-[34px] w-[34px] sm:h-10 sm:w-10"
+            className="h-[32px] w-[32px] sm:h-10 sm:w-10"
             borderWidth={3}
           />
-          <span className="font-display-cinema text-[13px] font-black leading-none tracking-[-0.01em] text-[#f0fdfb] sm:text-base lg:text-lg">
+          <span className="font-display-cinema truncate text-[11px] font-black leading-none tracking-[-0.01em] text-[#f0fdfb] min-[390px]:text-[13px] sm:text-base lg:text-lg">
             {SITE_CONTENT.meta.brand}
           </span>
         </a>

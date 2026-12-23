@@ -34,20 +34,15 @@ export function HeroSection() {
       />
 
       {/* Top micro-strip inside hero */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 pt-2.5 sm:px-10 md:pt-4 lg:px-14">
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 pt-2.5 sm:px-10 md:pt-4 lg:px-14">
         <p
           data-build="wipe"
           data-build-priority="9"
           data-build-label="EYEBROW"
-          className="font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-[#82ECE4] sm:text-[11px]"
+          className="whitespace-nowrap font-mono text-[8.5px] font-semibold uppercase tracking-[0.14em] text-[#82ECE4] min-[390px]:text-[9.5px] min-[390px]:tracking-[0.18em] sm:text-[11px] sm:tracking-[0.22em]"
         >
           {hero.eyebrow}
         </p>
-
-        {/* Compact mobile studio mark (desktop shows monumental bottom-right mark) */}
-        <span className="font-display-cinema text-emerald-glass text-right text-[10px] font-black leading-tight tracking-[-0.01em] md:hidden">
-          {hero.studioLines.join(" ")}
-        </span>
       </div>
 
       {/* Main layered poster stage: GIANT smoked black-teal glass "PORTFOLIO" behind centered Suhail */}
@@ -83,7 +78,7 @@ export function HeroSection() {
             data-build="pop"
             data-build-priority="9"
             data-build-label="PORTRAIT"
-            className="relative z-20 flex h-[50svh] max-h-[430px] min-h-[290px] w-full items-start justify-center overflow-hidden md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
+            className="relative z-20 flex h-[45svh] max-h-[420px] min-h-[260px] w-full items-start justify-center overflow-hidden min-[400px]:h-[48svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
             style={{
               maskImage: "linear-gradient(to bottom, black 78%, transparent 99%)",
               WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 99%)",
@@ -109,14 +104,14 @@ export function HeroSection() {
         />
 
         {/* Layer 30: Editorial mixed typography (left) + Floating Glass Highlights (right) */}
-        <div className="relative z-30 flex w-full flex-col justify-end px-5 pb-9 sm:px-10 md:pointer-events-none md:min-h-[calc(100svh-120px)] md:flex-row md:items-center md:justify-between md:pb-12 lg:px-14">
+        <div className="relative z-30 flex w-full flex-col justify-end px-4 pb-6 sm:px-10 md:pointer-events-none md:min-h-[calc(100svh-120px)] md:flex-row md:items-center md:justify-between md:pb-12 lg:px-14">
           {/* Left editorial block — shifted down on desktop so SUHAIL.EDITZZZ top aligns with center of PO */}
           <div className="pointer-events-auto max-w-[380px] md:max-w-[460px] md:translate-y-[84px] lg:max-w-[500px] lg:translate-y-[92px]">
             <h1
               data-build="type"
               data-build-priority="10"
               data-build-label="TITLE"
-              className="font-display-cinema text-gloss-white whitespace-nowrap text-[clamp(1.48rem,6.6vw,2.5rem)] font-black leading-[0.98] tracking-[-0.02em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] md:text-[clamp(2.05rem,2.85vw,2.75rem)]"
+              className="font-display-cinema text-gloss-white whitespace-nowrap text-[clamp(1.22rem,5.7vw,2.5rem)] font-black leading-[0.98] tracking-[-0.02em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)] md:text-[clamp(2.05rem,2.85vw,2.75rem)]"
             >
               {hero.name}
             </h1>
@@ -125,7 +120,7 @@ export function HeroSection() {
               data-build="wipe"
               data-build-priority="8"
               data-build-label="ROLE"
-              className="mt-2 text-[13px] font-bold uppercase tracking-[0.11em] text-[#82ECE4] sm:text-sm md:mt-3 md:text-[16px]"
+              className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.09em] text-[#82ECE4] min-[390px]:text-[12.5px] sm:text-sm md:mt-3 md:text-[16px] md:tracking-[0.11em]"
             >
               {hero.role}
             </p>
@@ -163,6 +158,17 @@ export function HeroSection() {
             >
               <MapPin className="h-3 w-3 text-[#2ED4C7]" />
               <span>{hero.locationBadge}</span>
+            </div>
+
+            {/* Clean mobile-only studio signature below CTAs (never crowds eyebrow or buttons) */}
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#D9FAF6]/14 pt-3 md:hidden">
+              <span className="inline-flex items-center gap-1 font-mono text-[9.5px] tracking-[0.14em] text-[#D9FAF6]/78">
+                <MapPin className="h-3 w-3 text-[#2ED4C7]" />
+                <span>{hero.locationBadge}</span>
+              </span>
+              <span className="font-display-cinema text-emerald-glass whitespace-nowrap text-right text-[10px] font-black leading-none tracking-[-0.01em]">
+                {hero.studioLines.join(" ")}
+              </span>
             </div>
           </div>
 
