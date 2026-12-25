@@ -22,7 +22,7 @@ export function ServicesTestimonialsSection() {
           <h2
             data-build="type"
             data-build-label="HEADING"
-            className="font-display-cinema text-gloss-white text-[clamp(1.85rem,5.4vw,3.8rem)] font-black"
+            className="font-display-cinema text-gloss-white text-[clamp(1.95rem,5.6vw,4.2rem)] font-extrabold"
           >
             {services.heading}
           </h2>

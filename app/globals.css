@@ -14,19 +14,19 @@
   --color-line: rgba(217, 250, 246, 0.16);
   --color-line-strong: rgba(130, 236, 228, 0.34);
   --color-placeholder: #f6d594;
-  --font-display: "Monument Extended", var(--font-unbounded), "Arial Black", sans-serif;
+  --font-display: "Monument Extended", "Panchang", var(--font-unbounded), "Arial Black", sans-serif;
   --font-poster: var(--font-anton), "Impact", sans-serif;
   --font-script: var(--font-kaushan), "Brush Script MT", cursive;
   --font-sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
   --font-serif-quote: Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Satoshi", "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {
   color-scheme: dark;
   --grain-opacity: 0.032;
   --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
-  --wide: "Monument Extended", var(--font-unbounded), "Arial Black", sans-serif;
+  --wide: "Monument Extended", "Panchang", var(--font-unbounded), "Arial Black", sans-serif;
 }
 
 html {
@@ -44,11 +44,16 @@ body {
   );
   color: #f0fdfb;
   font-family: var(--sans);
-  font-weight: 500;
+  font-weight: 400;
   min-height: 100svh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
 }
 
 h1, h2, .display {
@@ -188,13 +193,13 @@ h1, h2, .display {
   );
 }
 
-/* Wide ultra-bold uppercase display heading helper (Monument Extended / Unbounded 800-900) */
+/* Wide ultra-bold uppercase display heading helper (Monument Extended / Panchang 800 / Unbounded) */
 .font-display-cinema {
   font-family: var(--wide);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.96;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
 }
 
 /* Poster / marquee font helper (Anton) */
@@ -256,36 +261,38 @@ h1, h2, .display {
 
 @media (max-width: 767px) {
   .text-black-glass {
-    -webkit-text-stroke: 1px rgba(217, 250, 246, 0.28);
+    -webkit-text-stroke: 1.25px rgba(217, 250, 246, 0.36);
   }
 }
 
-/* Subtle glossy ice-white sheen on headings */
+/* Subtle glossy ice-white sheen on headings — high-contrast bold display finish */
 .text-gloss-white {
-  background: linear-gradient(180deg, #ffffff 0%, #e7fcf9 66%, #b5ece6 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f2fffd 62%, #caf5f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-stroke: 0.015em rgba(255, 255, 255, 0.25);
 }
 
 /* Refracted crystal liquid-glass wordmark ("KEYFRAME STUDIOZZZ", inspired by Emerald reference) */
 .text-emerald-glass {
   background: linear-gradient(
-    112deg,
-    rgba(217, 250, 246, 0.92) 0%,
-    rgba(46, 212, 199, 0.56) 18%,
-    rgba(217, 250, 246, 0.95) 32%,
-    rgba(15, 163, 168, 0.48) 50%,
-    rgba(130, 236, 228, 0.92) 66%,
-    rgba(11, 107, 110, 0.52) 82%,
-    rgba(217, 250, 246, 0.9) 100%
+    108deg,
+    rgba(240, 253, 251, 0.98) 0%,
+    rgba(130, 236, 228, 0.88) 18%,
+    rgba(255, 255, 255, 0.98) 34%,
+    rgba(46, 212, 199, 0.84) 52%,
+    rgba(165, 248, 240, 0.96) 68%,
+    rgba(46, 212, 199, 0.82) 84%,
+    rgba(240, 253, 251, 0.98) 100%
   );
-  background-size: 240% 100%;
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 0.75px rgba(217, 250, 246, 0.32);
-  filter: drop-shadow(0 8px 24px rgba(46, 212, 199, 0.34));
+  -webkit-text-stroke: 0.018em rgba(217, 250, 246, 0.45);
+  filter: drop-shadow(0 16px 38px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 8px 28px rgba(46, 212, 199, 0.42));
   animation: crystal-caustic 10s ease-in-out infinite alternate;
 }
 
@@ -441,15 +448,19 @@ h1, h2, .display {
   transform: scale(0.97);
 }
 
-/* Playful interactive shimmer button ("Dont Click or u will be Amazed") */
+/* Playful interactive shimmer button ("Dont Click or u will be Amazed") — warm amber-gold accent contrasting Teal Ocean */
 .amazed-btn {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #0b6b6e 0%, #0fa3a8 42%, #2ed4c7 100%);
+  background: linear-gradient(125deg, #fff0ba 0%, #f6d594 24%, #ffb347 58%, #ff7a29 100%);
+  background-size: 190% 190%;
   box-shadow:
-    inset 0 1px 0 rgba(217, 250, 246, 0.65),
-    0 0 0 1px rgba(130, 236, 228, 0.45),
-    0 16px 42px -12px rgba(46, 212, 199, 0.58);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -2px 6px rgba(154, 52, 18, 0.28),
+    0 0 0 1.5px rgba(255, 236, 179, 0.72),
+    0 16px 46px -8px rgba(255, 138, 43, 0.65),
+    0 0 34px -4px rgba(246, 213, 148, 0.45);
+  animation: amazed-glow 3.8s ease-in-out infinite alternate;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 280ms ease,
     filter 280ms ease;
@@ -465,24 +476,47 @@ h1, h2, .display {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0.62) 50%,
     transparent 100%
   );
   transform: skewX(-24deg);
-  animation: amazed-shimmer 3.2s ease-in-out infinite;
+  animation: amazed-shimmer 2.9s ease-in-out infinite;
 }
 
 .amazed-btn:hover {
-  transform: translateY(-2px) scale(1.035) rotate(-0.6deg);
-  filter: brightness(1.08);
+  transform: translateY(-3px) scale(1.04) rotate(-0.6deg);
+  filter: brightness(1.06) saturate(1.08);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 0 1.5px rgba(217, 250, 246, 0.72),
-    0 22px 54px -10px rgba(46, 212, 199, 0.8);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 6px rgba(154, 52, 18, 0.32),
+    0 0 0 2px rgba(255, 245, 214, 0.92),
+    0 24px 62px -8px rgba(255, 138, 43, 0.85),
+    0 0 46px 0 rgba(246, 213, 148, 0.62);
 }
 
 .amazed-btn:active {
   transform: scale(0.96);
+}
+
+@keyframes amazed-glow {
+  0% {
+    background-position: 0% 50%;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+      inset 0 -2px 6px rgba(154, 52, 18, 0.28),
+      0 0 0 1.5px rgba(255, 236, 179, 0.68),
+      0 14px 40px -8px rgba(255, 138, 43, 0.55),
+      0 0 26px -4px rgba(246, 213, 148, 0.38);
+  }
+  100% {
+    background-position: 100% 50%;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -2px 6px rgba(154, 52, 18, 0.28),
+      0 0 0 2px rgba(255, 236, 179, 0.86),
+      0 18px 50px -8px rgba(255, 138, 43, 0.78),
+      0 0 40px -2px rgba(246, 213, 148, 0.56);
+  }
 }
 
 @keyframes amazed-shimmer {
@@ -599,6 +633,15 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
 }
 
 /* Custom scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -627,6 +670,7 @@ html.build-active [data-build="wipe"][data-build-state="revealing"] {
   .logo-pulse,
   .liquid-orb,
   .hero-gloss-sweep,
+  .amazed-btn,
   .amazed-btn::before,
   .text-emerald-glass {
     animation: none !important;

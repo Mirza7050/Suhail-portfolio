@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Unbounded, Kaushan_Script, JetBrains_Mono } from "next/font/google";
+import { Anton, Unbounded, Kaushan_Script } from "next/font/google";
 import { SITE_CONTENT } from "@/lib/content";
 import "./globals.css";
 
@@ -21,12 +21,6 @@ const kaushanScript = Kaushan_Script({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-kaushan",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -54,15 +48,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${unbounded.variable} ${anton.variable} ${kaushanScript.variable} ${jetbrainsMono.variable}`}
+      className={`${unbounded.variable} ${anton.variable} ${kaushanScript.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if('scrollRestoration'in history)history.scrollRestoration='manual';var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||!window.location.hash){if(n&&n.type==='reload'&&window.location.hash){history.replaceState(null,'',window.location.pathname+window.location.search);}window.scrollTo(0,0);}}catch(e){}`,
+          }}
+        />
         <link rel="preload" as="image" href="/logo-teal.png" />
-        {/* Free official Fontshare CDN for Satoshi (400, 500, 700) */}
+        {/* Free official Fontshare CDN for Satoshi (400, 500, 700) + Panchang (700, 800) */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=panchang@700,800&display=swap"
           rel="stylesheet"
         />
       </head>

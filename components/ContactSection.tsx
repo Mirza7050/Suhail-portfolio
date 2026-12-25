@@ -43,14 +43,14 @@ export function ContactSection() {
           <h2
             data-build="type"
             data-build-label="CTA"
-            className="font-display-cinema text-gloss-white text-[clamp(1.95rem,5.8vw,4.3rem)] font-black leading-[0.96]"
+            className="font-display-cinema text-gloss-white text-[clamp(2.1rem,6vw,4.6rem)] font-extrabold leading-[0.9]"
           >
             {contact.heading}
           </h2>
           <p
             data-build="wipe"
             data-build-label="SUB"
-            className="font-display-cinema text-gloss-accent mt-2 text-[clamp(1.5rem,4.5vw,3.25rem)] font-black leading-[1.02]"
+            className="font-display-cinema text-gloss-accent mt-2.5 text-[clamp(1.6rem,4.6vw,3.4rem)] font-extrabold leading-[0.94]"
           >
             {contact.headingAccent}
           </p>

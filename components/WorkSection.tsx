@@ -177,7 +177,7 @@ export function WorkSection() {
               <h2
                 data-build="type"
                 data-build-label="HEADING"
-                className="font-display-cinema text-gloss-white text-[clamp(1.7rem,5.2vw,3.6rem)] font-black"
+                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-extrabold"
               >
                 {work.longVideos.heading}
               </h2>
@@ -225,7 +225,7 @@ export function WorkSection() {
               <h2
                 data-build="type"
                 data-build-label="HEADING"
-                className="font-display-cinema text-gloss-white text-[clamp(1.7rem,5.2vw,3.6rem)] font-black"
+                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-extrabold"
               >
                 {work.shortVideos.heading}
               </h2>
@@ -260,9 +260,9 @@ export function WorkSection() {
           >
             <Link
               href={work.shortVideos.moreButton.href}
-              className="amazed-btn group inline-flex max-w-full items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#03181b] sm:gap-3 sm:px-9 sm:py-4.5 sm:text-sm sm:tracking-[0.14em]"
+              className="amazed-btn group inline-flex max-w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-center font-mono text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#1a0c02] sm:gap-3 sm:px-10 sm:py-4.5 sm:text-sm sm:tracking-[0.14em]"
             >
-              <Sparkles className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
+              <Sparkles className="relative z-10 h-4 w-4 shrink-0 fill-[#1a0c02]/15 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
               <span className="relative z-10">{work.shortVideos.moreButton.label}</span>
               <ArrowRight className="relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>

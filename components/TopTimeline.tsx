@@ -43,13 +43,13 @@ export function TopTimeline({
           </span>
         </a>
 
-        {/* Navigation (TC timecode removed) */}
-        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Primary navigation">
+        {/* Navigation (Satoshi Regular — Emerald style) */}
+        <nav className="hidden items-center gap-1 md:flex lg:gap-2" aria-label="Primary navigation">
           {SITE_CONTENT.nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-[#bceae5] transition-all hover:bg-[#D9FAF6]/14 hover:text-[#f0fdfb] lg:px-3.5 lg:text-[13px]"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-normal tracking-[-0.02em] text-[#bceae5] transition-all hover:bg-[#D9FAF6]/14 hover:text-[#f0fdfb] lg:px-4 lg:text-[15px]"
             >
               {item.label}
             </a>
@@ -59,7 +59,7 @@ export function TopTimeline({
         {/* Compact mobile contact jump */}
         <a
           href="#contact"
-          className="shrink-0 rounded-full border border-[#82ECE4]/35 bg-[#0FA3A8]/35 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#f0fdfb] shadow-[inset_0_1px_0_rgba(217,250,246,0.32)] transition-colors hover:bg-[#2ED4C7]/45 md:hidden"
+          className="shrink-0 rounded-full border border-[#82ECE4]/35 bg-[#0FA3A8]/35 px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-[#f0fdfb] shadow-[inset_0_1px_0_rgba(217,250,246,0.32)] transition-colors hover:bg-[#2ED4C7]/45 md:hidden"
         >
           Contact
         </a>

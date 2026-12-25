@@ -20,7 +20,7 @@ export function StatsSection() {
             <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#2ED4C7]">
               {stats.sectionCode}
             </span>
-            <h2 className="font-display-cinema text-gloss-white text-xl font-black tracking-[-0.01em] sm:text-3xl">
+            <h2 className="font-display-cinema text-gloss-white text-[clamp(1.65rem,4.5vw,3.4rem)] font-extrabold tracking-[-0.02em]">
               {stats.heading}
             </h2>
           </div>

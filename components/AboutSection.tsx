@@ -23,7 +23,7 @@ export function AboutSection() {
           <h2
             data-build="type"
             data-build-label="HEADING"
-            className="font-display-cinema text-gloss-white text-[clamp(1.7rem,5vw,3.5rem)] font-black"
+            className="font-display-cinema text-gloss-white text-[clamp(1.85rem,5.2vw,4rem)] font-extrabold"
           >
             {about.heading}
           </h2>

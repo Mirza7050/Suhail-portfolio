@@ -67,6 +67,19 @@ export function getDriveEmbedUrl(input: string): string | null {
   }
 }
 
+/**
+ * Resolves local /public paths, full https:// URLs, or relative Cloudflare R2 object keys
+ * when NEXT_PUBLIC_R2_BASE_URL is configured.
+ */
+export function resolveR2OrPublicUrl(src: string): string {
+  const trimmed = src.trim();
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/")) {
+    return trimmed;
+  }
+  const base = (process.env.NEXT_PUBLIC_R2_BASE_URL ?? "").replace(/\/+$/, "");
+  return base ? `${base}/${trimmed.replace(/^\/+/, "")}` : trimmed;
+}
+
 export function resolveVideoSource(video: WorkVideoSource): {
   kind: "mp4" | "iframe" | "empty";
   url: string | null;
@@ -75,7 +88,7 @@ export function resolveVideoSource(video: WorkVideoSource): {
   if (!src) return { kind: "empty", url: null };
 
   if (video.type === "mp4") {
-    return { kind: "mp4", url: src };
+    return { kind: "mp4", url: resolveR2OrPublicUrl(src) };
   }
 
   if (video.type === "youtube") {

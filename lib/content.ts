@@ -24,6 +24,23 @@ export interface WorkItem {
   video: WorkVideoSource;
 }
 
+export interface VaultClipItem {
+  id: string;
+  clipCode: string;
+  title: string;
+  client: string;
+  duration: string;
+  video: WorkVideoSource;
+}
+
+export interface VaultCategory {
+  slug: string;
+  code: string;
+  title: string;
+  r2Folder: string;
+  items: VaultClipItem[];
+}
+
 export interface StatItem {
   id: string;
   value: string;
@@ -36,8 +53,15 @@ export interface EditedForItem {
   initials: string;
   /** Optional logo path in /public (e.g. "/logos/mohit.png") — initials circle shows until added */
   logoSrc?: string;
-  name?: string;
-  handle: string;
+  name: string;
+  subtitle?: string;
+}
+
+export interface EditedForGroup {
+  id: string;
+  code: string;
+  label: string;
+  items: EditedForItem[];
 }
 
 export interface ServiceItem {
@@ -206,34 +230,181 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
   },
 ];
 
-const EDITED_FOR_ITEMS: EditedForItem[] = [
+function createVaultPlaceholders(
+  slug: string,
+  prefix: string,
+  count = 3
+): VaultClipItem[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    return {
+      id: `${slug}-${num}`,
+      clipCode: `${prefix}_${num}`,
+      title: "[TITLE]",
+      client: "[CLIENT]",
+      duration: "[DUR]",
+      video: { type: "mp4", src: "" },
+    };
+  });
+}
+
+/**
+ * Categorized 9:16 Shorts Vault sections (ready for Cloudflare R2 video URLs/keys).
+ * Populate `video.src` with either a full R2 public URL or an object key (e.g. "Ads/clip-01.mp4").
+ */
+const MORE_SHORTS_CATEGORIES: VaultCategory[] = [
+  {
+    slug: "ads",
+    code: "CAT 01",
+    title: "Ads",
+    r2Folder: "Ads",
+    items: createVaultPlaceholders("ads", "AD"),
+  },
+  {
+    slug: "advocate",
+    code: "CAT 02",
+    title: "Advocate",
+    r2Folder: "Advocate",
+    items: createVaultPlaceholders("advocate", "ADV"),
+  },
+  {
+    slug: "aesthetic",
+    code: "CAT 03",
+    title: "Aesthetic",
+    r2Folder: "Aesthetic",
+    items: createVaultPlaceholders("aesthetic", "AES"),
+  },
+  {
+    slug: "ai-story",
+    code: "CAT 04",
+    title: "AI Story",
+    r2Folder: "AI Story",
+    items: createVaultPlaceholders("ai-story", "AI"),
+  },
+  {
+    slug: "documentary",
+    code: "CAT 05",
+    title: "Documentary",
+    r2Folder: "Documentary",
+    items: createVaultPlaceholders("documentary", "DOC"),
+  },
+  {
+    slug: "event",
+    code: "CAT 06",
+    title: "Event",
+    r2Folder: "Event",
+    items: createVaultPlaceholders("event", "EVT"),
+  },
+  {
+    slug: "finance",
+    code: "CAT 07",
+    title: "Finance",
+    r2Folder: "Finance",
+    items: createVaultPlaceholders("finance", "FIN"),
+  },
+  {
+    slug: "motion-graphics",
+    code: "CAT 08",
+    title: "Motion Graphics",
+    r2Folder: "Motion Graphics",
+    items: createVaultPlaceholders("motion-graphics", "MG"),
+  },
+  {
+    slug: "speedramps",
+    code: "CAT 09",
+    title: "SpeedRamps",
+    r2Folder: "SpeedRamps",
+    items: createVaultPlaceholders("speedramps", "SR"),
+  },
+  {
+    slug: "talking-heads",
+    code: "CAT 10",
+    title: "Talking Heads",
+    r2Folder: "Talking Heads",
+    items: createVaultPlaceholders("talking-heads", "TH"),
+  },
+  {
+    slug: "ugcs",
+    code: "CAT 11",
+    title: "UGCs",
+    r2Folder: "UGCs",
+    items: createVaultPlaceholders("ugcs", "UGC"),
+  },
+  {
+    slug: "ui-animations",
+    code: "CAT 12",
+    title: "UI Animations",
+    r2Folder: "UI Animations",
+    items: createVaultPlaceholders("ui-animations", "UI"),
+  },
+  {
+    slug: "vlogs",
+    code: "CAT 13",
+    title: "Vlogs",
+    r2Folder: "Vlogs",
+    items: createVaultPlaceholders("vlogs", "VLG"),
+  },
+];
+
+const EDITED_FOR_BRANDS: EditedForItem[] = [
+  { id: "airtel", initials: "AT", name: "Airtel" },
+  { id: "tide", initials: "TD", name: "Tide" },
+  { id: "mtv-hustle", initials: "MH", name: "MTV Hustle" },
+  { id: "bajaj", initials: "BJ", name: "Bajaj" },
+  { id: "kohler-india", initials: "KI", name: "Kohler India" },
+];
+
+const EDITED_FOR_CREATORS: EditedForItem[] = [
   {
     id: "mohit-chauhan",
     initials: "MC",
-    name: "Mohit Chauhan",
-    handle: "@the_mohit.chauhan",
+    name: "Adv. The Mohit Chauhan",
+    subtitle: "@the_mohit.chauhan",
   },
   {
-    id: "skyhighmusic",
-    initials: "SH",
-    handle: "@skyhighmusic.official",
+    id: "taslim-ahamad",
+    initials: "TA",
+    name: "Adv. Taslim Ahamad",
   },
   {
-    id: "editvo",
-    initials: "EV",
-    handle: "@editvo",
+    id: "smriti-dubey",
+    initials: "SD",
+    name: "Smriti Dubey",
+    subtitle: "f/o Rippl",
   },
   {
-    id: "truthontrack",
-    initials: "TT",
-    handle: "@truthontrack",
+    id: "aditya-dua",
+    initials: "AD",
+    name: "Aditya Dua",
+    subtitle: "CEO of TECHNO ENGINEERS",
+  },
+  {
+    id: "rishabh-gemini",
+    initials: "RG",
+    name: "Rishabh Gemini",
+    subtitle: "of the_foodie_bae (insta)",
+  },
+];
+
+const EDITED_FOR_GROUPS: EditedForGroup[] = [
+  {
+    id: "brands",
+    code: "01",
+    label: "BRANDS",
+    items: EDITED_FOR_BRANDS,
+  },
+  {
+    id: "creators",
+    code: "02",
+    label: "CREATORS",
+    items: EDITED_FOR_CREATORS,
   },
 ];
 
 export const SITE_CONTENT = {
   meta: {
     brand: "SUHAIL.EDITZZZ",
-    title: "SUHAIL.EDITZZZ — Video Editor | Content Strategist",
+    title: "SUHAIL.EDITZZZ — Sr. Video Editor | Content Strategist",
     description:
       "Crafting high-impact edits that grab attention and drive engagement. Video editing, content strategy, corporate videos, and creative edits.",
     totalTimelineLabel: "01:00:00",
@@ -262,10 +433,11 @@ export const SITE_CONTENT = {
     backdropWord: "PORTFOLIO",
     studioLines: ["KEYFRAME", "STUDIOZZZ"],
     name: "SUHAIL.EDITZZZ",
-    role: "Video Editor | Content Strategist",
+    nameLines: ["SUHAIL.", "EDITZZZ"],
+    role: "Sr. Video Editor | Content Strategist",
     locationBadge: "INDIA • ENGLISH, HINDI",
-    portraitSrc: "/suhail-cutout-teal.png",
-    portraitAlt: "Portrait of video editor Suhail",
+    portraitSrc: "/suhail-cutout-img3619.png",
+    portraitAlt: "Portrait of Sr. Video Editor Suhail",
     primaryCta: {
       label: "See my work",
       href: "#long-videos",
@@ -326,12 +498,21 @@ export const SITE_CONTENT = {
       },
       items: SHORT_VIDEO_ITEMS,
     },
+    vault: {
+      eyebrow: "VAULT // 13 CATEGORIES • 9:16 VERTICAL ARCHIVE",
+      heading: "SHORTS VAULT",
+      subheading:
+        "Every short-form edit organized by genre and craft. Jump to any category from the floating bar and click any clip to load video on demand.",
+      comingSoonHint:
+        "Upload this clip to Cloudflare R2 and add its URL or object key in lib/content.ts.",
+      categories: MORE_SHORTS_CATEGORIES,
+    },
   },
 
   editedFor: {
     sectionCode: "TRACK 04",
     heading: "EDITED FOR",
-    items: EDITED_FOR_ITEMS,
+    groups: EDITED_FOR_GROUPS,
   },
 
   about: {

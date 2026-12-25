@@ -339,6 +339,17 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("pointermove", handleGlassPointerMove, { passive: true });
 
+    // Always start at top on page reload (never restore mid-page scroll)
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const navEntry = performance.getEntriesByType?.("navigation")?.[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navEntry?.type === "reload" || !window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+
     // Buttery inertia wheel & anchor scrolling driven inside the single rAF loop (desktop mouse wheel only; touch stays native)
     let smoothCurrent = window.scrollY;
     let smoothTarget = window.scrollY;
