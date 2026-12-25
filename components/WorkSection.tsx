@@ -71,24 +71,14 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
             }}
           >
             {item.video.poster && !posterFailed ? (
-              <>
-                <img
-                  src={item.video.poster}
-                  alt={item.title}
-                  referrerPolicy="no-referrer"
-                  onError={() => setPosterFailed(true)}
-                  className="absolute inset-0 h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-75"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 50%, rgba(3,24,27,0.34) 0%, rgba(3,24,27,0.08) 72%)",
-                  }}
-                />
-              </>
+              <img
+                src={item.video.poster}
+                alt={item.title}
+                referrerPolicy="no-referrer"
+                onError={() => setPosterFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
             ) : (
               <div
                 aria-hidden="true"
@@ -111,19 +101,34 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
               </span>
             </div>
 
-            {/* Center play CTA / coming soon */}
-            <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg transition-all duration-200 group-hover:scale-110 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]">
-                {hasVideo ? (
+            {hasVideo ? (
+              <>
+                {/* Subtle corner play indicator */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#041d20]/75 text-[#f0fdfb] backdrop-blur-md transition-all duration-200 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]"
+                >
+                  <Play className="ml-0.5 h-3 w-3 fill-current" />
+                </span>
+
+                {/* Clean hover-only play icon (zero text covering thumbnail) */}
+                <span
+                  aria-hidden="true"
+                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#82ECE4]/60 bg-[#041d20]/75 text-[#f0fdfb] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#2ED4C7] group-hover:text-[#041d20] group-hover:opacity-100"
+                >
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
-                ) : (
+                </span>
+              </>
+            ) : (
+              <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg">
                   <Film className="h-4 w-4" />
-                )}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/90">
-                {hasVideo ? "Click to load video" : comingSoonLabel}
-              </span>
-            </div>
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/90">
+                  {comingSoonLabel}
+                </span>
+              </div>
+            )}
 
             {/* Bottom duration tag (shown when populated) */}
             {!isPlaceholderText(item.duration) && (
