@@ -435,7 +435,6 @@ export const SITE_CONTENT = {
     name: "SUHAIL.EDITZZZ",
     nameLines: ["SUHAIL.", "EDITZZZ"],
     role: "Sr. Video Editor | Content Strategist",
-    locationBadge: "INDIA • ENGLISH, HINDI",
     portraitSrc: "/suhail-cutout-img3619.png",
     portraitAlt: "Portrait of Sr. Video Editor Suhail",
     primaryCta: {

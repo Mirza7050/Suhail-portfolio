@@ -1,4 +1,4 @@
-import { ArrowDownRight, Mail, MapPin } from "lucide-react";
+import { ArrowDownRight, Mail } from "lucide-react";
 import { SITE_CONTENT } from "@/lib/content";
 
 export function HeroSection() {
@@ -96,17 +96,6 @@ export function HeroSection() {
                 <Mail className="h-3.5 w-3.5 text-[#2ED4C7]" />
                 <span>{hero.secondaryCta.label}</span>
               </a>
-            </div>
-
-            {/* Location line */}
-            <div
-              data-build="pop"
-              data-build-priority="5"
-              data-build-label="LOC"
-              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-normal tracking-[0.04em] text-[#D9FAF6]/78 sm:mt-3.5 sm:text-xs"
-            >
-              <MapPin className="h-3 w-3 text-[#2ED4C7]" />
-              <span>{hero.locationBadge}</span>
             </div>
           </div>
 

@@ -9,8 +9,9 @@ interface RenderLoaderProps {
   reducedMotion: boolean;
 }
 
-const TOTAL_FRAMES = 120;
 const EXIT_DURATION_MS = 620;
+const RING_RADIUS = 62;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
   const [progress, setProgress] = useState(reducedMotion ? 100 : 0);
@@ -81,9 +82,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     return () => cancelAnimationFrame(rafId);
   }, [beginExit, onComplete, reducedMotion]);
 
-  const currentFrame = String(
-    Math.min(TOTAL_FRAMES, Math.max(1, Math.round((progress / 100) * TOTAL_FRAMES)))
-  ).padStart(4, "0");
+  const ringOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
 
   const handleSkip = () => {
     setProgress(100);
@@ -99,8 +98,9 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
       aria-live="polite"
       aria-label="Loading portfolio"
     >
-      {/* Background fades out while logo flies smoothly to the navbar slot */}
+      {/* Clean seamless Teal Ocean backdrop fading smoothly while logo flies to navbar */}
       <div
+        aria-hidden="true"
         className={`absolute inset-0 bg-[#041d20] transition-opacity duration-500 ${
           exiting ? "opacity-0" : "opacity-100"
         }`}
@@ -109,95 +109,112 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(15, 163, 168, 0.28) 0%, rgba(4, 29, 32, 0) 62%)",
+              "radial-gradient(circle at 50% 48%, rgba(46, 212, 199, 0.24) 0%, rgba(11, 107, 110, 0.22) 34%, rgba(4, 29, 32, 0) 68%)",
           }}
         />
       </div>
 
-      {/* Big logo centered above the card — shrinks & flies into navbar logo spot on finish */}
-      <div
-        ref={logoRef}
-        className="relative z-20 mb-6 flex items-center justify-center will-change-transform"
-        style={{
-          transform: exiting && flyTransform ? flyTransform : undefined,
-          transition: exiting
-            ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease"
-            : undefined,
-          opacity: exiting && !flyTransform ? 0 : 1,
-        }}
-      >
-        <div className={exiting ? "" : "logo-pulse"}>
-          <BrandLogo
-            className="h-[72px] w-[72px] sm:h-[88px] sm:w-[88px]"
-            borderWidth={3}
-            hoverScale={false}
-          />
-        </div>
-      </div>
-
-      {/* Render card */}
-      <div
-        className={`liquid-glass-pill relative z-10 w-full max-w-md rounded-3xl p-5 transition-all duration-400 sm:p-6 ${
-          exiting ? "opacity-0 scale-[0.97]" : "opacity-100 scale-100"
-        }`}
-      >
-        {/* Top bar */}
-        <div className="mb-4 flex items-center justify-between border-b border-[#D9FAF6]/12 pb-3">
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] text-[#D9FAF6]/85 sm:text-[11px]">
-            <BrandLogo
-              className="h-5 w-5"
-              borderWidth={2}
-              hoverScale={false}
-              alt=""
-            />
-            <span>
-              {progress >= 100 ? SITE_CONTENT.loader.readyLabel : SITE_CONTENT.loader.statusLabel}
-            </span>
-          </div>
-          <span className="font-mono text-[10px] text-[#bceae5]/70">
-            {currentFrame} / {String(TOTAL_FRAMES).padStart(4, "0")}
-          </span>
-        </div>
-
-        {/* File name & percentage */}
-        <div className="mb-2.5 flex items-baseline justify-between gap-3">
-          <p className="truncate font-mono text-xs text-[#f0fdfb] sm:text-sm">
-            {SITE_CONTENT.loader.filename}
-          </p>
-          <span className="shrink-0 font-display-cinema text-xl font-black text-[#f0fdfb] sm:text-2xl">
-            {progress}%
-          </span>
-        </div>
-
-        {/* Render bar track */}
-        <div className="relative h-2.5 w-full overflow-hidden rounded-full border border-[#D9FAF6]/16 bg-[#03181b]">
+      {/* Centered Logo inside Loading Circle */}
+      <div className="relative z-20 flex flex-col items-center text-center">
+        <div className="relative flex h-[144px] w-[144px] items-center justify-center sm:h-[164px] sm:w-[164px]">
+          {/* Soft ambient halo behind circle */}
           <div
-            className="h-full rounded-full transition-[width] duration-75"
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-2 rounded-full blur-xl transition-opacity duration-300 ${
+              exiting ? "opacity-0" : "opacity-100"
+            }`}
             style={{
-              width: `${progress}%`,
               background:
-                "linear-gradient(90deg, #0B6B6E 0%, #0FA3A8 48%, #2ED4C7 82%, #82ECE4 100%)",
-              boxShadow: "0 0 18px rgba(46, 212, 199, 0.58)",
+                "radial-gradient(circle, rgba(46, 212, 199, 0.34) 0%, rgba(15, 163, 168, 0.1) 60%, transparent 80%)",
             }}
           />
+
+          {/* Progress Ring */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 140 140"
+            className={`absolute inset-0 h-full w-full -rotate-90 transition-opacity duration-300 ${
+              exiting ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <circle
+              cx="70"
+              cy="70"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="rgba(217, 250, 246, 0.12)"
+              strokeWidth="2.5"
+            />
+            <circle
+              cx="70"
+              cy="70"
+              r={RING_RADIUS}
+              fill="none"
+              stroke="url(#loader-ring-gradient)"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeDasharray={RING_CIRCUMFERENCE}
+              strokeDashoffset={ringOffset}
+              style={{
+                filter: "drop-shadow(0 0 10px rgba(46, 212, 199, 0.72))",
+              }}
+            />
+            <defs>
+              <linearGradient id="loader-ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#0FA3A8" />
+                <stop offset="55%" stopColor="#2ED4C7" />
+                <stop offset="100%" stopColor="#D9FAF6" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          {/* Flying BrandLogo */}
           <div
-            className="absolute top-0 bottom-0 w-[2px] bg-[#D9FAF6]"
-            style={{ left: `calc(${progress}% - 1px)` }}
-          />
+            ref={logoRef}
+            className="relative z-20 flex items-center justify-center will-change-transform"
+            style={{
+              transform: exiting && flyTransform ? flyTransform : undefined,
+              transition: exiting
+                ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease"
+                : undefined,
+              opacity: exiting && !flyTransform ? 0 : 1,
+            }}
+          >
+            <div className={exiting ? "" : "logo-pulse"}>
+              <BrandLogo
+                className="h-[82px] w-[82px] sm:h-[94px] sm:w-[94px]"
+                borderWidth={3}
+                hoverScale={false}
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Spec strip + skip */}
-        <div className="mt-3.5 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.12em] text-[#bceae5]/75">
-          <span className="truncate">{SITE_CONTENT.loader.spec}</span>
-          <button
-            type="button"
-            onClick={handleSkip}
-            className="shrink-0 text-[#f0fdfb]/80 underline-offset-4 transition-colors hover:text-[#2ED4C7] hover:underline"
-          >
-            {SITE_CONTENT.loader.skipLabel}
-          </button>
+        {/* Brand Name + Minimal Percentage below Logo */}
+        <div
+          className={`mt-6 flex flex-col items-center gap-2 transition-all duration-[400ms] ${
+            exiting ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100"
+          }`}
+        >
+          <p className="font-display-cinema text-gloss-white text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">
+            {SITE_CONTENT.meta.brand}
+          </p>
+          <p className="text-xs font-normal tracking-[0.04em] tabular-nums text-[#82ECE4]/85 sm:text-[13px]">
+            {progress}%
+          </p>
         </div>
       </div>
+
+      {/* Subtle Skip action */}
+      <button
+        type="button"
+        onClick={handleSkip}
+        className={`liquid-glass-pill fixed bottom-7 z-20 cursor-pointer rounded-full px-4 py-1.5 text-[11px] font-medium tracking-[0.02em] text-[#bceae5] transition-all duration-300 hover:border-[#2ED4C7]/60 hover:text-[#f0fdfb] ${
+          exiting ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
+        {SITE_CONTENT.loader.skipLabel}
+      </button>
     </div>
   );
 }
