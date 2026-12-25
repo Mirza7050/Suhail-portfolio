@@ -18,7 +18,7 @@ import {
   type VaultCategory,
   type VaultClipItem,
 } from "@/lib/content";
-import { resolveVideoSource } from "@/lib/media";
+import { isPlaceholderText, resolveVideoSource } from "@/lib/media";
 
 interface SelectedVaultClip {
   categoryTitle: string;
@@ -39,6 +39,7 @@ function VaultClipCard({
 }) {
   const media = resolveVideoSource(clip.video);
   const hasVideo = media.kind !== "empty";
+  const [posterFailed, setPosterFailed] = useState(false);
 
   return (
     <article className="clip-card group flex flex-col overflow-hidden">
@@ -51,70 +52,82 @@ function VaultClipCard({
         <span className="truncate text-[#82ECE4]/80">{categoryTitle}</span>
       </div>
 
-      {/* 9:16 vertical viewport */}
+      {/* Full-bleed 9:16 vertical viewport (zero empty side gutters) */}
       <button
         type="button"
         onClick={onSelect}
-        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/80 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
+        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
         aria-label={`${hasVideo ? "Play" : "Preview"} ${clip.clipCode} in ${categoryTitle}`}
       >
-        <div className="flex aspect-[4/5] w-full items-center justify-center p-4">
-          <div
-            className="relative flex h-full aspect-[9/16] flex-col items-center justify-center overflow-hidden rounded-xl border border-[#D9FAF6]/16 transition-all duration-300 group-hover:border-[#2ED4C7]/75"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 40%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0.94) 74%)",
-            }}
-          >
-            {clip.video.poster ? (
+        <div
+          className="relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 40%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0.94) 74%)",
+          }}
+        >
+          {clip.video.poster && !posterFailed ? (
+            <>
               <img
                 src={clip.video.poster}
                 alt={clip.title}
-                className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+                referrerPolicy="no-referrer"
+                onError={() => setPosterFailed(true)}
+                className="absolute inset-0 h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-            ) : (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-75"
                 style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(217,250,246,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,250,246,0.16) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
+                  background:
+                    "radial-gradient(circle at 50% 50%, rgba(3,24,27,0.34) 0%, rgba(3,24,27,0.08) 72%)",
                 }}
               />
-            )}
+            </>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-20"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(217,250,246,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,250,246,0.16) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            />
+          )}
 
-            {/* Format badges */}
-            <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
-              <span className="rounded border border-[#D9FAF6]/22 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D9FAF6]/90">
-                9:16
-              </span>
-              <span className="rounded border border-[#D9FAF6]/16 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#82ECE4]/90">
-                {clip.video.type === "mp4" ? "R2" : clip.video.type}
-              </span>
-            </div>
+          {/* Format badges */}
+          <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
+            <span className="rounded border border-[#D9FAF6]/22 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D9FAF6]/90">
+              9:16
+            </span>
+            <span className="rounded border border-[#D9FAF6]/16 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#82ECE4]/90">
+              {clip.video.type === "mp4" ? "R2" : clip.video.type}
+            </span>
+          </div>
 
-            {/* Play / Coming soon */}
-            <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg transition-all duration-200 group-hover:scale-110 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]">
-                {hasVideo ? (
-                  <Play className="ml-0.5 h-4 w-4 fill-current" />
-                ) : (
-                  <Film className="h-4 w-4" />
-                )}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/90">
-                {hasVideo ? "Click to play" : comingSoonLabel}
-              </span>
-            </div>
+          {/* Play / Coming soon */}
+          <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D9FAF6]/35 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg transition-all duration-200 group-hover:scale-110 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]">
+              {hasVideo ? (
+                <Play className="ml-0.5 h-4 w-4 fill-current" />
+              ) : (
+                <Film className="h-4 w-4" />
+              )}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/95">
+              {hasVideo ? "Click to play" : comingSoonLabel}
+            </span>
+          </div>
 
-            {/* Duration */}
-            <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
+          {/* Duration (shown when populated) */}
+          {!isPlaceholderText(clip.duration) && (
+            <div className="absolute right-2.5 bottom-2.5 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
               <Clock3 className="h-2.5 w-2.5" />
               <span>{clip.duration}</span>
             </div>
-          </div>
+          )}
         </div>
       </button>
 
@@ -128,12 +141,14 @@ function VaultClipCard({
             <PlaceholderText text={clip.title} />
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-[#D9FAF6]/10 pt-2.5">
-          <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
-            Client
-          </span>
-          <PlaceholderText text={clip.client} className="text-[11px]" />
-        </div>
+        {!isPlaceholderText(clip.client) && (
+          <div className="flex items-center justify-between gap-2 border-t border-[#D9FAF6]/10 pt-2.5">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+              Client
+            </span>
+            <PlaceholderText text={clip.client} className="text-[11px]" />
+          </div>
+        )}
       </div>
     </article>
   );
@@ -368,7 +383,7 @@ export function MoreShortsVault() {
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2ED4C7]/40 bg-[#0FA3A8]/20 px-3.5 py-1.5 text-[#82ECE4]">
                 <Cloud className="h-3 w-3" />
-                <span>Cloudflare R2 Ready</span>
+                <span>Google Drive • On-Demand</span>
               </span>
             </div>
           </div>
@@ -495,9 +510,13 @@ export function MoreShortsVault() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9FAF6]/14 bg-[#041d20]/90 px-4 py-3 text-xs">
               <div className="flex flex-wrap items-center gap-2.5">
                 <PlaceholderText text={selected.clip.title} />
-                <PlaceholderText text={selected.clip.client} className="text-[11px]" />
+                {!isPlaceholderText(selected.clip.client) && (
+                  <PlaceholderText text={selected.clip.client} className="text-[11px]" />
+                )}
               </div>
-              <PlaceholderText text={selected.clip.duration} className="text-[10px]" />
+              {!isPlaceholderText(selected.clip.duration) && (
+                <PlaceholderText text={selected.clip.duration} className="text-[10px]" />
+              )}
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Film, Play, X, ExternalLink, Clock3, Sparkles, ArrowRight } from "lucide-react";
 import { SITE_CONTENT, type WorkItem } from "@/lib/content";
-import { resolveVideoSource } from "@/lib/media";
+import { isPlaceholderText, resolveVideoSource } from "@/lib/media";
 import { PlaceholderText } from "@/components/PlaceholderText";
 
 interface ClipCardProps {
@@ -16,6 +16,7 @@ interface ClipCardProps {
 function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
   const media = resolveVideoSource(item.video);
   const hasVideo = media.kind !== "empty";
+  const [posterFailed, setPosterFailed] = useState(false);
 
   return (
     <article
@@ -38,30 +39,56 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
       <button
         type="button"
         onClick={() => onSelect(item)}
-        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/80 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
+        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
         aria-label={`${hasVideo ? "Play" : "Preview"} ${item.clipCode} ${item.category}`}
       >
         <div
-          className={`flex w-full items-center justify-center p-4 ${
-            item.aspect === "9:16" ? "aspect-[4/5]" : "aspect-[16/10]"
+          className={`relative flex w-full items-center justify-center overflow-hidden ${
+            item.aspect === "9:16" ? "aspect-[4/5]" : "aspect-[16/9]"
           }`}
         >
+          {/* Ambient blurred poster glow filling 9:16 side space (zero dead borders, zero caption cropping) */}
+          {item.aspect === "9:16" && item.video.poster && !posterFailed && (
+            <img
+              src={item.video.poster}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
+              loading="lazy"
+            />
+          )}
+
           <div
-            className={`relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-[#D9FAF6]/16 transition-all duration-300 group-hover:border-[#2ED4C7]/75 ${
-              item.aspect === "9:16" ? "h-full aspect-[9/16]" : "w-full aspect-[16/9]"
+            className={`relative z-10 flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${
+              item.aspect === "9:16"
+                ? "h-full aspect-[9/16] shadow-[0_0_32px_rgba(0,0,0,0.6)]"
+                : "h-full w-full"
             }`}
             style={{
               background:
                 "radial-gradient(circle at 50% 40%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0.94) 74%)",
             }}
           >
-            {item.video.poster ? (
-              <img
-                src={item.video.poster}
-                alt={item.title}
-                className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
+            {item.video.poster && !posterFailed ? (
+              <>
+                <img
+                  src={item.video.poster}
+                  alt={item.title}
+                  referrerPolicy="no-referrer"
+                  onError={() => setPosterFailed(true)}
+                  className="absolute inset-0 h-full w-full object-cover opacity-95 transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-75"
+                  style={{
+                    background:
+                      "radial-gradient(circle at 50% 50%, rgba(3,24,27,0.34) 0%, rgba(3,24,27,0.08) 72%)",
+                  }}
+                />
+              </>
             ) : (
               <div
                 aria-hidden="true"
@@ -98,11 +125,13 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
               </span>
             </div>
 
-            {/* Bottom duration tag */}
-            <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
-              <Clock3 className="h-2.5 w-2.5" />
-              <span>{item.duration}</span>
-            </div>
+            {/* Bottom duration tag (shown when populated) */}
+            {!isPlaceholderText(item.duration) && (
+              <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
+                <Clock3 className="h-2.5 w-2.5" />
+                <span>{item.duration}</span>
+              </div>
+            )}
           </div>
         </div>
       </button>
