@@ -569,18 +569,17 @@ export const SITE_CONTENT = {
 
   work: {
     comingSoonLabel: "Video coming soon",
-    emptyHint:
-      "Add a local MP4 path, YouTube link, or Google Drive link in lib/content.ts to play this clip.",
+    emptyHint: "Add a video URL in lib/content.ts to play this clip.",
     longVideos: {
       sectionCode: "TRACK 02",
       heading: "BEST LONG VIDEOS",
-      subheading: "6 featured widescreen edits. Click any clip to load video on demand.",
+      subheading: "6 featured widescreen edits. Tap any clip to play inline.",
       items: LONG_VIDEO_ITEMS,
     },
     shortVideos: {
       sectionCode: "TRACK 03",
       heading: "BEST SHORT VIDEOS",
-      subheading: "6 featured Reels & Shorts. Click any clip to load video on demand.",
+      subheading: "6 featured Reels & Shorts. Tap any clip to play inline.",
       moreButton: {
         label: "Dont Click or u will be Amazed",
         href: "/more-shorts",
@@ -591,9 +590,8 @@ export const SITE_CONTENT = {
       eyebrow: "VAULT // 13 CATEGORIES • 9:16 VERTICAL ARCHIVE",
       heading: "SHORTS VAULT",
       subheading:
-        "Every short-form edit organized by genre and craft. Jump to any category from the floating bar and click any clip to load video on demand.",
-      comingSoonHint:
-        "Upload this clip to Cloudflare R2 and add its URL or object key in lib/content.ts.",
+        "Every short-form edit organized by genre and craft. Jump to any category from the floating bar and tap any clip to play inline.",
+      comingSoonHint: "Add a video URL in lib/content.ts to play this clip.",
       categories: MORE_SHORTS_CATEGORIES,
     },
   },

@@ -42,33 +42,47 @@ export function getYouTubeEmbedUrl(input: string): string | null {
   }
 }
 
-/**
- * Converts a Google Drive share link or file ID into a /preview iframe URL.
- */
-export function getDriveEmbedUrl(input: string): string | null {
+function extractDriveFileId(input: string): string | null {
   const raw = input.trim();
   if (!raw) return null;
 
   // Bare Drive file ID
   if (/^[a-zA-Z0-9_-]{20,}$/.test(raw)) {
-    return `https://drive.google.com/file/d/${raw}/preview`;
+    return raw;
   }
 
   try {
     const url = new URL(raw);
     if (!url.hostname.includes("drive.google.com")) return null;
-
     const match = url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-    const id = match?.[1] ?? url.searchParams.get("id") ?? "";
-    if (!id) return null;
-    return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+    return match?.[1] ?? url.searchParams.get("id") ?? null;
   } catch {
     return null;
   }
 }
 
 /**
- * Resolves local /public paths, full https:// URLs, or relative Cloudflare R2 object keys
+ * Routes a Drive file ID through our same-origin byte-range streaming endpoint
+ * (/api/video/[id]) so native HTML5 <video> plays inline on one tap with zero
+ * CORS/CORP errors and zero external player branding.
+ */
+export function getDriveDirectStreamUrl(input: string): string | null {
+  const id = extractDriveFileId(input);
+  if (!id) return null;
+  return `/api/video/${encodeURIComponent(id)}`;
+}
+
+/**
+ * Converts a Google Drive share link or file ID into a /preview iframe fallback URL.
+ */
+export function getDriveEmbedUrl(input: string): string | null {
+  const id = extractDriveFileId(input);
+  if (!id) return null;
+  return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+}
+
+/**
+ * Resolves local /public paths, full https:// URLs, or relative object keys
  * when NEXT_PUBLIC_R2_BASE_URL is configured.
  */
 export function resolveR2OrPublicUrl(src: string): string {
@@ -83,23 +97,29 @@ export function resolveR2OrPublicUrl(src: string): string {
 export function resolveVideoSource(video: WorkVideoSource): {
   kind: "mp4" | "iframe" | "empty";
   url: string | null;
+  fallbackUrl: string | null;
 } {
   const src = video.src.trim();
-  if (!src) return { kind: "empty", url: null };
+  if (!src) return { kind: "empty", url: null, fallbackUrl: null };
 
   if (video.type === "mp4") {
-    return { kind: "mp4", url: resolveR2OrPublicUrl(src) };
+    return { kind: "mp4", url: resolveR2OrPublicUrl(src), fallbackUrl: null };
   }
 
   if (video.type === "youtube") {
     const embed = getYouTubeEmbedUrl(src);
-    return embed ? { kind: "iframe", url: embed } : { kind: "empty", url: null };
+    return embed
+      ? { kind: "iframe", url: embed, fallbackUrl: null }
+      : { kind: "empty", url: null, fallbackUrl: null };
   }
 
   if (video.type === "drive") {
+    const direct = getDriveDirectStreamUrl(src);
     const embed = getDriveEmbedUrl(src);
-    return embed ? { kind: "iframe", url: embed } : { kind: "empty", url: null };
+    return direct
+      ? { kind: "mp4", url: direct, fallbackUrl: embed }
+      : { kind: "empty", url: null, fallbackUrl: null };
   }
 
-  return { kind: "empty", url: null };
+  return { kind: "empty", url: null, fallbackUrl: null };
 }

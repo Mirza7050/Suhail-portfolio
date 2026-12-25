@@ -1,8 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Film, Play, X, ExternalLink, Clock3, Sparkles, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Film,
+  Play,
+  X,
+  Clock3,
+  Sparkles,
+  ArrowRight,
+  Loader2,
+} from "lucide-react";
 import { SITE_CONTENT, type WorkItem } from "@/lib/content";
 import { isPlaceholderText, resolveVideoSource } from "@/lib/media";
 import { PlaceholderText } from "@/components/PlaceholderText";
@@ -10,13 +18,55 @@ import { PlaceholderText } from "@/components/PlaceholderText";
 interface ClipCardProps {
   item: WorkItem;
   comingSoonLabel: string;
-  onSelect: (item: WorkItem) => void;
+  isPlaying: boolean;
+  onStartPlay: (id: string) => void;
+  onStopPlay: () => void;
 }
 
-function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
+function ClipCard({
+  item,
+  comingSoonLabel,
+  isPlaying,
+  onStartPlay,
+  onStopPlay,
+}: ClipCardProps) {
   const media = resolveVideoSource(item.video);
-  const hasVideo = media.kind !== "empty";
+  const hasVideo = media.kind !== "empty" && Boolean(media.url);
   const [posterFailed, setPosterFailed] = useState(false);
+  const [buffering, setBuffering] = useState(false);
+  const [useFallbackEmbed, setUseFallbackEmbed] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (!isPlaying) {
+      setBuffering(false);
+      setUseFallbackEmbed(false);
+      return;
+    }
+
+    if (media.kind === "mp4" && !useFallbackEmbed) {
+      setBuffering(true);
+      const vid = videoRef.current;
+      if (vid) {
+        const playPromise = vid.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            // Autoplay rejected only in rare browser policy cases; native controls remain clickable
+            setBuffering(false);
+          });
+        }
+      }
+    }
+  }, [isPlaying, media.kind, useFallbackEmbed]);
+
+  const handleMp4Error = () => {
+    if (media.fallbackUrl) {
+      setUseFallbackEmbed(true);
+      setBuffering(false);
+    } else {
+      setBuffering(false);
+    }
+  };
 
   return (
     <article
@@ -27,7 +77,11 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
       {/* Clip header bar */}
       <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
         <div className="flex items-center gap-2 text-[#F1FDFF]/85">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              isPlaying ? "rec-dot bg-[#6EE0EC]" : "bg-[#0FC0D0]"
+            }`}
+          />
           <span>{item.clipCode}</span>
           <span className="text-[#5C9BA3]">•</span>
           <span className="text-[#A6DCE3]">{item.category}</span>
@@ -35,136 +89,167 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
         <span className="text-[#5C9BA3]">{item.timecode}</span>
       </div>
 
-      {/* Aspect-aware click-to-load media viewport */}
-      <button
-        type="button"
-        onClick={() => onSelect(item)}
-        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#011215]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FC0D0]"
-        aria-label={`${hasVideo ? "Play" : "Preview"} ${item.clipCode} ${item.category}`}
+      {/* Inline one-tap media viewport (stays inside card, never forces fullscreen) */}
+      <div
+        className={`relative flex w-full items-center justify-center overflow-hidden bg-[#011215]/90 ${
+          item.aspect === "9:16" ? "aspect-[4/5]" : "aspect-[16/9]"
+        }`}
       >
+        {/* Ambient blurred poster glow filling 9:16 side space */}
+        {item.aspect === "9:16" && item.video.poster && !posterFailed && (
+          <img
+            src={item.video.poster}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
+            loading="lazy"
+          />
+        )}
+
         <div
-          className={`relative flex w-full items-center justify-center overflow-hidden ${
-            item.aspect === "9:16" ? "aspect-[4/5]" : "aspect-[16/9]"
+          className={`relative z-10 flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${
+            item.aspect === "9:16"
+              ? "h-full aspect-[9/16] shadow-[0_0_32px_rgba(0,0,0,0.6)]"
+              : "h-full w-full"
           }`}
+          style={{
+            background:
+              "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
+          }}
         >
-          {/* Ambient blurred poster glow filling 9:16 side space (zero dead borders, zero caption cropping) */}
-          {item.aspect === "9:16" && item.video.poster && !posterFailed && (
-            <img
-              src={item.video.poster}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
-              loading="lazy"
-            />
+          {isPlaying && hasVideo ? (
+            <>
+              {/* Close inline player button */}
+              <button
+                type="button"
+                onClick={onStopPlay}
+                className="absolute top-2 right-2 z-30 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#D6FAFD]/35 bg-[#011316]/85 text-[#F1FDFF] backdrop-blur-md transition-colors hover:border-[#6EE0EC] hover:bg-[#0FC0D0] hover:text-[#011316]"
+                aria-label={`Close ${item.title}`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+
+              {media.kind === "mp4" && !useFallbackEmbed && media.url ? (
+                <>
+                  <video
+                    ref={videoRef}
+                    src={media.url}
+                    poster={item.video.poster}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="auto"
+                    controlsList="nodownload"
+                    onWaiting={() => setBuffering(true)}
+                    onPlaying={() => setBuffering(false)}
+                    onCanPlay={() => setBuffering(false)}
+                    onError={handleMp4Error}
+                    className="h-full w-full bg-[#010d10] object-contain"
+                  />
+                  {buffering && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-[#010d10]/35"
+                    >
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#6EE0EC]/45 bg-[#011316]/80 text-[#6EE0EC] shadow-lg backdrop-blur-md">
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                      </span>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <iframe
+                  src={useFallbackEmbed && media.fallbackUrl ? media.fallbackUrl : media.url ?? ""}
+                  title={`${item.title} video player`}
+                  className="h-full w-full border-0 bg-[#010d10]"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                />
+              )}
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => hasVideo && onStartPlay(item.id)}
+              disabled={!hasVideo}
+              className={`relative flex h-full w-full items-center justify-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FC0D0] ${
+                hasVideo ? "cursor-pointer" : "cursor-default"
+              }`}
+              aria-label={`${hasVideo ? "Play" : "Unavailable"} ${item.title}`}
+            >
+              {item.video.poster && !posterFailed ? (
+                <img
+                  src={item.video.poster}
+                  alt={item.title}
+                  referrerPolicy="no-referrer"
+                  onError={() => setPosterFailed(true)}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(214,250,253,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,250,253,0.16) 1px, transparent 1px)",
+                    backgroundSize: "24px 24px",
+                  }}
+                />
+              )}
+
+              {/* Aspect ratio badge only (no Drive/source text) */}
+              <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
+                <span className="rounded border border-[#D6FAFD]/22 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D6FAFD]/90">
+                  {item.aspect}
+                </span>
+              </div>
+
+              {hasVideo ? (
+                <>
+                  {/* Always-visible compact play badge */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#011316]/75 text-[#F1FDFF] backdrop-blur-md transition-all duration-200 group-hover:border-[#6EE0EC] group-hover:bg-[#0FC0D0] group-hover:text-[#011316]"
+                  >
+                    <Play className="ml-0.5 h-3 w-3 fill-current" />
+                  </span>
+
+                  {/* Hover play icon */}
+                  <span
+                    aria-hidden="true"
+                    className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#6EE0EC]/60 bg-[#011316]/75 text-[#F1FDFF] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0FC0D0] group-hover:text-[#011316] group-hover:opacity-100"
+                  >
+                    <Play className="ml-0.5 h-4 w-4 fill-current" />
+                  </span>
+                </>
+              ) : (
+                <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#021E22]/85 text-[#D6FAFD] shadow-lg">
+                    <Film className="h-4 w-4" />
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FAFD]/90">
+                    {comingSoonLabel}
+                  </span>
+                </div>
+              )}
+
+              {/* Bottom duration tag (shown when populated) */}
+              {!isPlaceholderText(item.duration) && (
+                <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#A6DCE3]">
+                  <Clock3 className="h-2.5 w-2.5" />
+                  <span>{item.duration}</span>
+                </div>
+              )}
+            </button>
           )}
-
-          <div
-            className={`relative z-10 flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${
-              item.aspect === "9:16"
-                ? "h-full aspect-[9/16] shadow-[0_0_32px_rgba(0,0,0,0.6)]"
-                : "h-full w-full"
-            }`}
-            style={{
-              background:
-                "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
-            }}
-          >
-            {item.video.poster && !posterFailed ? (
-              <img
-                src={item.video.poster}
-                alt={item.title}
-                referrerPolicy="no-referrer"
-                onError={() => setPosterFailed(true)}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(214,250,253,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,250,253,0.16) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
-            )}
-
-            {/* Aspect ratio + source badge */}
-            <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
-              <span className="rounded border border-[#D6FAFD]/22 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D6FAFD]/90">
-                {item.aspect}
-              </span>
-              <span className="rounded border border-[#D6FAFD]/16 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#6EE0EC]/90">
-                {item.video.type}
-              </span>
-            </div>
-
-            {hasVideo ? (
-              <>
-                {/* Subtle corner play indicator */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#011316]/75 text-[#F1FDFF] backdrop-blur-md transition-all duration-200 group-hover:border-[#6EE0EC] group-hover:bg-[#0FC0D0] group-hover:text-[#011316]"
-                >
-                  <Play className="ml-0.5 h-3 w-3 fill-current" />
-                </span>
-
-                {/* Clean hover-only play icon (zero text covering thumbnail) */}
-                <span
-                  aria-hidden="true"
-                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#6EE0EC]/60 bg-[#011316]/75 text-[#F1FDFF] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0FC0D0] group-hover:text-[#011316] group-hover:opacity-100"
-                >
-                  <Play className="ml-0.5 h-4 w-4 fill-current" />
-                </span>
-              </>
-            ) : (
-              <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#021E22]/85 text-[#D6FAFD] shadow-lg">
-                  <Film className="h-4 w-4" />
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FAFD]/90">
-                  {comingSoonLabel}
-                </span>
-              </div>
-            )}
-
-            {/* Bottom duration tag (shown when populated) */}
-            {!isPlaceholderText(item.duration) && (
-              <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#A6DCE3]">
-                <Clock3 className="h-2.5 w-2.5" />
-                <span>{item.duration}</span>
-              </div>
-            )}
-          </div>
         </div>
-      </button>
+      </div>
 
-      {/* Metadata fields: [TITLE], [CLIENT], [ROLE] */}
-      <div className="flex flex-1 flex-col gap-3 border-t border-[#D6FAFD]/12 p-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
-            Title
-          </div>
-          <div className="text-sm font-bold text-[#F1FDFF]">
-            <PlaceholderText text={item.title} />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 border-t border-[#D6FAFD]/10 pt-3 text-xs">
-          <div>
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
-              Client
-            </p>
-            <PlaceholderText text={item.client} className="text-[11px]" />
-          </div>
-          <div>
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
-              Role
-            </p>
-            <PlaceholderText text={item.role} className="text-[11px]" />
-          </div>
+      {/* Title only (Client and Role removed) */}
+      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4">
+        <div className="text-sm font-bold leading-snug text-[#F1FDFF]">
+          <PlaceholderText text={item.title} />
         </div>
       </div>
     </article>
@@ -173,22 +258,7 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
 
 export function WorkSection() {
   const { work } = SITE_CONTENT;
-  const [selectedClip, setSelectedClip] = useState<WorkItem | null>(null);
-
-  useEffect(() => {
-    if (!selectedClip) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedClip(null);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [selectedClip]);
-
-  const resolvedSelected = selectedClip ? resolveVideoSource(selectedClip.video) : null;
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   return (
     <>
@@ -233,7 +303,9 @@ export function WorkSection() {
                 key={item.id}
                 item={item}
                 comingSoonLabel={work.comingSoonLabel}
-                onSelect={setSelectedClip}
+                isPlaying={playingId === item.id}
+                onStartPlay={setPlayingId}
+                onStopPlay={() => setPlayingId(null)}
               />
             ))}
           </div>
@@ -281,12 +353,14 @@ export function WorkSection() {
                 key={item.id}
                 item={item}
                 comingSoonLabel={work.comingSoonLabel}
-                onSelect={setSelectedClip}
+                isPlaying={playingId === item.id}
+                onStartPlay={setPlayingId}
+                onStopPlay={() => setPlayingId(null)}
               />
             ))}
           </div>
 
-          {/* Cool interactive button opening the blank categorized /more-shorts page */}
+          {/* Cool interactive button opening the categorized /more-shorts page */}
           <div
             data-build="pop"
             data-build-label="VAULT"
@@ -303,104 +377,6 @@ export function WorkSection() {
           </div>
         </div>
       </section>
-
-      {/* Click-to-load Video Player Modal */}
-      {selectedClip && (
-        <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#010d10]/86 p-4 backdrop-blur-md sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Preview ${selectedClip.clipCode}`}
-          onClick={() => setSelectedClip(null)}
-        >
-          <div
-            className={`relative w-full overflow-hidden rounded-3xl border border-[#D6FAFD]/24 bg-[#021E22]/88 shadow-[inset_0_1px_0_rgba(214,250,253,0.38),0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl backdrop-saturate-180 ${
-              selectedClip.aspect === "9:16" ? "max-w-md" : "max-w-4xl"
-            }`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal top bar */}
-            <div className="flex items-center justify-between border-b border-[#D6FAFD]/14 bg-[#011316]/85 px-4 py-3">
-              <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] text-[#F1FDFF]">
-                <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
-                <span>{selectedClip.clipCode}</span>
-                <span className="text-[#5C9BA3]">/</span>
-                <span className="text-[#A6DCE3]">{selectedClip.aspect}</span>
-                <span className="text-[#5C9BA3]">/</span>
-                <span className="uppercase text-[#0FC0D0]">{selectedClip.video.type}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedClip(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D6FAFD]/18 text-[#A6DCE3] transition-colors hover:border-[#0FC0D0] hover:text-[#F1FDFF]"
-                aria-label="Close video preview"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Video viewport — media element mounts ONLY when modal opens */}
-            <div
-              className={`relative w-full bg-[#010d10] ${
-                selectedClip.aspect === "9:16" ? "mx-auto aspect-[9/16] max-h-[70vh]" : "aspect-[16/9]"
-              }`}
-            >
-              {resolvedSelected?.kind === "mp4" && resolvedSelected.url && (
-                <video
-                  src={resolvedSelected.url}
-                  poster={selectedClip.video.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full object-contain"
-                />
-              )}
-
-              {resolvedSelected?.kind === "iframe" && resolvedSelected.url && (
-                <iframe
-                  src={resolvedSelected.url}
-                  title={`${selectedClip.title} video player`}
-                  className="h-full w-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-              )}
-
-              {resolvedSelected?.kind === "empty" && (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-6 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-[#f2c97d]/45 bg-[#f2c97d]/8 text-[#f2c97d]">
-                    <Film className="h-7 w-7" />
-                  </div>
-                  <div className="space-y-2">
-                    <p className="font-display-cinema text-3xl tracking-[0.06em] text-[#F1FDFF]">
-                      {work.comingSoonLabel}
-                    </p>
-                    <p className="mx-auto max-w-sm text-sm text-[#A6DCE3]">
-                      {work.emptyHint}
-                    </p>
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D6FAFD]/16 bg-[#021E22] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-[#f2c97d]">
-                    <ExternalLink className="h-3 w-3" />
-                    <span>Supported: local MP4 • YouTube • Google Drive</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Modal footer metadata */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D6FAFD]/14 bg-[#011316]/90 px-4 py-3 text-xs">
-              <div className="flex flex-wrap items-center gap-3">
-                <PlaceholderText text={selectedClip.title} />
-                <PlaceholderText text={selectedClip.client} className="text-[11px]" />
-                <PlaceholderText text={selectedClip.role} className="text-[11px]" />
-              </div>
-              <span className="font-mono text-[10px] text-[#5C9BA3]">
-                {selectedClip.timecode}
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
