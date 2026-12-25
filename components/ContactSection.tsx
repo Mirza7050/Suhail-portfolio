@@ -19,7 +19,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative scroll-mt-16 overflow-hidden border-t border-[#D9FAF6]/14 py-20 sm:py-28"
+      className="relative scroll-mt-16 overflow-hidden border-t border-[#D6FAFD]/14 py-20 sm:py-28"
     >
       {/* Subtle deep ocean glow */}
       <div
@@ -27,7 +27,7 @@ export function ContactSection() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 100%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0) 68%)",
+            "radial-gradient(ellipse at 50% 100%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0) 68%)",
         }}
       />
 
@@ -36,27 +36,27 @@ export function ContactSection() {
           <p
             data-build="wipe"
             data-build-label="TRACK"
-            className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
+            className="mb-1.5 font-mono text-[10px] font-black tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]"
           >
             {contact.sectionCode}
           </p>
           <h2
             data-build="type"
             data-build-label="CTA"
-            className="font-display-cinema text-gloss-white text-[clamp(2.1rem,6vw,4.6rem)] font-extrabold leading-[0.9]"
+            className="font-display-cinema text-gloss-white text-[clamp(2.1rem,6vw,4.6rem)] font-black leading-[0.9]"
           >
             {contact.heading}
           </h2>
           <p
             data-build="wipe"
             data-build-label="SUB"
-            className="font-display-cinema text-gloss-accent mt-2.5 text-[clamp(1.6rem,4.6vw,3.4rem)] font-extrabold leading-[0.94]"
+            className="font-display-cinema text-gloss-accent mt-2.5 text-[clamp(1.6rem,4.6vw,3.4rem)] font-black leading-[0.94]"
           >
             {contact.headingAccent}
           </p>
           <p
             data-build="wipe"
-            className="mt-4 max-w-xl text-base font-medium text-[#bceae5] sm:text-lg"
+            className="mt-4 max-w-xl text-base font-bold text-[#A6DCE3] sm:text-lg"
           >
             {contact.subheading}
           </p>
@@ -71,16 +71,16 @@ export function ContactSection() {
             className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0FC0D0]/45 bg-[#026E78]/24 text-[#6EE0EC]">
                 <Phone className="h-5 w-5" />
               </span>
-              <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
+              <ArrowUpRight className="h-5 w-5 text-[#A6DCE3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0FC0D0]" />
             </div>
             <div>
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                 {contact.phone.label}
               </p>
-              <p className="font-display-cinema text-lg font-black tracking-[0.02em] text-[#f0fdfb] sm:text-2xl">
+              <p className="font-display-cinema text-lg font-black tracking-[0.02em] text-[#F1FDFF] sm:text-2xl">
                 {contact.phone.value}
               </p>
             </div>
@@ -95,16 +95,16 @@ export function ContactSection() {
             className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0FC0D0]/45 bg-[#026E78]/24 text-[#6EE0EC]">
                 <Instagram className="h-5 w-5" />
               </span>
-              <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
+              <ArrowUpRight className="h-5 w-5 text-[#A6DCE3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0FC0D0]" />
             </div>
             <div>
-              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+              <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                 {contact.instagram.label}
               </p>
-              <p className="font-display-cinema break-all text-base font-black tracking-[0.01em] text-[#f0fdfb] sm:text-xl lg:text-2xl">
+              <p className="font-display-cinema break-all text-base font-black tracking-[0.01em] text-[#F1FDFF] sm:text-xl lg:text-2xl">
                 {contact.instagram.handle}
               </p>
             </div>
@@ -121,16 +121,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0FC0D0]/45 bg-[#026E78]/24 text-[#6EE0EC]">
                   <Mail className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
+                <ArrowUpRight className="h-5 w-5 text-[#A6DCE3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0FC0D0]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.email.label}
                 </p>
-                <p className="break-all text-base font-bold text-[#f0fdfb]">
+                <p className="break-all text-base font-bold text-[#F1FDFF]">
                   {contact.email.value}
                 </p>
               </div>
@@ -142,15 +142,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6FAFD]/18 bg-[#D6FAFD]/6 text-[#D6FAFD]/85">
                   <Mail className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5C9BA3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.email.label}
                 </p>
                 <PlaceholderText text={contact.email.value} className="text-sm" />
@@ -168,16 +168,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0FC0D0]/45 bg-[#026E78]/24 text-[#6EE0EC]">
                   <Youtube className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
+                <ArrowUpRight className="h-5 w-5 text-[#A6DCE3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0FC0D0]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.youtube.label}
                 </p>
-                <p className="break-all text-base font-bold text-[#f0fdfb]">
+                <p className="break-all text-base font-bold text-[#F1FDFF]">
                   {contact.youtube.value}
                 </p>
               </div>
@@ -189,15 +189,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6FAFD]/18 bg-[#D6FAFD]/6 text-[#D6FAFD]/85">
                   <Youtube className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5C9BA3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.youtube.label}
                 </p>
                 <PlaceholderText text={contact.youtube.value} className="text-sm" />
@@ -215,16 +215,16 @@ export function ContactSection() {
               className="clip-card group flex flex-col justify-between gap-6 p-6 transition-transform hover:-translate-y-0.5 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#2ED4C7]/45 bg-[#0FA3A8]/24 text-[#82ECE4]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#0FC0D0]/45 bg-[#026E78]/24 text-[#6EE0EC]">
                   <MessageCircle className="h-5 w-5" />
                 </span>
-                <ArrowUpRight className="h-5 w-5 text-[#bceae5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#2ED4C7]" />
+                <ArrowUpRight className="h-5 w-5 text-[#A6DCE3] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0FC0D0]" />
               </div>
               <div>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.whatsapp.label}
                 </p>
-                <p className="text-base font-bold text-[#f0fdfb]">
+                <p className="text-base font-bold text-[#F1FDFF]">
                   {contact.whatsapp.value}
                 </p>
               </div>
@@ -236,15 +236,15 @@ export function ContactSection() {
               className="clip-card flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D9FAF6]/18 bg-[#D9FAF6]/6 text-[#D9FAF6]/85">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D6FAFD]/18 bg-[#D6FAFD]/6 text-[#D6FAFD]/85">
                   <MessageCircle className="h-5 w-5" />
                 </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#7fb8b3]">
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5C9BA3]">
                   Placeholder
                 </span>
               </div>
               <div>
-                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#82ECE4]/80">
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#6EE0EC]/80">
                   {contact.whatsapp.label}
                 </p>
                 <PlaceholderText text={contact.whatsapp.value} className="text-sm" />
@@ -254,7 +254,7 @@ export function ContactSection() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-[#D9FAF6]/14 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7fb8b3] sm:flex-row sm:items-center">
+        <footer className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-[#D6FAFD]/14 pt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C9BA3] sm:flex-row sm:items-center">
           <span>{meta.copyright}</span>
           <span>END OF SEQUENCE // {meta.totalTimelineLabel}</span>
         </footer>

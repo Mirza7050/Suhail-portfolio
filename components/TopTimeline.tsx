@@ -26,7 +26,7 @@ export function TopTimeline({
   };
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-45 border-b border-[#D9FAF6]/16 bg-gradient-to-b from-[#D9FAF6]/[0.09] via-[#062C30]/66 to-[#041d20]/74 shadow-[inset_0_-1px_0_rgba(217,250,246,0.08),0_10px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-180">
+    <header className="fixed top-0 right-0 left-0 z-45 border-b border-[#D6FAFD]/16 bg-gradient-to-b from-[#D6FAFD]/[0.09] via-[#021E22]/66 to-[#011316]/74 shadow-[inset_0_-1px_0_rgba(214,250,253,0.08),0_10px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-180">
       <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-14 sm:gap-3 sm:px-8">
         {/* Brand clickable group: logo + bold wide name */}
         <a
@@ -38,7 +38,7 @@ export function TopTimeline({
             className="h-[32px] w-[32px] sm:h-10 sm:w-10"
             borderWidth={3}
           />
-          <span className="font-display-cinema truncate text-[11px] font-black leading-none tracking-[-0.01em] text-[#f0fdfb] min-[390px]:text-[13px] sm:text-base lg:text-lg">
+          <span className="font-display-cinema truncate text-[11px] font-black leading-none tracking-[-0.01em] text-[#F1FDFF] min-[390px]:text-[13px] sm:text-base lg:text-lg">
             {SITE_CONTENT.meta.brand}
           </span>
         </a>
@@ -49,7 +49,7 @@ export function TopTimeline({
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-normal tracking-[-0.02em] text-[#bceae5] transition-all hover:bg-[#D9FAF6]/14 hover:text-[#f0fdfb] lg:px-4 lg:text-[15px]"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-bold tracking-[-0.02em] text-[#A6DCE3] transition-all hover:bg-[#D6FAFD]/14 hover:text-[#F1FDFF] lg:px-4 lg:text-[15px]"
             >
               {item.label}
             </a>
@@ -59,7 +59,7 @@ export function TopTimeline({
         {/* Compact mobile contact jump */}
         <a
           href="#contact"
-          className="shrink-0 rounded-full border border-[#82ECE4]/35 bg-[#0FA3A8]/35 px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-[#f0fdfb] shadow-[inset_0_1px_0_rgba(217,250,246,0.32)] transition-colors hover:bg-[#2ED4C7]/45 md:hidden"
+          className="shrink-0 rounded-full border border-[#6EE0EC]/35 bg-[#026E78]/35 px-3.5 py-1.5 text-[12px] font-bold tracking-[-0.01em] text-[#F1FDFF] shadow-[inset_0_1px_0_rgba(214,250,253,0.32)] transition-colors hover:bg-[#0FC0D0]/45 md:hidden"
         >
           Contact
         </a>
@@ -95,17 +95,17 @@ export function TopTimeline({
             window.scrollBy({ top: -step, behavior: "smooth" });
           }
         }}
-        className="timeline-ticks relative h-2.5 w-full cursor-ew-resize overflow-hidden border-t border-[#D9FAF6]/12 bg-[#041d20]/90"
+        className="timeline-ticks relative h-2.5 w-full cursor-ew-resize overflow-hidden border-t border-[#D6FAFD]/12 bg-[#011316]/90"
         title="Click or drag timeline to scrub page"
       >
         <div
           ref={progressBarRef}
-          className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-[#0B6B6E] via-[#0FA3A8] to-[#2ED4C7]"
+          className="absolute inset-y-0 left-0 origin-left bg-gradient-to-r from-[#014A51] via-[#026E78] to-[#0FC0D0]"
           style={{ width: "100%", transform: "scaleX(0)" }}
         />
         <div
           ref={playheadRef}
-          className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-[#D9FAF6] shadow-[0_0_10px_rgba(130,236,228,0.9)]"
+          className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] bg-[#D6FAFD] shadow-[0_0_10px_rgba(110,224,236,0.9)]"
           style={{ transform: "translate3d(0px, 0, 0)" }}
         />
       </div>

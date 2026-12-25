@@ -4,11 +4,11 @@ function CreditGroupRow({ group }: { group: EditedForGroup }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#82ECE4]">
-          <span className="text-[#2ED4C7]">{group.code} //</span>
+        <div className="flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE0EC]">
+          <span className="text-[#0FC0D0]">{group.code} //</span>
           <span>{group.label}</span>
         </div>
-        <span className="font-mono text-[10px] tracking-[0.16em] text-[#7fb8b3]">
+        <span className="font-mono text-[10px] tracking-[0.16em] text-[#5C9BA3]">
           {String(group.items.length).padStart(2, "0")} CREDITS
         </span>
       </div>
@@ -22,10 +22,10 @@ function CreditGroupRow({ group }: { group: EditedForGroup }) {
             className="clip-card flex items-center gap-3.5 p-4 xl:p-5"
           >
             <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#2ED4C7]/55 shadow-[0_0_24px_rgba(46,212,199,0.28)] xl:h-12 xl:w-12"
+              className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#0FC0D0]/55 shadow-[0_0_24px_rgba(15,192,208,0.28)] xl:h-12 xl:w-12"
               style={{
                 background:
-                  "radial-gradient(circle at 35% 30%, rgba(46, 212, 199, 0.36) 0%, rgba(6, 44, 48, 0.96) 76%)",
+                  "radial-gradient(circle at 35% 30%, rgba(15, 192, 208, 0.36) 0%, rgba(2, 30, 34, 0.96) 76%)",
               }}
             >
               {client.logoSrc ? (
@@ -36,18 +36,18 @@ function CreditGroupRow({ group }: { group: EditedForGroup }) {
                   loading="lazy"
                 />
               ) : (
-                <span className="font-display-cinema text-base tracking-[0.04em] text-[#f0fdfb] xl:text-lg">
+                <span className="font-display-cinema text-base tracking-[0.04em] text-[#F1FDFF] xl:text-lg">
                   {client.initials}
                 </span>
               )}
             </div>
 
             <div className="min-w-0">
-              <p className="font-display-cinema text-xs font-extrabold leading-[1.18] tracking-[-0.01em] text-[#f0fdfb] xl:text-[13px]">
+              <p className="font-display-cinema text-xs font-black leading-[1.18] tracking-[-0.01em] text-[#F1FDFF] xl:text-[13px]">
                 {client.name}
               </p>
               {client.subtitle && (
-                <p className="mt-1 font-mono text-[11px] leading-snug text-[#bceae5] break-words">
+                <p className="mt-1 font-mono text-[11px] leading-snug text-[#A6DCE3] break-words">
                   {client.subtitle}
                 </p>
               )}
@@ -69,29 +69,29 @@ export function EditedForSection() {
   return (
     <section
       id="edited-for"
-      aria-label="Edited For"
-      className="relative scroll-mt-16 border-t border-[#D9FAF6]/14 bg-[#D9FAF6]/[0.015] py-16 sm:py-24"
+      aria-label="Clients"
+      className="relative scroll-mt-16 border-t border-[#D6FAFD]/14 bg-[#D6FAFD]/[0.015] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
         {/* Section header */}
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#D9FAF6]/14 pb-5">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#D6FAFD]/14 pb-5">
           <div>
             <p
               data-build="wipe"
               data-build-label="TRACK"
-              className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
+              className="mb-1.5 font-mono text-[10px] font-black tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]"
             >
               {editedFor.sectionCode}
             </p>
             <h2
               data-build="type"
               data-build-label="HEADING"
-              className="font-display-cinema text-gloss-white text-[clamp(1.95rem,5.6vw,4.2rem)] font-extrabold"
+              className="font-display-cinema text-gloss-white text-[clamp(1.95rem,5.6vw,4.2rem)] font-black"
             >
               {editedFor.heading}
             </h2>
           </div>
-          <span className="font-mono text-[10px] tracking-[0.18em] text-[#82ECE4]/80">
+          <span className="font-mono text-[10px] tracking-[0.18em] text-[#6EE0EC]/80">
             CREDITS // {String(totalCredits).padStart(2, "0")}
           </span>
         </div>

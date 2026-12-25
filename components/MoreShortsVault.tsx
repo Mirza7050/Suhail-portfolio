@@ -44,26 +44,26 @@ function VaultClipCard({
   return (
     <article className="clip-card group flex flex-col overflow-hidden">
       {/* Clip header strip */}
-      <div className="flex items-center justify-between border-b border-[#D9FAF6]/12 bg-[#062C30]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
-        <div className="flex items-center gap-2 text-[#f0fdfb]/85">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2ED4C7]" />
+      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
+        <div className="flex items-center gap-2 text-[#F1FDFF]/85">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
           <span>{clip.clipCode}</span>
         </div>
-        <span className="truncate text-[#82ECE4]/80">{categoryTitle}</span>
+        <span className="truncate text-[#6EE0EC]/80">{categoryTitle}</span>
       </div>
 
       {/* Full-bleed 9:16 vertical viewport (zero empty side gutters) */}
       <button
         type="button"
         onClick={onSelect}
-        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
+        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#011215]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FC0D0]"
         aria-label={`${hasVideo ? "Play" : "Preview"} ${clip.clipCode} in ${categoryTitle}`}
       >
         <div
           className="relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden"
           style={{
             background:
-              "radial-gradient(circle at 50% 40%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0.94) 74%)",
+              "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
           }}
         >
           {clip.video.poster && !posterFailed ? (
@@ -81,7 +81,7 @@ function VaultClipCard({
               className="pointer-events-none absolute inset-0 opacity-20"
               style={{
                 backgroundImage:
-                  "linear-gradient(to right, rgba(217,250,246,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,250,246,0.16) 1px, transparent 1px)",
+                  "linear-gradient(to right, rgba(214,250,253,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,250,253,0.16) 1px, transparent 1px)",
                 backgroundSize: "24px 24px",
               }}
             />
@@ -89,10 +89,10 @@ function VaultClipCard({
 
           {/* Format badges */}
           <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
-            <span className="rounded border border-[#D9FAF6]/22 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D9FAF6]/90">
+            <span className="rounded border border-[#D6FAFD]/22 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D6FAFD]/90">
               9:16
             </span>
-            <span className="rounded border border-[#D9FAF6]/16 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#82ECE4]/90">
+            <span className="rounded border border-[#D6FAFD]/16 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#6EE0EC]/90">
               {clip.video.type === "mp4" ? "R2" : clip.video.type}
             </span>
           </div>
@@ -102,7 +102,7 @@ function VaultClipCard({
               {/* Subtle corner play indicator */}
               <span
                 aria-hidden="true"
-                className="absolute top-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#041d20]/75 text-[#f0fdfb] backdrop-blur-md transition-all duration-200 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]"
+                className="absolute top-2.5 right-2.5 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#011316]/75 text-[#F1FDFF] backdrop-blur-md transition-all duration-200 group-hover:border-[#6EE0EC] group-hover:bg-[#0FC0D0] group-hover:text-[#011316]"
               >
                 <Play className="ml-0.5 h-3 w-3 fill-current" />
               </span>
@@ -110,17 +110,17 @@ function VaultClipCard({
               {/* Clean hover-only play icon (zero text covering thumbnail) */}
               <span
                 aria-hidden="true"
-                className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#82ECE4]/60 bg-[#041d20]/75 text-[#f0fdfb] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#2ED4C7] group-hover:text-[#041d20] group-hover:opacity-100"
+                className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#6EE0EC]/60 bg-[#011316]/75 text-[#F1FDFF] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0FC0D0] group-hover:text-[#011316] group-hover:opacity-100"
               >
                 <Play className="ml-0.5 h-4 w-4 fill-current" />
               </span>
             </>
           ) : (
             <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#021E22]/85 text-[#D6FAFD] shadow-lg">
                 <Film className="h-4 w-4" />
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/95">
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FAFD]/95">
                 {comingSoonLabel}
               </span>
             </div>
@@ -128,7 +128,7 @@ function VaultClipCard({
 
           {/* Duration (shown when populated) */}
           {!isPlaceholderText(clip.duration) && (
-            <div className="absolute right-2.5 bottom-2.5 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
+            <div className="absolute right-2.5 bottom-2.5 z-10 flex items-center gap-1 rounded bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#A6DCE3]">
               <Clock3 className="h-2.5 w-2.5" />
               <span>{clip.duration}</span>
             </div>
@@ -137,18 +137,18 @@ function VaultClipCard({
       </button>
 
       {/* Metadata */}
-      <div className="flex flex-1 flex-col gap-2.5 border-t border-[#D9FAF6]/12 p-4">
+      <div className="flex flex-1 flex-col gap-2.5 border-t border-[#D6FAFD]/12 p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
             Title
           </span>
-          <div className="text-right text-sm font-medium text-[#f0fdfb]">
+          <div className="text-right text-sm font-bold text-[#F1FDFF]">
             <PlaceholderText text={clip.title} />
           </div>
         </div>
         {!isPlaceholderText(clip.client) && (
-          <div className="flex items-center justify-between gap-2 border-t border-[#D9FAF6]/10 pt-2.5">
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+          <div className="flex items-center justify-between gap-2 border-t border-[#D6FAFD]/10 pt-2.5">
+            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
               Client
             </span>
             <PlaceholderText text={clip.client} className="text-[11px]" />
@@ -174,22 +174,22 @@ function VaultCategorySection({
     <section
       id={`cat-${category.slug}`}
       aria-label={category.title}
-      className={`scroll-mt-[138px] border-t border-[#D9FAF6]/12 py-14 sm:scroll-mt-[154px] sm:py-20 lg:scroll-mt-[172px] ${
-        alternateBg ? "bg-[#D9FAF6]/[0.015]" : ""
+      className={`scroll-mt-[138px] border-t border-[#D6FAFD]/12 py-14 sm:scroll-mt-[154px] sm:py-20 lg:scroll-mt-[172px] ${
+        alternateBg ? "bg-[#D6FAFD]/[0.015]" : ""
       }`}
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-        <div className="mb-8 flex flex-col gap-3 border-b border-[#D9FAF6]/14 pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 flex flex-col gap-3 border-b border-[#D6FAFD]/14 pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]">
+            <p className="mb-1.5 font-mono text-[10px] font-black tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]">
               {category.code}
             </p>
-            <h2 className="font-display-cinema text-gloss-white text-[clamp(1.75rem,4.8vw,3.6rem)] font-extrabold">
+            <h2 className="font-display-cinema text-gloss-white text-[clamp(1.75rem,4.8vw,3.6rem)] font-black">
               {category.title}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-[#82ECE4]/80">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-[#6EE0EC]/80">
             <span>9:16 VERTICAL // {String(category.items.length).padStart(2, "0")} CLIPS</span>
           </div>
         </div>
@@ -301,7 +301,7 @@ export function MoreShortsVault() {
   return (
     <>
       {/* Fixed top brand bar */}
-      <header className="fixed top-0 right-0 left-0 z-45 border-b border-[#D9FAF6]/16 bg-gradient-to-b from-[#D9FAF6]/[0.09] via-[#062C30]/74 to-[#041d20]/84 shadow-[0_10px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-180">
+      <header className="fixed top-0 right-0 left-0 z-45 border-b border-[#D6FAFD]/16 bg-gradient-to-b from-[#D6FAFD]/[0.09] via-[#021E22]/74 to-[#011316]/84 shadow-[0_10px_32px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-180">
         <div className="mx-auto flex h-12 max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-14 sm:px-8">
           <Link
             href="/"
@@ -311,20 +311,20 @@ export function MoreShortsVault() {
               className="h-[32px] w-[32px] sm:h-10 sm:w-10"
               borderWidth={3}
             />
-            <span className="font-display-cinema truncate text-[12px] font-extrabold leading-none tracking-[-0.01em] text-[#f0fdfb] sm:text-base lg:text-lg">
+            <span className="font-display-cinema truncate text-[12px] font-black leading-none tracking-[-0.01em] text-[#F1FDFF] sm:text-base lg:text-lg">
               {meta.brand}
             </span>
           </Link>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden rounded-full border border-[#D9FAF6]/18 bg-[#041d20]/65 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#82ECE4] sm:inline-flex">
+            <span className="hidden rounded-full border border-[#D6FAFD]/18 bg-[#011316]/65 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#6EE0EC] sm:inline-flex">
               {categories.length} CATEGORIES
             </span>
             <Link
               href="/#short-videos"
-              className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f0fdfb] transition-all hover:border-[#82ECE4]/55 sm:px-4 sm:text-[11px]"
+              className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F1FDFF] transition-all hover:border-[#6EE0EC]/55 sm:px-4 sm:text-[11px]"
             >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#2ED4C7]" />
+              <ArrowLeft className="h-3.5 w-3.5 text-[#0FC0D0]" />
               <span>Back</span>
             </Link>
           </div>
@@ -351,8 +351,8 @@ export function MoreShortsVault() {
                     onClick={() => setActiveSlug(cat.slug)}
                     className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition-all sm:text-[11px] ${
                       isActive
-                        ? "bg-[#2ED4C7] text-[#041d20] shadow-[0_0_20px_rgba(46,212,199,0.52)]"
-                        : "text-[#bceae5] hover:bg-[#D9FAF6]/14 hover:text-[#f0fdfb]"
+                        ? "bg-[#0FC0D0] text-[#011316] shadow-[0_0_20px_rgba(15,192,208,0.52)]"
+                        : "text-[#A6DCE3] hover:bg-[#D6FAFD]/14 hover:text-[#F1FDFF]"
                     }`}
                   >
                     {cat.title}
@@ -369,24 +369,24 @@ export function MoreShortsVault() {
         {/* Vault Intro */}
         <section className="pt-[134px] pb-10 sm:pt-[152px] sm:pb-14 lg:pt-[186px]">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-            <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]">
+            <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]">
               {vault.eyebrow}
             </p>
-            <h1 className="font-display-cinema text-gloss-white text-[clamp(2.2rem,6.5vw,5rem)] font-extrabold leading-[0.88] tracking-[-0.03em]">
+            <h1 className="font-display-cinema text-gloss-white text-[clamp(2.2rem,6.5vw,5rem)] font-black leading-[0.88] tracking-[-0.03em]">
               {vault.heading}
             </h1>
-            <p className="mt-3.5 max-w-2xl text-sm font-medium leading-relaxed text-[#bceae5] sm:text-base">
+            <p className="mt-3.5 max-w-2xl text-sm font-bold leading-relaxed text-[#A6DCE3] sm:text-base">
               {vault.subheading}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/85">
-              <span className="rounded-full border border-[#D9FAF6]/18 bg-[#062C30]/75 px-3.5 py-1.5">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FAFD]/85">
+              <span className="rounded-full border border-[#D6FAFD]/18 bg-[#021E22]/75 px-3.5 py-1.5">
                 {categories.length} Categories
               </span>
-              <span className="rounded-full border border-[#D9FAF6]/18 bg-[#062C30]/75 px-3.5 py-1.5">
+              <span className="rounded-full border border-[#D6FAFD]/18 bg-[#021E22]/75 px-3.5 py-1.5">
                 9:16 Vertical Format
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2ED4C7]/40 bg-[#0FA3A8]/20 px-3.5 py-1.5 text-[#82ECE4]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0FC0D0]/40 bg-[#026E78]/20 px-3.5 py-1.5 text-[#6EE0EC]">
                 <Cloud className="h-3 w-3" />
                 <span>Google Drive • On-Demand</span>
               </span>
@@ -412,12 +412,12 @@ export function MoreShortsVault() {
         ))}
 
         {/* Footer */}
-        <footer className="border-t border-[#D9FAF6]/14 py-8">
-          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#7fb8b3] sm:flex-row sm:items-center sm:px-10 lg:px-14">
+        <footer className="border-t border-[#D6FAFD]/14 py-8">
+          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-3 px-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C9BA3] sm:flex-row sm:items-center sm:px-10 lg:px-14">
             <span>{meta.copyright}</span>
             <Link
               href="/"
-              className="text-[#82ECE4] transition-colors hover:text-[#2ED4C7]"
+              className="text-[#6EE0EC] transition-colors hover:text-[#0FC0D0]"
             >
               RETURN TO MAIN PORTFOLIO
             </Link>
@@ -430,37 +430,37 @@ export function MoreShortsVault() {
         <a
           href="#vault-top"
           aria-label="Back to top"
-          className="liquid-glass-pill fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#f0fdfb] transition-transform hover:scale-105 hover:border-[#2ED4C7] sm:right-8 sm:bottom-8"
+          className="liquid-glass-pill fixed right-5 bottom-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full text-[#F1FDFF] transition-transform hover:scale-105 hover:border-[#0FC0D0] sm:right-8 sm:bottom-8"
         >
-          <ArrowUp className="h-4 w-4 text-[#2ED4C7]" />
+          <ArrowUp className="h-4 w-4 text-[#0FC0D0]" />
         </a>
       )}
 
       {/* Click-to-load 9:16 Video Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#021214]/86 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#010d10]/86 p-4 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Preview ${selected.clip.clipCode}`}
           onClick={() => setSelected(null)}
         >
           <div
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#D9FAF6]/24 bg-[#062C30]/88 shadow-[inset_0_1px_0_rgba(217,250,246,0.38),0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl backdrop-saturate-180"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#D6FAFD]/24 bg-[#021E22]/88 shadow-[inset_0_1px_0_rgba(214,250,253,0.38),0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl backdrop-saturate-180"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal top bar */}
-            <div className="flex items-center justify-between border-b border-[#D9FAF6]/14 bg-[#041d20]/85 px-4 py-3">
-              <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#f0fdfb]">
-                <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#2ED4C7]" />
+            <div className="flex items-center justify-between border-b border-[#D6FAFD]/14 bg-[#011316]/85 px-4 py-3">
+              <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#F1FDFF]">
+                <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
                 <span>{selected.clip.clipCode}</span>
-                <span className="text-[#7fb8b3]">/</span>
-                <span className="text-[#82ECE4]">{selected.categoryTitle}</span>
+                <span className="text-[#5C9BA3]">/</span>
+                <span className="text-[#6EE0EC]">{selected.categoryTitle}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D9FAF6]/18 text-[#bceae5] transition-colors hover:border-[#2ED4C7] hover:text-[#f0fdfb]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D6FAFD]/18 text-[#A6DCE3] transition-colors hover:border-[#0FC0D0] hover:text-[#F1FDFF]"
                 aria-label="Close video preview"
               >
                 <X className="h-4 w-4" />
@@ -468,7 +468,7 @@ export function MoreShortsVault() {
             </div>
 
             {/* 9:16 Viewport */}
-            <div className="relative mx-auto aspect-[9/16] max-h-[70vh] w-full bg-[#021214]">
+            <div className="relative mx-auto aspect-[9/16] max-h-[70vh] w-full bg-[#010d10]">
               {resolvedSelected?.kind === "mp4" && resolvedSelected.url && (
                 <video
                   src={resolvedSelected.url}
@@ -496,14 +496,14 @@ export function MoreShortsVault() {
                     <Film className="h-7 w-7" />
                   </div>
                   <div className="space-y-2">
-                    <p className="font-display-cinema text-2xl tracking-[0.04em] text-[#f0fdfb]">
+                    <p className="font-display-cinema text-2xl tracking-[0.04em] text-[#F1FDFF]">
                       {work.comingSoonLabel}
                     </p>
-                    <p className="mx-auto max-w-xs text-sm text-[#bceae5]">
+                    <p className="mx-auto max-w-xs text-sm text-[#A6DCE3]">
                       {vault.comingSoonHint}
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D9FAF6]/16 bg-[#062C30] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-[#f2c97d]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D6FAFD]/16 bg-[#021E22] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-[#f2c97d]">
                     <Cloud className="h-3 w-3" />
                     <span>R2 Folder: {selected.r2Folder}/</span>
                   </div>
@@ -512,7 +512,7 @@ export function MoreShortsVault() {
             </div>
 
             {/* Modal footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9FAF6]/14 bg-[#041d20]/90 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D6FAFD]/14 bg-[#011316]/90 px-4 py-3 text-xs">
               <div className="flex flex-wrap items-center gap-2.5">
                 <PlaceholderText text={selected.clip.title} />
                 {!isPlaceholderText(selected.clip.client) && (

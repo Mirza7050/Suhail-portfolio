@@ -101,7 +101,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
       {/* Clean seamless Teal Ocean backdrop fading smoothly while logo flies to navbar */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-[#041d20] transition-opacity duration-500 ${
+        className={`absolute inset-0 bg-[#011316] transition-opacity duration-500 ${
           exiting ? "opacity-0" : "opacity-100"
         }`}
       >
@@ -109,7 +109,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 50% 48%, rgba(46, 212, 199, 0.24) 0%, rgba(11, 107, 110, 0.22) 34%, rgba(4, 29, 32, 0) 68%)",
+              "radial-gradient(circle at 50% 48%, rgba(15, 192, 208, 0.24) 0%, rgba(1, 74, 81, 0.22) 34%, rgba(1, 19, 22, 0) 68%)",
           }}
         />
       </div>
@@ -125,7 +125,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
             }`}
             style={{
               background:
-                "radial-gradient(circle, rgba(46, 212, 199, 0.34) 0%, rgba(15, 163, 168, 0.1) 60%, transparent 80%)",
+                "radial-gradient(circle, rgba(15, 192, 208, 0.34) 0%, rgba(2, 110, 120, 0.1) 60%, transparent 80%)",
             }}
           />
 
@@ -142,7 +142,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
               cy="70"
               r={RING_RADIUS}
               fill="none"
-              stroke="rgba(217, 250, 246, 0.12)"
+              stroke="rgba(214, 250, 253, 0.12)"
               strokeWidth="2.5"
             />
             <circle
@@ -156,14 +156,14 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
               strokeDasharray={RING_CIRCUMFERENCE}
               strokeDashoffset={ringOffset}
               style={{
-                filter: "drop-shadow(0 0 10px rgba(46, 212, 199, 0.72))",
+                filter: "drop-shadow(0 0 10px rgba(15, 192, 208, 0.72))",
               }}
             />
             <defs>
               <linearGradient id="loader-ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0FA3A8" />
-                <stop offset="55%" stopColor="#2ED4C7" />
-                <stop offset="100%" stopColor="#D9FAF6" />
+                <stop offset="0%" stopColor="#026E78" />
+                <stop offset="55%" stopColor="#0FC0D0" />
+                <stop offset="100%" stopColor="#D6FAFD" />
               </linearGradient>
             </defs>
           </svg>
@@ -196,10 +196,10 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
             exiting ? "translate-y-2 opacity-0" : "translate-y-0 opacity-100"
           }`}
         >
-          <p className="font-display-cinema text-gloss-white text-xl font-extrabold tracking-[-0.02em] sm:text-2xl">
+          <p className="font-display-cinema text-gloss-white text-xl font-black tracking-[-0.02em] sm:text-2xl">
             {SITE_CONTENT.meta.brand}
           </p>
-          <p className="text-xs font-normal tracking-[0.04em] tabular-nums text-[#82ECE4]/85 sm:text-[13px]">
+          <p className="text-xs font-bold tracking-[0.04em] tabular-nums text-[#6EE0EC]/85 sm:text-[13px]">
             {progress}%
           </p>
         </div>
@@ -209,7 +209,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
       <button
         type="button"
         onClick={handleSkip}
-        className={`liquid-glass-pill fixed bottom-7 z-20 cursor-pointer rounded-full px-4 py-1.5 text-[11px] font-medium tracking-[0.02em] text-[#bceae5] transition-all duration-300 hover:border-[#2ED4C7]/60 hover:text-[#f0fdfb] ${
+        className={`liquid-glass-pill fixed bottom-7 z-20 cursor-pointer rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#A6DCE3] transition-all duration-300 hover:border-[#0FC0D0]/60 hover:text-[#F1FDFF] ${
           exiting ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >

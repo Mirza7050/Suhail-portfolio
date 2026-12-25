@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#062C30",
+  themeColor: "#01161A",
 };
 
 export default function RootLayout({
@@ -61,11 +61,11 @@ export default function RootLayout({
         {/* Free official Fontshare CDN for Satoshi (400, 500, 700) + Panchang (700, 800) */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=panchang@700,800&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=panchang@700,800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased selection:bg-[#2ED4C7] selection:text-[#062C30]">
+      <body className="antialiased selection:bg-[#0FC0D0] selection:text-[#011316]">
         {children}
       </body>
     </html>

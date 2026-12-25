@@ -512,7 +512,7 @@ export const SITE_CONTENT = {
   nav: [
     { label: "Long", href: "#long-videos" },
     { label: "Shorts", href: "#short-videos" },
-    { label: "Edited For", href: "#edited-for" },
+    { label: "Clients", href: "#edited-for" },
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Contact", href: "#contact" },
@@ -525,7 +525,7 @@ export const SITE_CONTENT = {
     name: "SUHAIL.EDITZZZ",
     nameLines: ["SUHAIL.", "EDITZZZ"],
     role: "Sr. Video Editor | Content Strategist",
-    portraitSrc: "/suhail-cutout-img3619.png",
+    portraitSrc: "/suhail-hero-studio.png",
     portraitAlt: "Portrait of Sr. Video Editor Suhail",
     primaryCta: {
       label: "See my work",
@@ -600,7 +600,7 @@ export const SITE_CONTENT = {
 
   editedFor: {
     sectionCode: "TRACK 04",
-    heading: "EDITED FOR",
+    heading: "CLIENTS",
     groups: EDITED_FOR_GROUPS,
   },
 

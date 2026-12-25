@@ -25,14 +25,14 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const style: CSSProperties = {
     border: `${borderWidth}px solid #000`,
-    boxShadow: "0 0 0 2px #2ED4C7, 0 0 18px rgba(46,212,199,0.58)",
+    boxShadow: "0 0 0 2px #0FC0D0, 0 0 20px rgba(15,192,208,0.52)",
   };
 
   return (
     <span
       id={id}
       style={style}
-      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-[#062C30] ${
+      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-[#021E22] ${
         hoverScale ? "transition-transform duration-200 ease-out hover:scale-[1.08]" : ""
       } ${className}`}
     >

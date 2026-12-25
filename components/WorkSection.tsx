@@ -25,21 +25,21 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
       className="clip-card group flex flex-col overflow-hidden"
     >
       {/* Clip header bar */}
-      <div className="flex items-center justify-between border-b border-[#D9FAF6]/12 bg-[#062C30]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
-        <div className="flex items-center gap-2 text-[#f0fdfb]/85">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2ED4C7]" />
+      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
+        <div className="flex items-center gap-2 text-[#F1FDFF]/85">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
           <span>{item.clipCode}</span>
-          <span className="text-[#7fb8b3]">•</span>
-          <span className="text-[#bceae5]">{item.category}</span>
+          <span className="text-[#5C9BA3]">•</span>
+          <span className="text-[#A6DCE3]">{item.category}</span>
         </div>
-        <span className="text-[#7fb8b3]">{item.timecode}</span>
+        <span className="text-[#5C9BA3]">{item.timecode}</span>
       </div>
 
       {/* Aspect-aware click-to-load media viewport */}
       <button
         type="button"
         onClick={() => onSelect(item)}
-        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#03181b]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2ED4C7]"
+        className="relative flex w-full cursor-pointer items-center justify-center overflow-hidden bg-[#011215]/90 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0FC0D0]"
         aria-label={`${hasVideo ? "Play" : "Preview"} ${item.clipCode} ${item.category}`}
       >
         <div
@@ -67,7 +67,7 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
             }`}
             style={{
               background:
-                "radial-gradient(circle at 50% 40%, rgba(15, 163, 168, 0.34) 0%, rgba(6, 44, 48, 0.94) 74%)",
+                "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
             }}
           >
             {item.video.poster && !posterFailed ? (
@@ -85,7 +85,7 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
                 className="pointer-events-none absolute inset-0 opacity-20"
                 style={{
                   backgroundImage:
-                    "linear-gradient(to right, rgba(217,250,246,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(217,250,246,0.16) 1px, transparent 1px)",
+                    "linear-gradient(to right, rgba(214,250,253,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,250,253,0.16) 1px, transparent 1px)",
                   backgroundSize: "24px 24px",
                 }}
               />
@@ -93,10 +93,10 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
 
             {/* Aspect ratio + source badge */}
             <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5">
-              <span className="rounded border border-[#D9FAF6]/22 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D9FAF6]/90">
+              <span className="rounded border border-[#D6FAFD]/22 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#D6FAFD]/90">
                 {item.aspect}
               </span>
-              <span className="rounded border border-[#D9FAF6]/16 bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#82ECE4]/90">
+              <span className="rounded border border-[#D6FAFD]/16 bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#6EE0EC]/90">
                 {item.video.type}
               </span>
             </div>
@@ -106,7 +106,7 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
                 {/* Subtle corner play indicator */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#041d20]/75 text-[#f0fdfb] backdrop-blur-md transition-all duration-200 group-hover:border-[#82ECE4] group-hover:bg-[#2ED4C7] group-hover:text-[#041d20]"
+                  className="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#011316]/75 text-[#F1FDFF] backdrop-blur-md transition-all duration-200 group-hover:border-[#6EE0EC] group-hover:bg-[#0FC0D0] group-hover:text-[#011316]"
                 >
                   <Play className="ml-0.5 h-3 w-3 fill-current" />
                 </span>
@@ -114,17 +114,17 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
                 {/* Clean hover-only play icon (zero text covering thumbnail) */}
                 <span
                   aria-hidden="true"
-                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#82ECE4]/60 bg-[#041d20]/75 text-[#f0fdfb] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#2ED4C7] group-hover:text-[#041d20] group-hover:opacity-100"
+                  className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#6EE0EC]/60 bg-[#011316]/75 text-[#F1FDFF] opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:bg-[#0FC0D0] group-hover:text-[#011316] group-hover:opacity-100"
                 >
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
               </>
             ) : (
               <div className="relative z-10 flex flex-col items-center gap-2.5 px-3 text-center">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D9FAF6]/30 bg-[#062C30]/85 text-[#D9FAF6] shadow-lg">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D6FAFD]/30 bg-[#021E22]/85 text-[#D6FAFD] shadow-lg">
                   <Film className="h-4 w-4" />
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9FAF6]/90">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6FAFD]/90">
                   {comingSoonLabel}
                 </span>
               </div>
@@ -132,7 +132,7 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
 
             {/* Bottom duration tag (shown when populated) */}
             {!isPlaceholderText(item.duration) && (
-              <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#041d20]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#bceae5]">
+              <div className="absolute right-2 bottom-2 z-10 flex items-center gap-1 rounded bg-[#011316]/85 px-1.5 py-0.5 font-mono text-[9px] text-[#A6DCE3]">
                 <Clock3 className="h-2.5 w-2.5" />
                 <span>{item.duration}</span>
               </div>
@@ -142,25 +142,25 @@ function ClipCard({ item, comingSoonLabel, onSelect }: ClipCardProps) {
       </button>
 
       {/* Metadata fields: [TITLE], [CLIENT], [ROLE] */}
-      <div className="flex flex-1 flex-col gap-3 border-t border-[#D9FAF6]/12 p-4">
+      <div className="flex flex-1 flex-col gap-3 border-t border-[#D6FAFD]/12 p-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
             Title
           </div>
-          <div className="text-sm font-medium text-[#f0fdfb]">
+          <div className="text-sm font-bold text-[#F1FDFF]">
             <PlaceholderText text={item.title} />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 border-t border-[#D9FAF6]/10 pt-3 text-xs">
+        <div className="grid grid-cols-2 gap-3 border-t border-[#D6FAFD]/10 pt-3 text-xs">
           <div>
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
               Client
             </p>
             <PlaceholderText text={item.client} className="text-[11px]" />
           </div>
           <div>
-            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#82ECE4]/80">
+            <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.16em] text-[#6EE0EC]/80">
               Role
             </p>
             <PlaceholderText text={item.role} className="text-[11px]" />
@@ -199,30 +199,30 @@ export function WorkSection() {
         className="relative scroll-mt-16 py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-          <div className="mb-10 flex flex-col gap-3 border-b border-[#D9FAF6]/14 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div className="mb-10 flex flex-col gap-3 border-b border-[#D6FAFD]/14 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
             <div>
               <p
                 data-build="wipe"
                 data-build-label="TRACK"
-                className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
+                className="mb-1.5 font-mono text-[10px] font-black tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]"
               >
                 {work.longVideos.sectionCode}
               </p>
               <h2
                 data-build="type"
                 data-build-label="HEADING"
-                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-extrabold"
+                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-black"
               >
                 {work.longVideos.heading}
               </h2>
               <p
                 data-build="wipe"
-                className="mt-2.5 max-w-xl text-base font-medium text-[#bceae5] sm:text-lg"
+                className="mt-2.5 max-w-xl text-base font-bold text-[#A6DCE3] sm:text-lg"
               >
                 {work.longVideos.subheading}
               </p>
             </div>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#82ECE4]/80">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-[#6EE0EC]/80">
               16:9 MASTER // 06 CLIPS
             </span>
           </div>
@@ -244,33 +244,33 @@ export function WorkSection() {
       <section
         id="short-videos"
         aria-label="Best Short Videos"
-        className="relative scroll-mt-16 border-t border-[#D9FAF6]/12 bg-[#D9FAF6]/[0.015] py-20 sm:py-28"
+        className="relative scroll-mt-16 border-t border-[#D6FAFD]/12 bg-[#D6FAFD]/[0.015] py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-          <div className="mb-10 flex flex-col gap-3 border-b border-[#D9FAF6]/14 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <div className="mb-10 flex flex-col gap-3 border-b border-[#D6FAFD]/14 pb-6 md:mb-12 md:flex-row md:items-end md:justify-between">
             <div>
               <p
                 data-build="wipe"
                 data-build-label="TRACK"
-                className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.24em] text-[#2ED4C7] sm:text-[11px]"
+                className="mb-1.5 font-mono text-[10px] font-black tracking-[0.24em] text-[#0FC0D0] sm:text-[11px]"
               >
                 {work.shortVideos.sectionCode}
               </p>
               <h2
                 data-build="type"
                 data-build-label="HEADING"
-                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-extrabold"
+                className="font-display-cinema text-gloss-white text-[clamp(1.9rem,5.4vw,4.1rem)] font-black"
               >
                 {work.shortVideos.heading}
               </h2>
               <p
                 data-build="wipe"
-                className="mt-2.5 max-w-xl text-base font-medium text-[#bceae5] sm:text-lg"
+                className="mt-2.5 max-w-xl text-base font-bold text-[#A6DCE3] sm:text-lg"
               >
                 {work.shortVideos.subheading}
               </p>
             </div>
-            <span className="font-mono text-[10px] tracking-[0.18em] text-[#82ECE4]/80">
+            <span className="font-mono text-[10px] tracking-[0.18em] text-[#6EE0EC]/80">
               9:16 VERTICAL // 06 CLIPS
             </span>
           </div>
@@ -294,7 +294,7 @@ export function WorkSection() {
           >
             <Link
               href={work.shortVideos.moreButton.href}
-              className="amazed-btn group inline-flex max-w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-center font-mono text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#1a0c02] sm:gap-3 sm:px-10 sm:py-4.5 sm:text-sm sm:tracking-[0.14em]"
+              className="amazed-btn group inline-flex max-w-full items-center justify-center gap-2.5 rounded-full px-6 py-4 text-center font-mono text-[11px] font-black uppercase tracking-[0.11em] text-[#1a0c02] sm:gap-3 sm:px-10 sm:py-4.5 sm:text-sm sm:tracking-[0.14em]"
             >
               <Sparkles className="relative z-10 h-4 w-4 shrink-0 fill-[#1a0c02]/15 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-125" />
               <span className="relative z-10">{work.shortVideos.moreButton.label}</span>
@@ -307,32 +307,32 @@ export function WorkSection() {
       {/* Click-to-load Video Player Modal */}
       {selectedClip && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#021214]/86 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-[#010d10]/86 p-4 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`Preview ${selectedClip.clipCode}`}
           onClick={() => setSelectedClip(null)}
         >
           <div
-            className={`relative w-full overflow-hidden rounded-3xl border border-[#D9FAF6]/24 bg-[#062C30]/88 shadow-[inset_0_1px_0_rgba(217,250,246,0.38),0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl backdrop-saturate-180 ${
+            className={`relative w-full overflow-hidden rounded-3xl border border-[#D6FAFD]/24 bg-[#021E22]/88 shadow-[inset_0_1px_0_rgba(214,250,253,0.38),0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl backdrop-saturate-180 ${
               selectedClip.aspect === "9:16" ? "max-w-md" : "max-w-4xl"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal top bar */}
-            <div className="flex items-center justify-between border-b border-[#D9FAF6]/14 bg-[#041d20]/85 px-4 py-3">
-              <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] text-[#f0fdfb]">
-                <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#2ED4C7]" />
+            <div className="flex items-center justify-between border-b border-[#D6FAFD]/14 bg-[#011316]/85 px-4 py-3">
+              <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.14em] text-[#F1FDFF]">
+                <span className="rec-dot h-1.5 w-1.5 rounded-full bg-[#0FC0D0]" />
                 <span>{selectedClip.clipCode}</span>
-                <span className="text-[#7fb8b3]">/</span>
-                <span className="text-[#bceae5]">{selectedClip.aspect}</span>
-                <span className="text-[#7fb8b3]">/</span>
-                <span className="uppercase text-[#2ED4C7]">{selectedClip.video.type}</span>
+                <span className="text-[#5C9BA3]">/</span>
+                <span className="text-[#A6DCE3]">{selectedClip.aspect}</span>
+                <span className="text-[#5C9BA3]">/</span>
+                <span className="uppercase text-[#0FC0D0]">{selectedClip.video.type}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedClip(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D9FAF6]/18 text-[#bceae5] transition-colors hover:border-[#2ED4C7] hover:text-[#f0fdfb]"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D6FAFD]/18 text-[#A6DCE3] transition-colors hover:border-[#0FC0D0] hover:text-[#F1FDFF]"
                 aria-label="Close video preview"
               >
                 <X className="h-4 w-4" />
@@ -341,7 +341,7 @@ export function WorkSection() {
 
             {/* Video viewport — media element mounts ONLY when modal opens */}
             <div
-              className={`relative w-full bg-[#021214] ${
+              className={`relative w-full bg-[#010d10] ${
                 selectedClip.aspect === "9:16" ? "mx-auto aspect-[9/16] max-h-[70vh]" : "aspect-[16/9]"
               }`}
             >
@@ -372,14 +372,14 @@ export function WorkSection() {
                     <Film className="h-7 w-7" />
                   </div>
                   <div className="space-y-2">
-                    <p className="font-display-cinema text-3xl tracking-[0.06em] text-[#f0fdfb]">
+                    <p className="font-display-cinema text-3xl tracking-[0.06em] text-[#F1FDFF]">
                       {work.comingSoonLabel}
                     </p>
-                    <p className="mx-auto max-w-sm text-sm text-[#bceae5]">
+                    <p className="mx-auto max-w-sm text-sm text-[#A6DCE3]">
                       {work.emptyHint}
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D9FAF6]/16 bg-[#062C30] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-[#f2c97d]">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#D6FAFD]/16 bg-[#021E22] px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] text-[#f2c97d]">
                     <ExternalLink className="h-3 w-3" />
                     <span>Supported: local MP4 • YouTube • Google Drive</span>
                   </div>
@@ -388,13 +388,13 @@ export function WorkSection() {
             </div>
 
             {/* Modal footer metadata */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9FAF6]/14 bg-[#041d20]/90 px-4 py-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D6FAFD]/14 bg-[#011316]/90 px-4 py-3 text-xs">
               <div className="flex flex-wrap items-center gap-3">
                 <PlaceholderText text={selectedClip.title} />
                 <PlaceholderText text={selectedClip.client} className="text-[11px]" />
                 <PlaceholderText text={selectedClip.role} className="text-[11px]" />
               </div>
-              <span className="font-mono text-[10px] text-[#7fb8b3]">
+              <span className="font-mono text-[10px] text-[#5C9BA3]">
                 {selectedClip.timecode}
               </span>
             </div>

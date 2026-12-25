@@ -14,11 +14,11 @@ interface CursorPersona {
 }
 
 const PERSONAS: CursorPersona[] = [
-  { name: "SELECT", color: "#2ED4C7", glow: "rgba(46,212,199,0.5)" },
-  { name: "CUT", color: "#D9FAF6", glow: "rgba(217,250,246,0.42)" },
+  { name: "SELECT", color: "#0FC0D0", glow: "rgba(15,192,208,0.5)" },
+  { name: "CUT", color: "#D6FAFD", glow: "rgba(214,250,253,0.42)" },
   { name: "TYPE", color: "#f2c97d", glow: "rgba(242,201,125,0.42)" },
-  { name: "MASK", color: "#82ECE4", glow: "rgba(130,236,228,0.45)" },
-  { name: "GRADE", color: "#0FA3A8", glow: "rgba(15,163,168,0.5)" },
+  { name: "MASK", color: "#6EE0EC", glow: "rgba(110,224,236,0.45)" },
+  { name: "GRADE", color: "#026E78", glow: "rgba(2,110,120,0.5)" },
   { name: "TRIM", color: "#b6e6ff", glow: "rgba(182,230,255,0.4)" },
 ];
 
@@ -865,25 +865,25 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
               className="fixed top-0 left-0 opacity-0"
               style={{
                 border: `1px dashed ${persona.color}`,
-                backgroundColor: "rgba(6, 44, 48, 0.2)",
+                backgroundColor: "rgba(2, 30, 34, 0.2)",
                 boxShadow: `0 0 18px ${persona.glow}`,
               }}
             >
               {/* Four corner anchor handles */}
               <span
-                className="absolute -top-1 -left-1 h-2 w-2 bg-[#f0fdfb]"
+                className="absolute -top-1 -left-1 h-2 w-2 bg-[#F1FDFF]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -top-1 -right-1 h-2 w-2 bg-[#f0fdfb]"
+                className="absolute -top-1 -right-1 h-2 w-2 bg-[#F1FDFF]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#f0fdfb]"
+                className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#F1FDFF]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               <span
-                className="absolute -right-1 -bottom-1 h-2 w-2 bg-[#f0fdfb]"
+                className="absolute -right-1 -bottom-1 h-2 w-2 bg-[#F1FDFF]"
                 style={{ border: `1px solid ${persona.color}` }}
               />
               {/* Dimension readout tag */}
@@ -891,7 +891,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
                 ref={(el) => {
                   wireSizeElsRef.current[i] = el;
                 }}
-                className="absolute -top-5 left-0 px-1 py-0.5 font-mono text-[9px] font-medium leading-none tracking-[0.06em] text-[#041d20]"
+                className="absolute -top-5 left-0 px-1 py-0.5 font-mono text-[9px] font-bold leading-none tracking-[0.06em] text-[#011316]"
                 style={{ backgroundColor: persona.color }}
               >
                 0×0
@@ -929,13 +929,13 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
                 <path
                   d="M1 1L14.5 10.5L8.2 11.8L5.2 18.2L1 1Z"
                   fill={persona.color}
-                  stroke="#041d20"
+                  stroke="#011316"
                   strokeWidth="1.25"
                   strokeLinejoin="round"
                 />
               </svg>
               <span
-                className="mt-3 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none tracking-[0.12em] text-[#041d20] shadow-md"
+                className="mt-3 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none tracking-[0.12em] text-[#011316] shadow-md"
                 style={{ backgroundColor: persona.color }}
               >
                 {persona.name}
