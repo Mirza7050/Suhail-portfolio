@@ -108,59 +108,19 @@ export function HeroSection() {
                 <span>{hero.secondaryCta.label}</span>
               </a>
             </div>
-
-            {/* DESKTOP ONLY: Compact premium Top 5 Brands Card (bottom-left hero zone) */}
-            <div
-              data-build="pop"
-              data-build-priority="5"
-              data-build-label="BRANDS"
-              className="clip-card pointer-events-auto mt-10 hidden w-[262px] flex-col !bg-[#021A1E]/72 p-4 md:mt-12 md:flex lg:mt-16 lg:w-[288px] lg:p-5"
-            >
-              <p className="mb-3 border-b border-[#D6FAFD]/14 pb-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-[#6EE0EC]">
-                {hero.topBrandsHeading}
-              </p>
-              <ul className="flex flex-col gap-2">
-                {hero.topBrands.map((brand) => (
-                  <li
-                    key={brand.id}
-                    className="flex items-center gap-3"
-                  >
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#0FC0D0]/50 bg-[#011316]"
-                    >
-                      {brand.logoSrc ? (
-                        <img
-                          src={brand.logoSrc}
-                          alt={`${brand.name} logo`}
-                          className="h-full w-full object-cover"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span className="font-display-cinema text-[9px] font-black tracking-[0.02em] text-[#F1FDFF]">
-                          {brand.initials}
-                        </span>
-                      )}
-                    </span>
-                    <span className="text-[13px] font-bold tracking-[-0.01em] text-[#F1FDFF]">
-                      {brand.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          {/* DESKTOP ONLY: Marketing Slogan + Two CTA Buttons (replaces Languages/Services/Tools cards) */}
+          {/* DESKTOP ONLY: Premium Glass Card with Marketing Slogan + compact CTA Buttons (aligned with SUHAIL EDITZZZ, well above PORTFOLIO) */}
           <div
             data-build="pop"
             data-build-priority="6"
             data-build-label="SLOGAN"
-            className="pointer-events-auto hidden max-w-[340px] flex-col items-end text-right md:mt-2 md:flex lg:max-w-[400px]"
+            className="clip-card pointer-events-auto hidden max-w-[330px] flex-col items-center !bg-[#021A1E]/78 px-3.5 py-2.5 text-center md:-mt-7 md:flex lg:-mt-8 lg:max-w-[376px] lg:px-4 lg:py-3"
           >
-            <p className="text-[20px] font-black leading-[1.2] tracking-[-0.02em] text-[#F1FDFF] lg:text-[24px]">
+            <p className="text-[15px] font-black leading-[1.16] tracking-[-0.02em] text-[#F1FDFF] lg:text-[18px]">
               <span className="block">{hero.sloganLines[0]}</span>
               <span className="block">{hero.sloganLines[1]}</span>
-              <span className="mt-2 block text-[#6EE0EC]">
+              <span className="mt-1 block text-[#6EE0EC]">
                 {hero.sloganLines[2]}
               </span>
               <span className="block text-[#6EE0EC]">
@@ -168,21 +128,21 @@ export function HeroSection() {
               </span>
             </p>
 
-            {/* Desktop CTAs directly beneath slogan */}
-            <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+            {/* Compact Desktop CTAs directly beneath slogan */}
+            <div className="mt-2 flex w-full flex-wrap items-center justify-center gap-2 border-t border-[#D6FAFD]/12 pt-2">
               <a
                 href={hero.desktopPrimaryCta.href}
-                className="liquid-glass-btn group inline-flex items-center gap-2 border border-[#D6FAFD]/52 bg-gradient-to-b from-[#17CBD9] to-[#027782] px-5 py-2.5 text-[13px] font-bold tracking-[-0.01em] text-[#011316] shadow-[inset_0_1px_0_rgba(255,255,255,0.62),0_14px_36px_rgba(3,144,156,0.48)] hover:from-[#6EE0EC] hover:to-[#0FC0D0] lg:px-6 lg:py-3"
+                className="liquid-glass-btn group inline-flex items-center gap-1.5 border border-[#D6FAFD]/52 bg-gradient-to-b from-[#17CBD9] to-[#027782] px-3.5 py-1.5 text-[11px] font-bold tracking-[-0.01em] text-[#011316] shadow-[inset_0_1px_0_rgba(255,255,255,0.62),0_12px_28px_rgba(3,144,156,0.44)] hover:from-[#6EE0EC] hover:to-[#0FC0D0] lg:px-4 lg:py-1.5 lg:text-[12px]"
               >
                 <span>{hero.desktopPrimaryCta.label}</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
 
               <a
                 href={hero.secondaryCta.href}
-                className="liquid-glass-btn liquid-glass-pill inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-bold tracking-[-0.01em] text-[#F1FDFF] hover:border-[#6EE0EC]/55 hover:bg-white/16 lg:px-6 lg:py-3"
+                className="liquid-glass-btn liquid-glass-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-bold tracking-[-0.01em] text-[#F1FDFF] hover:border-[#6EE0EC]/55 hover:bg-white/16 lg:px-4 lg:py-1.5 lg:text-[12px]"
               >
-                <Mail className="h-3.5 w-3.5 text-[#0FC0D0]" />
+                <Mail className="h-3 w-3 text-[#0FC0D0]" />
                 <span>{hero.secondaryCta.label}</span>
               </a>
             </div>
@@ -228,23 +188,56 @@ export function HeroSection() {
             />
 
             <div
-              data-build="pop"
-              data-build-priority="9"
+              data-build="wipe"
+              data-build-priority="10"
               data-build-label="PORTRAIT"
-              className="relative z-20 flex aspect-[1/2] h-[44svh] max-h-[410px] min-h-[260px] w-auto items-end justify-center overflow-visible min-[400px]:h-[46svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
+              className="relative z-20 flex aspect-[42/100] h-[45svh] max-h-[420px] min-h-[260px] w-auto items-start justify-center overflow-hidden min-[400px]:h-[47svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
             >
               <img
                 src={hero.portraitSrc}
                 alt={hero.portraitAlt}
-                className="block h-full w-auto max-w-none select-none"
-                style={{
-                  objectFit: "contain",
-                  objectPosition: "center bottom",
-                }}
+                className="block h-[120%] w-auto max-w-none select-none object-contain object-top"
                 draggable={false}
               />
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* DESKTOP ONLY: Compact Top 5 Brands Card anchored bottom-left below PORTFOLIO (wrapper keeps position:absolute from being overridden by .clip-card) */}
+      <div className="pointer-events-auto hidden md:absolute md:bottom-4 md:left-6 md:z-30 md:block lg:bottom-5 lg:left-14">
+        <div
+          data-build="pop"
+          data-build-priority="5"
+          data-build-label="BRANDS"
+          className="clip-card flex w-[258px] flex-col !bg-[#021A1E]/78 p-3.5 lg:w-[292px] lg:p-4"
+        >
+        <p className="font-display-cinema mb-2.5 border-b border-[#D6FAFD]/14 pb-2 text-[9px] font-black leading-[1.2] tracking-[0.02em] text-[#6EE0EC] lg:text-[9.5px]">
+          {hero.topBrandsHeading}
+        </p>
+        <ul className="flex flex-col gap-1.5">
+          {hero.topBrands.map((brand) => (
+            <li key={brand.id} className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#0FC0D0]/50 bg-[#011316]">
+                {brand.logoSrc ? (
+                  <img
+                    src={brand.logoSrc}
+                    alt={`${brand.name} logo`}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span className="font-display-cinema text-[9px] font-black tracking-[0.02em] text-[#F1FDFF]">
+                    {brand.initials}
+                  </span>
+                )}
+              </span>
+              <span className="font-display-cinema whitespace-nowrap text-[11px] font-black leading-none tracking-[0.01em] text-[#F1FDFF] lg:text-[12px]">
+                {brand.name}
+              </span>
+            </li>
+          ))}
+        </ul>
         </div>
       </div>
 

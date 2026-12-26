@@ -493,7 +493,7 @@ export const SITE_CONTENT = {
     name: "SUHAIL EDITZZZ",
     nameLines: ["SUHAIL", "EDITZZZ"],
     role: "Sr. Video Editor | Content Strategist",
-    portraitSrc: "/suhail-hero-v2.png",
+    portraitSrc: "/suhail-hero-v3.png",
     portraitAlt: "Portrait of Sr. Video Editor Suhail",
     sloganLines: [
       "If you're looking for cheap,",
@@ -503,7 +503,7 @@ export const SITE_CONTENT = {
     ],
     desktopPrimaryCta: {
       label: "Let's Grow Together!",
-      href: "#long-videos",
+      href: "#services",
     },
     primaryCta: {
       label: "See my work",
