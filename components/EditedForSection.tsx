@@ -32,8 +32,8 @@ function CreditGroupRow({ group }: { group: EditedForGroup }) {
                 <img
                   src={client.logoSrc}
                   alt={client.name}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
+                  className="block h-full w-full object-cover"
+                  loading="eager"
                 />
               ) : (
                 <span className="font-display-cinema text-base tracking-[0.04em] text-[#F1FDFF] xl:text-lg">

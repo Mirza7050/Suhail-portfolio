@@ -223,8 +223,8 @@ export function HeroSection() {
                   <img
                     src={brand.logoSrc}
                     alt={`${brand.name} logo`}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
+                    className="block h-full w-full object-cover"
+                    loading="eager"
                   />
                 ) : (
                   <span className="font-display-cinema text-[9px] font-black tracking-[0.02em] text-[#F1FDFF]">
