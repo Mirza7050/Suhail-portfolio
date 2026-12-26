@@ -80,11 +80,11 @@ export interface TestimonialItem {
   clientRole: string;
 }
 
-function driveVideoSource(fileId: string): WorkVideoSource {
+function r2VideoSource(basePath: string): WorkVideoSource {
   return {
-    type: "drive",
-    src: `https://drive.google.com/file/d/${fileId}/view`,
-    poster: `https://lh3.googleusercontent.com/d/${fileId}=s1600`,
+    type: "mp4",
+    src: `${basePath}.mp4`,
+    poster: `${basePath}.jpg`,
   };
 }
 
@@ -98,8 +98,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "AI Visual Story — Content Creator",
     client: "Hemang",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1TWSckgaEkUYmY13K0bdRr1lksA4ZjV5m"),
+    duration: "11:00",
+    video: r2VideoSource("long-videos/lv-01"),
   },
   {
     id: "long-02",
@@ -110,8 +110,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "Documentary — Content Creator",
     client: "Robin",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1VknMy9xIam3hH5pKxQxawLvnLaOFAaYC"),
+    duration: "03:17",
+    video: r2VideoSource("long-videos/lv-02"),
   },
   {
     id: "long-03",
@@ -122,8 +122,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "Documentary — Adv. Influencer",
     client: "The Mohit Chauhan",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1XGL6P9K1H-43cM8z691N0TOc2ZFFOzw7"),
+    duration: "03:37",
+    video: r2VideoSource("long-videos/lv-03"),
   },
   {
     id: "long-04",
@@ -134,8 +134,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "SpeedRamp — Real Estate Business",
     client: "Loft",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1dv4xlYisriGkx1R05XF2hbNfw7OAbuxZ"),
+    duration: "00:42",
+    video: r2VideoSource("long-videos/lv-04"),
   },
   {
     id: "long-05",
@@ -146,8 +146,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "UI Animations — SaaS",
     client: "Anand f/o Lead go CRM",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1CgPlQnbZfqaoiU79LoEPihCWiJhIfzRo"),
+    duration: "00:49",
+    video: r2VideoSource("long-videos/lv-05"),
   },
   {
     id: "long-06",
@@ -158,8 +158,8 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     title: "Vlog — Vlogger",
     client: "Harsh Kanchal",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("14aBOTobUVmIRzz3OA6QLAlfKugMm_OMz"),
+    duration: "15:12",
+    video: r2VideoSource("long-videos/lv-06"),
   },
 ];
 
@@ -173,8 +173,8 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     title: "Easy Divorce Final",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1HvgWxBU7S1cKi8E80JR-kk_bj-YT3ZdQ"),
+    duration: "00:46",
+    video: r2VideoSource("short-videos/advocate/advocate-01"),
   },
   {
     id: "short-02",
@@ -185,8 +185,8 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     title: "Final SpeedRamp Reel",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1gtXHOPbGF9xk4m0fWcA43izSm_ur6eq-"),
+    duration: "00:06",
+    video: r2VideoSource("short-videos/speedramps/speedramps-03"),
   },
   {
     id: "short-03",
@@ -194,11 +194,11 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:00:44:07",
     category: "SpeedRamps",
     aspect: "9:16",
-    title: "Final SpeedRamp Edit 2K",
+    title: "Bison Cinematic V2",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1KXSbvFHcPC-2IlQF0JEq5tO6HrchxKe9"),
+    duration: "00:16",
+    video: r2VideoSource("short-videos/speedramps/speedramps-01"),
   },
   {
     id: "short-04",
@@ -209,8 +209,8 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     title: "Ads Edit #01",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1U5oesX_gC-qQuF0IuWSeu8StWOanMYsi"),
+    duration: "00:45",
+    video: r2VideoSource("short-videos/ads/ads-01"),
   },
   {
     id: "short-05",
@@ -221,8 +221,8 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     title: "Aesthetic Edit #01",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1328KHIxGXI1xSvh5PkdsSjB_g0KU7dGj"),
+    duration: "00:17",
+    video: r2VideoSource("short-videos/aesthetic/aesthetic-01"),
   },
   {
     id: "short-06",
@@ -233,8 +233,8 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     title: "Motion Graphics Edit #01",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "[DUR]",
-    video: driveVideoSource("1iiGySV193-LOpvsdQ7HebvKn-bezlvWt"),
+    duration: "00:37",
+    video: r2VideoSource("short-videos/motion-graphics/motion-graphics-01"),
   },
 ];
 
@@ -251,187 +251,186 @@ function createVaultPlaceholders(
       title: "[TITLE]",
       client: "[CLIENT]",
       duration: "[DUR]",
-      video: { type: "drive", src: "" },
+      video: { type: "mp4", src: "" },
     };
   });
 }
 
-function createDriveVaultClips(
+function createR2VaultClips(
   slug: string,
   prefix: string,
   categoryLabel: string,
-  entries: readonly { id: string; title?: string }[]
+  entries: readonly { duration: string; title?: string }[]
 ): VaultClipItem[] {
   return entries.map((entry, idx) => {
     const num = String(idx + 1).padStart(2, "0");
+    const itemId = `${slug}-${num}`;
     return {
-      id: `${slug}-${num}`,
+      id: itemId,
       clipCode: `${prefix}_${num}`,
       title: entry.title ?? `${categoryLabel} #${num}`,
       client: "[CLIENT]",
-      duration: "[DUR]",
-      video: driveVideoSource(entry.id),
+      duration: entry.duration,
+      video: r2VideoSource(`short-videos/${slug}/${itemId}`),
     };
   });
 }
 
 /**
- * Categorized 9:16 Shorts Vault sections populated from Google Drive.
+ * Categorized 9:16 Shorts Vault sections hosted on Cloudflare R2.
  */
 const MORE_SHORTS_CATEGORIES: VaultCategory[] = [
   {
     slug: "ads",
     code: "CAT 01",
     title: "Ads",
-    r2Folder: "Ads",
-    items: createDriveVaultClips("ads", "AD", "Ads Edit", [
-      { id: "1U5oesX_gC-qQuF0IuWSeu8StWOanMYsi" },
-      { id: "1myifJFD0KBevyq9-Pv0gsMc2l-JbNxvy" },
-      { id: "1ULqX7S6aUEGbGxSHMeBIEdNiPaveWMIq" },
-      { id: "1YUD7SSWnKCjiV8OZ4XaVVAFn8_5-ERCe" },
-      { id: "19HUIp6xEntd_PPfj9mIF5F1pNsLoqg85" },
-      { id: "1HavKjqiUuR74tQ9SAMjxlDzOgRXd6OqZ" },
-      { id: "1VSHDbi7b46DjezUfYPCRyazbfIrWm1rw" },
+    r2Folder: "short-videos/ads",
+    items: createR2VaultClips("ads", "AD", "Ads Edit", [
+      { duration: "00:45" },
+      { duration: "00:50" },
+      { duration: "00:57" },
+      { duration: "00:34" },
+      { duration: "00:37" },
+      { duration: "00:37" },
+      { duration: "01:30" },
     ]),
   },
   {
     slug: "advocate",
     code: "CAT 02",
     title: "Advocate",
-    r2Folder: "Advocate",
-    items: createDriveVaultClips("advocate", "ADV", "Advocate Edit", [
-      { id: "1HvgWxBU7S1cKi8E80JR-kk_bj-YT3ZdQ", title: "Easy Divorce Final" },
-      { id: "1DdUrz97WYsHN28NLebOjWKrTKnWRL1Ln" },
+    r2Folder: "short-videos/advocate",
+    items: createR2VaultClips("advocate", "ADV", "Advocate Edit", [
+      { duration: "00:46", title: "Easy Divorce Final" },
+      { duration: "01:01" },
     ]),
   },
   {
     slug: "aesthetic",
     code: "CAT 03",
     title: "Aesthetic",
-    r2Folder: "Aesthetic",
-    items: createDriveVaultClips("aesthetic", "AES", "Aesthetic Edit", [
-      { id: "1328KHIxGXI1xSvh5PkdsSjB_g0KU7dGj" },
-      { id: "1R80pzxRai2obr-5k94w5WgKnF0yvC-Ty" },
-      { id: "1bv4OWGGzk-xxJBUL3GaJysmRl_LGsnQ0" },
-      { id: "10HSwt4HtUeq6jVJtYpfozWNm30nGYdNF" },
-      { id: "1borKVAoH7SN8BfZhJif9rg0fLzVr-mH-" },
-      { id: "1uRwbxEGqrKSdtzk9k54SxpBjjsDBEvJV" },
-      { id: "1e8vJuu-cKvYuUiZIDJhJQUNWDZ7GkiWy" },
-      { id: "1KCJ4vUFyzGEgM8ld9CGHgzj2vsoc052P" },
+    r2Folder: "short-videos/aesthetic",
+    items: createR2VaultClips("aesthetic", "AES", "Aesthetic Edit", [
+      { duration: "00:17" },
+      { duration: "00:20" },
+      { duration: "00:36" },
+      { duration: "00:21" },
+      { duration: "00:39" },
+      { duration: "00:37" },
+      { duration: "00:58" },
+      { duration: "00:35" },
     ]),
   },
   {
     slug: "ai-story",
     code: "CAT 04",
     title: "AI Story",
-    r2Folder: "AI Story",
-    items: createDriveVaultClips("ai-story", "AI", "AI Story Edit", [
-      { id: "1S4ivkiA14uGcQbovFz7m527Ha5HvHD_-" },
-      { id: "1x_ANZQrCb7kbBGK0yDvZPnfFpeOHVIXQ" },
+    r2Folder: "short-videos/ai-story",
+    items: createR2VaultClips("ai-story", "AI", "AI Story Edit", [
+      { duration: "00:35" },
+      { duration: "00:38" },
     ]),
   },
   {
     slug: "documentary",
     code: "CAT 05",
     title: "Documentary",
-    r2Folder: "Documentary",
+    r2Folder: "short-videos/documentary",
     items: createVaultPlaceholders("documentary", "DOC"),
   },
   {
     slug: "event",
     code: "CAT 06",
     title: "Event",
-    r2Folder: "Event",
-    items: createDriveVaultClips("event", "EVT", "Event Edit", [
-      { id: "1dqo-4MD7vFt4GaSyBo6VJW5TlkxWRQ4N" },
-      { id: "1atj993tOquz3zY9epi5NO1BGLOv6KVRL" },
-      { id: "1JadEQZprautUm1yWvNZZVzzPXxnG1hcf" },
-      { id: "1y_5-zHvsWkCHK-R6iqUp9QVS7BzO7tlR" },
-      { id: "1T001pYYQSWBUxXcRH_tb_0OmMnjt5YHp" },
-      { id: "1QtXiI66THnWKOtx_SIy3iLWSNUtDVYh4" },
-      { id: "19jYWiskfL-B1_WgFsW2dYph3Sgp6gbTv" },
-      { id: "1mb3wYyh7s3M7ikHHa9AfKszXIG8cl5cB" },
-      { id: "1YktbXJmcB6TGhRFzhwd5WhcaX8dx92ji" },
+    r2Folder: "short-videos/event",
+    items: createR2VaultClips("event", "EVT", "Event Edit", [
+      { duration: "00:35" },
+      { duration: "00:17" },
+      { duration: "00:27" },
+      { duration: "00:38" },
+      { duration: "00:38" },
+      { duration: "00:28" },
+      { duration: "01:07" },
+      { duration: "00:49" },
+      { duration: "00:39" },
     ]),
   },
   {
     slug: "finance",
     code: "CAT 07",
     title: "Finance",
-    r2Folder: "Finance",
-    items: createDriveVaultClips("finance", "FIN", "Finance Edit", [
-      { id: "1WbomYbJt_w_-IzBaXwOwYxzhmpi1g0vZ" },
-      { id: "1YLfbFuVCEpHjd2m6O6Y_pSxpUVpfR7g2" },
-      { id: "1PPMbQd3x2fqRXHyQsd2zSZbmRGQwSktT" },
-      { id: "1aL8xTyRG4VlsRtSc3Z-uasx9xpGQE2_3" },
+    r2Folder: "short-videos/finance",
+    items: createR2VaultClips("finance", "FIN", "Finance Edit", [
+      { duration: "02:01" },
+      { duration: "01:58" },
+      { duration: "01:46" },
     ]),
   },
   {
     slug: "motion-graphics",
     code: "CAT 08",
     title: "Motion Graphics",
-    r2Folder: "Motion Graphics",
-    items: createDriveVaultClips("motion-graphics", "MG", "Motion Graphics Edit", [
-      { id: "1iiGySV193-LOpvsdQ7HebvKn-bezlvWt" },
-      { id: "1pZ8nMoLZqsf5i0VEao_mQBR6Fvls94v9" },
-      { id: "1X7SFW2SC5YA-MgMK38qksFDmYBSATWgp" },
-      { id: "1U1sEMK3GeQ_Ur-KVoPnR73vXW4AYz-gi" },
-      { id: "17Q8KJbhcV_NidrInpt5yp_j36taK8bcP" },
+    r2Folder: "short-videos/motion-graphics",
+    items: createR2VaultClips("motion-graphics", "MG", "Motion Graphics Edit", [
+      { duration: "00:37" },
+      { duration: "01:30" },
+      { duration: "00:29" },
+      { duration: "00:56" },
     ]),
   },
   {
     slug: "speedramps",
     code: "CAT 09",
     title: "SpeedRamps",
-    r2Folder: "SpeedRamps",
-    items: createDriveVaultClips("speedramps", "SR", "SpeedRamp Edit", [
-      { id: "1pDU4uzLfymzruKbBCKXm9tg_J28sgeIM", title: "Bison Cinematic V2" },
-      { id: "1KXSbvFHcPC-2IlQF0JEq5tO6HrchxKe9", title: "Final SpeedRamp Edit 2K" },
-      { id: "1gtXHOPbGF9xk4m0fWcA43izSm_ur6eq-", title: "Final SpeedRamp Reel" },
-      { id: "1RQIhKqv0mBNnauPG_ANclYhjO9oD0Kg5" },
-      { id: "1OuDzvuQjeRFpD5yphSXiQ4eTXmJO_yKj" },
-      { id: "1GeJna9WYDJ5cTqnrIVxxB3N6Z0aeCgfl" },
-      { id: "1fqz3awimYhuB2c4fTPNQvOOo__H2JWUK" },
+    r2Folder: "short-videos/speedramps",
+    items: createR2VaultClips("speedramps", "SR", "SpeedRamp Edit", [
+      { duration: "00:16", title: "Bison Cinematic V2" },
+      { duration: "00:13", title: "Final SpeedRamp Edit 2K" },
+      { duration: "00:06", title: "Final SpeedRamp Reel" },
+      { duration: "00:19" },
+      { duration: "00:12" },
+      { duration: "00:13" },
+      { duration: "00:10" },
     ]),
   },
   {
     slug: "talking-heads",
     code: "CAT 10",
     title: "Talking Heads",
-    r2Folder: "Talking Heads",
-    items: createDriveVaultClips("talking-heads", "TH", "Talking Head Edit", [
-      { id: "1wTfdibkHJWJMhFahz8FuLRvuXVYL9xmM" },
-      { id: "1Th70qsbp4iM8F5_5ToPiTt0wJPLv86xq" },
-      { id: "1Yy6ao0PHAZyeBkE_w5Ut9q5I0ws3ujBF" },
-      { id: "1eqoP0o_bovxscTKHUZSg8lKiVO4hZ4lJ" },
-      { id: "1Ymp1B7hqaZcrHFlv4aXyWjxxo4nI_Xsw" },
-      { id: "1ho6qPcO7IhU61NrjMLbdWEHjTV8Zw02O" },
+    r2Folder: "short-videos/talking-heads",
+    items: createR2VaultClips("talking-heads", "TH", "Talking Head Edit", [
+      { duration: "01:05" },
+      { duration: "03:00" },
+      { duration: "01:17" },
+      { duration: "01:29" },
+      { duration: "01:33" },
+      { duration: "00:44" },
     ]),
   },
   {
     slug: "ugcs",
     code: "CAT 11",
     title: "UGCs",
-    r2Folder: "UGCs",
-    items: createDriveVaultClips("ugcs", "UGC", "UGC Edit", [
-      { id: "1gxU2tSBi3W5Ed9SY28ifVSrEJzj-ctkF" },
+    r2Folder: "short-videos/ugcs",
+    items: createR2VaultClips("ugcs", "UGC", "UGC Edit", [
+      { duration: "01:09" },
     ]),
   },
   {
     slug: "ui-animations",
     code: "CAT 12",
     title: "UI Animations",
-    r2Folder: "UI Animations",
+    r2Folder: "short-videos/ui-animations",
     items: createVaultPlaceholders("ui-animations", "UI"),
   },
   {
     slug: "vlogs",
     code: "CAT 13",
     title: "Vlogs",
-    r2Folder: "Vlogs",
-    items: createDriveVaultClips("vlogs", "VLG", "Vlog Edit", [
-      { id: "1Tw_OkqQL22S7qfNiZeoTt0sk4UhTy-vf" },
-      { id: "1xAOdgEFta0tow4V4FB6bdE-6cmdI8_7t" },
+    r2Folder: "short-videos/vlogs",
+    items: createR2VaultClips("vlogs", "VLG", "Vlog Edit", [
+      { duration: "01:12" },
+      { duration: "00:12" },
     ]),
   },
 ];

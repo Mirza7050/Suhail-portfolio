@@ -81,45 +81,58 @@ export function getDriveEmbedUrl(input: string): string | null {
   return `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
 }
 
+const DEFAULT_R2_BASE_URL =
+  "https://pub-a380596e4e464d3ebc37b6ce281832d1.r2.dev";
+
 /**
  * Resolves local /public paths, full https:// URLs, or relative object keys
- * when NEXT_PUBLIC_R2_BASE_URL is configured.
+ * using NEXT_PUBLIC_R2_BASE_URL (falling back to the project's R2 public URL).
  */
 export function resolveR2OrPublicUrl(src: string): string {
   const trimmed = src.trim();
+  if (!trimmed) return "";
   if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith("/")) {
     return trimmed;
   }
-  const base = (process.env.NEXT_PUBLIC_R2_BASE_URL ?? "").replace(/\/+$/, "");
-  return base ? `${base}/${trimmed.replace(/^\/+/, "")}` : trimmed;
+  const base = (
+    process.env.NEXT_PUBLIC_R2_BASE_URL || DEFAULT_R2_BASE_URL
+  ).replace(/\/+$/, "");
+  return `${base}/${trimmed.replace(/^\/+/, "")}`;
 }
 
 export function resolveVideoSource(video: WorkVideoSource): {
   kind: "mp4" | "iframe" | "empty";
   url: string | null;
   fallbackUrl: string | null;
+  poster?: string;
 } {
   const src = video.src.trim();
-  if (!src) return { kind: "empty", url: null, fallbackUrl: null };
+  const poster = video.poster ? resolveR2OrPublicUrl(video.poster) : undefined;
+  if (!src) return { kind: "empty", url: null, fallbackUrl: null, poster };
 
   if (video.type === "mp4") {
-    return { kind: "mp4", url: resolveR2OrPublicUrl(src), fallbackUrl: null };
+    return {
+      kind: "mp4",
+      url: resolveR2OrPublicUrl(src),
+      fallbackUrl: null,
+      poster,
+    };
   }
 
   if (video.type === "youtube") {
     const embed = getYouTubeEmbedUrl(src);
     return embed
-      ? { kind: "iframe", url: embed, fallbackUrl: null }
-      : { kind: "empty", url: null, fallbackUrl: null };
+      ? { kind: "iframe", url: embed, fallbackUrl: null, poster }
+      : { kind: "empty", url: null, fallbackUrl: null, poster };
   }
 
   if (video.type === "drive") {
     const direct = getDriveDirectStreamUrl(src);
     const embed = getDriveEmbedUrl(src);
     return direct
-      ? { kind: "mp4", url: direct, fallbackUrl: embed }
-      : { kind: "empty", url: null, fallbackUrl: null };
+      ? { kind: "mp4", url: direct, fallbackUrl: embed, poster }
+      : { kind: "empty", url: null, fallbackUrl: null, poster };
   }
 
-  return { kind: "empty", url: null, fallbackUrl: null };
+  return { kind: "empty", url: null, fallbackUrl: null, poster };
 }

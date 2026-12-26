@@ -96,12 +96,12 @@ function ClipCard({
         }`}
       >
         {/* Ambient blurred poster glow filling 9:16 side space */}
-        {item.aspect === "9:16" && item.video.poster && !posterFailed && (
+        {item.aspect === "9:16" && media.poster && !posterFailed && (
           <img
-            src={item.video.poster}
+            src={media.poster}
             alt=""
             aria-hidden="true"
-            referrerPolicy="no-referrer"
+            onError={() => setPosterFailed(true)}
             className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150"
             loading="lazy"
           />
@@ -135,7 +135,7 @@ function ClipCard({
                   <video
                     ref={videoRef}
                     src={media.url}
-                    poster={item.video.poster}
+                    poster={media.poster}
                     controls
                     autoPlay
                     playsInline
@@ -177,11 +177,10 @@ function ClipCard({
               }`}
               aria-label={`${hasVideo ? "Play" : "Unavailable"} ${item.title}`}
             >
-              {item.video.poster && !posterFailed ? (
+              {media.poster && !posterFailed ? (
                 <img
-                  src={item.video.poster}
+                  src={media.poster}
                   alt={item.title}
-                  referrerPolicy="no-referrer"
                   onError={() => setPosterFailed(true)}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"

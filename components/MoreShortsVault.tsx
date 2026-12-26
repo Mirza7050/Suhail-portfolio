@@ -111,7 +111,7 @@ function VaultClipCard({
                 <video
                   ref={videoRef}
                   src={media.url}
-                  poster={clip.video.poster}
+                  poster={media.poster}
                   controls
                   autoPlay
                   playsInline
@@ -153,11 +153,10 @@ function VaultClipCard({
             }`}
             aria-label={`${hasVideo ? "Play" : "Unavailable"} ${clip.title}`}
           >
-            {clip.video.poster && !posterFailed ? (
+            {media.poster && !posterFailed ? (
               <img
-                src={clip.video.poster}
+                src={media.poster}
                 alt={clip.title}
-                referrerPolicy="no-referrer"
                 onError={() => setPosterFailed(true)}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
