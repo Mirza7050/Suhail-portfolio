@@ -272,28 +272,24 @@ h1, h2, .display {
   filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.42));
 }
 
-/* Monumental frosted ice-cyan liquid-glass wordmark ("KEYFRAME STUDIOZZZ", matching EMERALD solid thickness & lockscreen glass) */
+/* Monumental frosted ice-cyan liquid-glass wordmark ("KEYFRAME STUDIOZZZ", razor-sharp solid rendering without blur/seams) */
 .text-emerald-glass {
   font-family: var(--font-unbounded), var(--wide);
   font-weight: 900;
   background: linear-gradient(
     112deg,
-    rgba(220, 252, 255, 0.98) 0%,
-    rgba(110, 224, 236, 0.88) 20%,
-    rgba(255, 255, 255, 0.99) 38%,
-    rgba(15, 192, 208, 0.9) 56%,
-    rgba(166, 244, 252, 0.96) 76%,
-    rgba(232, 252, 255, 0.99) 100%
+    #dcfcff 0%,
+    #7ae6f2 24%,
+    #f6feff 48%,
+    #28ccd9 72%,
+    #d2faff 100%
   );
-  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 1px rgba(214, 250, 253, 0.65))
-    drop-shadow(0 18px 42px rgba(0, 0, 0, 0.68))
-    drop-shadow(0 10px 34px rgba(3, 130, 137, 0.58));
-  animation: crystal-caustic 10s ease-in-out infinite alternate;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.42));
 }
 
 @keyframes crystal-caustic {
@@ -404,6 +400,11 @@ h1, h2, .display {
 
 .clip-card:active {
   transform: translate3d(0, -1px, 0) scale(0.992);
+}
+
+/* Prevent artificial hover sweeps on cards scrolling under a stationary mouse cursor */
+html.is-scrolling .clip-card {
+  pointer-events: none;
 }
 
 /* Reusable floating Apple liquid glass pill surface */

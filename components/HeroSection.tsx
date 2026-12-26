@@ -1,4 +1,4 @@
-import { ArrowDownRight, Mail } from "lucide-react";
+import { ArrowDownRight, Flame, Mail } from "lucide-react";
 import { SITE_CONTENT } from "@/lib/content";
 
 export function HeroSection() {
@@ -18,7 +18,7 @@ export function HeroSection() {
             "radial-gradient(ellipse 68% 60% at 52% 48%, rgba(3,133,144,0.34) 0%, rgba(1,74,81,0.42) 44%, rgba(2,22,23,0.94) 100%)",
         }}
       />
-      {/* Asymmetric lockscreen studio lamp pools: obsidian top-center, deep petrol-cyan sides & lower-left bloom */}
+      {/* Asymmetric lockscreen studio lamp pools */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -27,7 +27,7 @@ export function HeroSection() {
             "radial-gradient(38% 46% at 0% 24%, rgba(1,104,109,0.68) 0%, rgba(0,74,81,0.28) 46%, transparent 74%), radial-gradient(36% 44% at 100% 18%, rgba(3,130,137,0.62) 0%, rgba(1,74,81,0.26) 46%, transparent 74%), radial-gradient(40% 42% at 6% 80%, rgba(3,130,137,0.56) 0%, rgba(1,74,81,0.22) 50%, transparent 76%), radial-gradient(36% 38% at 96% 88%, rgba(3,130,137,0.52) 0%, transparent 72%)",
         }}
       />
-      {/* Deep obsidian top-center pool for blazing white SUHAIL.EDITZZZ contrast */}
+      {/* Deep obsidian top-center pool for crisp SUHAIL EDITZZZ contrast */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[40%]"
@@ -43,30 +43,31 @@ export function HeroSection() {
         className="hero-gloss-sweep pointer-events-none absolute inset-0"
       />
 
-      {/* Top micro-strip inside hero */}
-      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 pt-2.5 sm:px-10 md:pt-4 lg:px-14">
+      {/* Top micro-strip inside hero: prominent ONE-LINE Views Achievement only (eyebrow removed) */}
+      <div className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-start px-4 pt-3 sm:px-10 md:pt-5 lg:px-14">
         <p
           data-build="wipe"
           data-build-priority="9"
-          data-build-label="EYEBROW"
-          className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.08em] text-[#6EE0EC] min-[390px]:text-[11px] sm:text-xs"
+          data-build-label="VIEWS"
+          className="inline-flex items-center gap-2 whitespace-nowrap font-display-cinema text-[12px] font-black uppercase tracking-[0.06em] text-[#6EE0EC] min-[390px]:text-[13px] sm:text-[14px] md:text-[15px]"
         >
-          {hero.eyebrow}
+          <Flame className="h-4 w-4 shrink-0 fill-[#0FC0D0]/25 text-[#0FC0D0]" />
+          <span>{hero.viewsBadge}</span>
         </p>
       </div>
 
       {/* Main layered poster stage: GIANT smoked obsidian-cyan glass "PORTFOLIO" behind centered Suhail */}
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between">
-        {/* Layer 30: Top-Left Editorial Block + Right Floating Glass Highlights */}
-        <div className="relative z-30 flex w-full flex-col justify-start px-4 pt-2 pb-3 sm:px-10 md:pointer-events-none md:flex-row md:items-start md:justify-between md:pt-5 lg:px-14">
+        {/* Layer 30: Left Editorial Block (Name + Role + Mobile CTAs + Desktop Top 5 Brands Card) & Right Slogan + Desktop CTAs */}
+        <div className="relative z-30 flex w-full flex-col justify-start px-4 pt-2 pb-3 sm:px-10 md:pointer-events-none md:flex-row md:items-start md:justify-between md:pt-4 lg:px-14">
           {/* Left editorial block — anchored in top-left */}
-          <div className="pointer-events-auto max-w-full md:max-w-[660px] lg:max-w-[780px]">
+          <div className="pointer-events-auto max-w-full md:max-w-[440px] lg:max-w-[480px]">
             <h1
               aria-label={hero.name}
               data-build="type"
               data-build-priority="10"
               data-build-label="TITLE"
-              className="font-display-cinema text-gloss-white flex flex-col text-[clamp(2.55rem,12.4vw,4.35rem)] font-black leading-[0.82] tracking-[-0.035em] drop-shadow-[0_14px_38px_rgba(0,0,0,0.72)] md:text-[clamp(3.3rem,5.4vw,5.45rem)]"
+              className="font-display-cinema text-gloss-white flex flex-col text-[clamp(2.55rem,12.4vw,4.35rem)] font-black leading-[0.82] tracking-[-0.035em] md:text-[clamp(3.2rem,5vw,5.15rem)]"
             >
               {hero.nameLines.map((line) => (
                 <span key={line} className="block whitespace-nowrap">
@@ -79,17 +80,17 @@ export function HeroSection() {
               data-build="wipe"
               data-build-priority="8"
               data-build-label="ROLE"
-              className="mt-2.5 text-[14px] font-bold tracking-[-0.02em] text-[#A6DCE3] sm:text-base md:mt-3.5 md:text-[18px]"
+              className="mt-2.5 text-[14px] font-bold tracking-[-0.02em] text-[#A6DCE3] sm:text-base md:mt-3 md:text-[17px]"
             >
               {hero.role}
             </p>
 
-            {/* CTA buttons */}
+            {/* MOBILE ONLY CTA buttons — preserved in existing mobile position */}
             <div
               data-build="pop"
               data-build-priority="7"
               data-build-label="ACTIONS"
-              className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3 md:mt-5"
+              className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3 md:hidden"
             >
               <a
                 href={hero.primaryCta.href}
@@ -107,34 +108,88 @@ export function HeroSection() {
                 <span>{hero.secondaryCta.label}</span>
               </a>
             </div>
+
+            {/* DESKTOP ONLY: Compact premium Top 5 Brands Card (bottom-left hero zone) */}
+            <div
+              data-build="pop"
+              data-build-priority="5"
+              data-build-label="BRANDS"
+              className="clip-card pointer-events-auto mt-10 hidden w-[262px] flex-col !bg-[#021A1E]/72 p-4 md:mt-12 md:flex lg:mt-16 lg:w-[288px] lg:p-5"
+            >
+              <p className="mb-3 border-b border-[#D6FAFD]/14 pb-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-[#6EE0EC]">
+                {hero.topBrandsHeading}
+              </p>
+              <ul className="flex flex-col gap-2">
+                {hero.topBrands.map((brand) => (
+                  <li
+                    key={brand.id}
+                    className="flex items-center gap-3"
+                  >
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#0FC0D0]/50 bg-[#011316]"
+                    >
+                      {brand.logoSrc ? (
+                        <img
+                          src={brand.logoSrc}
+                          alt={`${brand.name} logo`}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="font-display-cinema text-[9px] font-black tracking-[0.02em] text-[#F1FDFF]">
+                          {brand.initials}
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-[13px] font-bold tracking-[-0.01em] text-[#F1FDFF]">
+                      {brand.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Right floating Apple Liquid Glass highlights card (desktop) */}
+          {/* DESKTOP ONLY: Marketing Slogan + Two CTA Buttons (replaces Languages/Services/Tools cards) */}
           <div
             data-build="pop"
             data-build-priority="6"
-            data-build-label="INFO"
-            className="clip-card pointer-events-auto hidden w-[272px] flex-col divide-y divide-[#D6FAFD]/14 !bg-[#021A1E]/68 md:mt-2 md:flex lg:w-[304px]"
+            data-build-label="SLOGAN"
+            className="pointer-events-auto hidden max-w-[340px] flex-col items-end text-right md:mt-2 md:flex lg:max-w-[400px]"
           >
-            {hero.highlights.map((item) => (
-              <div key={item.label} className="flex items-center gap-4 px-5 py-4">
-                <span className="w-10 shrink-0 text-3xl font-bold leading-none tracking-[-0.04em] tabular-nums text-[#D6FAFD] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] lg:text-4xl">
-                  {item.value}
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[13px] font-bold tracking-[-0.02em] text-[#F1FDFF]">
-                    {item.label}
-                  </p>
-                  <p className="truncate text-[11px] font-bold tracking-[-0.01em] text-[#A6DCE3]/90">
-                    {item.sub}
-                  </p>
-                </div>
-              </div>
-            ))}
+            <p className="text-[20px] font-black leading-[1.2] tracking-[-0.02em] text-[#F1FDFF] lg:text-[24px]">
+              <span className="block">{hero.sloganLines[0]}</span>
+              <span className="block">{hero.sloganLines[1]}</span>
+              <span className="mt-2 block text-[#6EE0EC]">
+                {hero.sloganLines[2]}
+              </span>
+              <span className="block text-[#6EE0EC]">
+                {hero.sloganLines[3]}
+              </span>
+            </p>
+
+            {/* Desktop CTAs directly beneath slogan */}
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+              <a
+                href={hero.desktopPrimaryCta.href}
+                className="liquid-glass-btn group inline-flex items-center gap-2 border border-[#D6FAFD]/52 bg-gradient-to-b from-[#17CBD9] to-[#027782] px-5 py-2.5 text-[13px] font-bold tracking-[-0.01em] text-[#011316] shadow-[inset_0_1px_0_rgba(255,255,255,0.62),0_14px_36px_rgba(3,144,156,0.48)] hover:from-[#6EE0EC] hover:to-[#0FC0D0] lg:px-6 lg:py-3"
+              >
+                <span>{hero.desktopPrimaryCta.label}</span>
+                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+
+              <a
+                href={hero.secondaryCta.href}
+                className="liquid-glass-btn liquid-glass-pill inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-bold tracking-[-0.01em] text-[#F1FDFF] hover:border-[#6EE0EC]/55 hover:bg-white/16 lg:px-6 lg:py-3"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#0FC0D0]" />
+                <span>{hero.secondaryCta.label}</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Mobile lower stage groups PORTFOLIO + PORTRAIT below Layer 30 so SUHAIL.EDITZZZ never blocks PORTFOLIO; md:contents restores full-stage desktop layering */}
+        {/* Mobile lower stage groups PORTFOLIO + PORTRAIT below Layer 30 so SUHAIL EDITZZZ never blocks PORTFOLIO; md:contents restores full-stage desktop layering */}
         <div className="relative mt-auto w-full md:contents">
           {/* Layer 10: GIANT edge-to-edge wide bold "PORTFOLIO" behind portrait */}
           <div
@@ -151,9 +206,9 @@ export function HeroSection() {
             </span>
           </div>
 
-          {/* Layer 20: Big centered studio-graded petrol-cyan rim-lit portrait */}
+          {/* Layer 20: Centered portrait (no CSS raster filter pass, sharp rendering) */}
           <div className="pointer-events-none relative z-20 flex w-full items-end justify-center md:absolute md:inset-x-0 md:bottom-0 md:translate-x-[1%] lg:translate-x-[0%]">
-            {/* Primary studio backlight bloom behind hair & shoulders (matched to iOS lockscreen) */}
+            {/* Primary studio backlight bloom behind hair & shoulders */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-[42%] left-1/2 h-[88%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:h-[94%] md:w-[46%]"
@@ -162,7 +217,7 @@ export function HeroSection() {
                   "radial-gradient(ellipse 68% 72% at 58% 36%, rgba(16,188,202,0.52) 0%, rgba(3,130,137,0.42) 38%, rgba(1,74,81,0.22) 64%, rgba(2,22,23,0) 80%)",
               }}
             />
-            {/* Secondary asymmetric rim halo right behind right curls & lower-left arm/hip */}
+            {/* Secondary asymmetric rim halo */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-[54%] left-[44%] h-[58%] w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:w-[24%]"
@@ -176,18 +231,15 @@ export function HeroSection() {
               data-build="pop"
               data-build-priority="9"
               data-build-label="PORTRAIT"
-              className="relative z-20 flex aspect-[43/100] h-[43svh] max-h-[405px] min-h-[240px] w-auto items-start justify-center overflow-hidden min-[400px]:h-[45svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
-              style={{
-                maskImage: "linear-gradient(to bottom, black 64%, transparent 95%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 64%, transparent 95%)",
-              }}
+              className="relative z-20 flex aspect-[1/2] h-[44svh] max-h-[410px] min-h-[260px] w-auto items-end justify-center overflow-visible min-[400px]:h-[46svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
             >
               <img
                 src={hero.portraitSrc}
                 alt={hero.portraitAlt}
-                className="block h-[126%] w-auto max-w-none select-none object-contain object-top md:h-[126%]"
+                className="block h-full w-auto max-w-none select-none"
                 style={{
-                  filter: "contrast(1.04) saturate(1.06)",
+                  objectFit: "contain",
+                  objectPosition: "center bottom",
                 }}
                 draggable={false}
               />
@@ -196,10 +248,10 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Monumental bottom-right frosted ice-cyan glass studio wordmark ("EMERALD" scale + crisp edge margin) */}
+      {/* Monumental bottom-right frosted ice-cyan glass studio wordmark — razor-sharp, no top seam line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-30 w-full overflow-hidden pr-3 pb-2.5 select-none sm:pr-5 sm:pb-3 md:absolute md:inset-x-0 md:bottom-0 md:pr-6 md:pb-3.5 lg:pr-8 lg:pb-4"
+        className="pointer-events-none relative z-30 w-full pr-3 pb-2.5 select-none sm:pr-5 sm:pb-3 md:absolute md:inset-x-0 md:bottom-0 md:pr-6 md:pb-3.5 lg:pr-8 lg:pb-4"
       >
         <div className="flex w-full flex-col items-end text-right">
           {hero.studioLines.map((line) => (
@@ -208,7 +260,7 @@ export function HeroSection() {
               data-build="wipe"
               data-build-priority="6"
               data-build-label="STUDIO"
-              className="font-display-cinema text-emerald-glass block whitespace-nowrap text-right text-[clamp(2.3rem,11.6vw,4.5rem)] font-black leading-[0.8] tracking-[-0.04em] md:text-[clamp(4.4rem,9.6vw,9.3rem)]"
+              className="font-display-cinema text-emerald-glass block whitespace-nowrap pt-[0.04em] text-right text-[clamp(2.3rem,11.6vw,4.5rem)] font-black leading-[0.84] tracking-[-0.04em] md:text-[clamp(4.4rem,9.6vw,9.3rem)]"
             >
               {line}
             </span>
@@ -216,13 +268,13 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Full-viewport seamless bottom stage vignette (spans entire screen width >1440px) */}
+      {/* Smooth seamless bottom stage vignette (multi-stop ease so zero horizontal edge line) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-28 md:h-40"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-36 md:h-52"
         style={{
           background:
-            "linear-gradient(180deg, rgba(1,22,26,0) 0%, rgba(1,22,26,0.68) 60%, rgba(1,19,22,0.96) 100%)",
+            "linear-gradient(180deg, rgba(1,22,26,0) 0%, rgba(1,22,26,0.18) 38%, rgba(1,20,24,0.58) 72%, rgba(1,19,22,0.94) 100%)",
         }}
       />
     </section>

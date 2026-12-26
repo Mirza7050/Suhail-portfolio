@@ -75,7 +75,7 @@ function ClipCard({
       className="clip-card group flex flex-col overflow-hidden"
     >
       {/* Clip header bar */}
-      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
+      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em] md:py-2">
         <div className="flex items-center gap-2 text-[#F1FDFF]/85">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -89,10 +89,12 @@ function ClipCard({
         <span className="text-[#5C9BA3]">{item.timecode}</span>
       </div>
 
-      {/* Inline one-tap media viewport (stays inside card, never forces fullscreen) */}
+      {/* Inline one-tap media viewport (compact height on laptop/desktop so full card fits viewport; mobile unchanged) */}
       <div
         className={`relative flex w-full items-center justify-center overflow-hidden bg-[#011215]/90 ${
-          item.aspect === "9:16" ? "aspect-[4/5]" : "aspect-[16/9]"
+          item.aspect === "9:16"
+            ? "aspect-[4/5] md:aspect-auto md:h-[360px] lg:h-[390px]"
+            : "aspect-[16/9] md:aspect-auto md:h-[210px] lg:h-[225px]"
         }`}
       >
         {/* Ambient blurred poster glow filling 9:16 side space */}
@@ -246,7 +248,7 @@ function ClipCard({
       </div>
 
       {/* Title only (Client and Role removed) */}
-      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4">
+      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4 md:p-3">
         <div className="text-sm font-bold leading-snug text-[#F1FDFF]">
           <PlaceholderText text={item.title} />
         </div>

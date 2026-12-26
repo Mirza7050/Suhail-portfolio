@@ -75,7 +75,7 @@ function VaultClipCard({
   return (
     <article className="clip-card group flex flex-col overflow-hidden">
       {/* Clip header strip */}
-      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em]">
+      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em] md:py-2">
         <div className="flex items-center gap-2 text-[#F1FDFF]/85">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -87,9 +87,9 @@ function VaultClipCard({
         <span className="truncate text-[#6EE0EC]/80">{categoryTitle}</span>
       </div>
 
-      {/* Full-bleed 9:16 inline one-tap player (no modal/fullscreen takeover) */}
+      {/* Inline one-tap 9:16 player (compact height on laptop/desktop so full card fits viewport; mobile unchanged) */}
       <div
-        className="relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden bg-[#011215]/90"
+        className="relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden bg-[#011215]/90 md:aspect-auto md:h-[360px] lg:h-[390px]"
         style={{
           background:
             "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
@@ -219,7 +219,7 @@ function VaultClipCard({
       </div>
 
       {/* Title only (Client removed) */}
-      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4">
+      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4 md:p-3">
         <div className="text-sm font-bold leading-snug text-[#F1FDFF]">
           <PlaceholderText text={clip.title} />
         </div>
@@ -380,7 +380,7 @@ export function MoreShortsVault() {
               {categories.length} CATEGORIES
             </span>
             <Link
-              href="/#short-videos"
+              href="/#contact"
               className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F1FDFF] transition-all hover:border-[#6EE0EC]/55 sm:px-4 sm:text-[11px]"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#0FC0D0]" />

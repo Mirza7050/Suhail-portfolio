@@ -1,5 +1,27 @@
-import { Scissors } from "lucide-react";
+import {
+  Briefcase,
+  Camera,
+  Clapperboard,
+  Compass,
+  Film,
+  MonitorPlay,
+  Scissors,
+  Sparkles,
+  Target,
+} from "lucide-react";
 import { SITE_CONTENT } from "@/lib/content";
+
+const SERVICE_ICONS: Record<string, typeof Scissors> = {
+  "service-1": Scissors,
+  "service-2": Briefcase,
+  "service-3": Sparkles,
+  "service-4": Target,
+  "service-5": Compass,
+  "service-6": Clapperboard,
+  "service-7": Camera,
+  "service-8": MonitorPlay,
+  "service-9": Film,
+};
 
 export function ServicesTestimonialsSection() {
   const { services } = SITE_CONTENT;
@@ -28,28 +50,31 @@ export function ServicesTestimonialsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-          {services.items.map((service) => (
-            <article
-              key={service.id}
-              data-build="pop"
-              data-build-label={service.trackCode}
-              className="clip-card flex flex-col overflow-hidden"
-            >
-              <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-5 py-3">
-                <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#0FC0D0]">
-                  {service.trackCode}
-                </span>
-                <Scissors className="h-4 w-4 text-[#6EE0EC]/80" />
-              </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {services.items.map((service) => {
+            const Icon = SERVICE_ICONS[service.id] ?? Scissors;
+            return (
+              <article
+                key={service.id}
+                data-build="pop"
+                data-build-label={service.trackCode}
+                className="clip-card flex h-full flex-col overflow-hidden"
+              >
+                <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-5 py-3">
+                  <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#0FC0D0]">
+                    {service.trackCode}
+                  </span>
+                  <Icon className="h-4 w-4 text-[#6EE0EC]/85" />
+                </div>
 
-              <div className="flex flex-1 items-center p-7 sm:p-9">
-                <h3 className="font-display-cinema text-xl font-black leading-[1.08] text-[#F1FDFF] sm:text-2xl">
-                  {service.title}
-                </h3>
-              </div>
-            </article>
-          ))}
+                <div className="flex flex-1 items-center p-7 sm:p-8 lg:p-9">
+                  <h3 className="font-display-cinema text-lg font-black leading-[1.12] text-[#F1FDFF] sm:text-xl lg:text-[22px]">
+                    {service.title}
+                  </h3>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

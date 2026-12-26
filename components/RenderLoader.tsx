@@ -10,8 +10,8 @@ interface RenderLoaderProps {
 }
 
 const EXIT_DURATION_MS = 620;
-const RING_RADIUS = 62;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const OUTLINE_RADIUS = 47;
+const OUTLINE_CIRCUMFERENCE = 2 * Math.PI * OUTLINE_RADIUS;
 
 export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
   const [progress, setProgress] = useState(reducedMotion ? 100 : 0);
@@ -82,12 +82,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
     return () => cancelAnimationFrame(rafId);
   }, [beginExit, onComplete, reducedMotion]);
 
-  const ringOffset = RING_CIRCUMFERENCE * (1 - progress / 100);
-
-  const handleSkip = () => {
-    setProgress(100);
-    beginExit();
-  };
+  const outlineOffset = OUTLINE_CIRCUMFERENCE * (1 - progress / 100);
 
   return (
     <div
@@ -114,79 +109,42 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
         />
       </div>
 
-      {/* Centered Logo inside Loading Circle */}
+      {/* Centered Logo with simple tight cyan-blue progress outline only */}
       <div className="relative z-20 flex flex-col items-center text-center">
-        <div className="relative flex h-[144px] w-[144px] items-center justify-center sm:h-[164px] sm:w-[164px]">
-          {/* Soft ambient halo behind circle */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-2 rounded-full blur-xl transition-opacity duration-300 ${
-              exiting ? "opacity-0" : "opacity-100"
-            }`}
-            style={{
-              background:
-                "radial-gradient(circle, rgba(15, 192, 208, 0.34) 0%, rgba(2, 110, 120, 0.1) 60%, transparent 80%)",
-            }}
-          />
-
-          {/* Progress Ring */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 140 140"
-            className={`absolute inset-0 h-full w-full -rotate-90 transition-opacity duration-300 ${
-              exiting ? "opacity-0" : "opacity-100"
-            }`}
-          >
-            <circle
-              cx="70"
-              cy="70"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="rgba(214, 250, 253, 0.12)"
-              strokeWidth="2.5"
+        <div
+          ref={logoRef}
+          className="relative z-20 flex h-[96px] w-[96px] items-center justify-center will-change-transform sm:h-[108px] sm:w-[108px]"
+          style={{
+            transform: exiting && flyTransform ? flyTransform : undefined,
+            transition: exiting
+              ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease"
+              : undefined,
+            opacity: exiting && !flyTransform ? 0 : 1,
+          }}
+        >
+          <div className={`relative flex h-full w-full items-center justify-center ${exiting ? "" : "logo-pulse"}`}>
+            <BrandLogo
+              className="h-[88px] w-[88px] sm:h-[100px] sm:w-[100px]"
+              showOutline={false}
+              hoverScale={false}
             />
-            <circle
-              cx="70"
-              cy="70"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="url(#loader-ring-gradient)"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={ringOffset}
-              style={{
-                filter: "drop-shadow(0 0 10px rgba(15, 192, 208, 0.72))",
-              }}
-            />
-            <defs>
-              <linearGradient id="loader-ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#026E78" />
-                <stop offset="55%" stopColor="#0FC0D0" />
-                <stop offset="100%" stopColor="#D6FAFD" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          {/* Flying BrandLogo */}
-          <div
-            ref={logoRef}
-            className="relative z-20 flex items-center justify-center will-change-transform"
-            style={{
-              transform: exiting && flyTransform ? flyTransform : undefined,
-              transition: exiting
-                ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease"
-                : undefined,
-              opacity: exiting && !flyTransform ? 0 : 1,
-            }}
-          >
-            <div className={exiting ? "" : "logo-pulse"}>
-              <BrandLogo
-                className="h-[82px] w-[82px] sm:h-[94px] sm:w-[94px]"
-                borderWidth={3}
-                hoverScale={false}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r={OUTLINE_RADIUS}
+                fill="none"
+                stroke="#0FC0D0"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={OUTLINE_CIRCUMFERENCE}
+                strokeDashoffset={outlineOffset}
               />
-            </div>
+            </svg>
           </div>
         </div>
 
@@ -204,17 +162,6 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
           </p>
         </div>
       </div>
-
-      {/* Subtle Skip action */}
-      <button
-        type="button"
-        onClick={handleSkip}
-        className={`liquid-glass-pill fixed bottom-7 z-20 cursor-pointer rounded-full px-4 py-1.5 text-[11px] font-bold tracking-[0.02em] text-[#A6DCE3] transition-all duration-300 hover:border-[#0FC0D0]/60 hover:text-[#F1FDFF] ${
-          exiting ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
-      >
-        {SITE_CONTENT.loader.skipLabel}
-      </button>
     </div>
   );
 }

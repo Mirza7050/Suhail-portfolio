@@ -339,7 +339,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("pointermove", handleGlassPointerMove, { passive: true });
 
-    // Always start at top on page reload (never restore mid-page scroll)
+    // Always start at top on fresh load/reload — preserve hash navigation (e.g. /#contact from Shorts Vault)
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
@@ -350,36 +350,20 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
       window.scrollTo(0, 0);
     }
 
-    // Buttery inertia wheel & anchor scrolling driven inside the single rAF loop (desktop mouse wheel only; touch stays native)
-    let smoothCurrent = window.scrollY;
-    let smoothTarget = window.scrollY;
-    let smoothActive = false;
-
-    const getMaxScroll = () =>
-      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-
-    const handleWheel = (e: WheelEvent) => {
-      if (engineStateRef.current.reducedMotion) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (document.body.style.overflow === "hidden") return; // Respect open modals
-      if (e.deltaY === 0) return;
-
-      e.preventDefault();
-      if (!smoothActive) {
-        smoothCurrent = window.scrollY;
-        smoothTarget = window.scrollY;
-        smoothActive = true;
+    // Native smooth anchor scrolling + scroll-hover guard (keeps OS cursor rock-steady, fixes ArrowDown fighting rAF)
+    let scrollClearTimer: number | null = null;
+    const handleScrollActivity = () => {
+      document.documentElement.classList.add("is-scrolling");
+      if (scrollClearTimer !== null) {
+        window.clearTimeout(scrollClearTimer);
       }
-
-      // Normalize wheel delta across line/page/pixel modes
-      const multiplier =
-        e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? window.innerHeight : 1;
-      const delta = e.deltaY * multiplier;
-      smoothTarget = Math.min(getMaxScroll(), Math.max(0, smoothTarget + delta));
+      scrollClearTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove("is-scrolling");
+        scrollClearTimer = null;
+      }, 150);
     };
 
     const handleAnchorClick = (e: MouseEvent) => {
-      if (engineStateRef.current.reducedMotion) return;
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
       if (!anchor) return;
@@ -393,33 +377,24 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
         engineStateRef.current.touring = false;
         setTouring(false);
       }
-      smoothCurrent = window.scrollY;
       const headerOffset = href === "#top" ? 0 : 60;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const rawTop =
         href === "#top"
           ? 0
           : destEl.getBoundingClientRect().top + window.scrollY - headerOffset;
-      smoothTarget = Math.min(getMaxScroll(), Math.max(0, rawTop));
-      smoothActive = true;
+      const top = Math.min(maxScroll, Math.max(0, rawTop));
+
+      window.scrollTo({
+        top,
+        behavior: engineStateRef.current.reducedMotion ? "auto" : "smooth",
+      });
     };
 
-    // If user drags scrollbar or scrubs timeline, yield smoothly
-    const syncNativeScroll = () => {
-      if (!smoothActive) {
-        smoothCurrent = window.scrollY;
-        smoothTarget = window.scrollY;
-      } else if (Math.abs(window.scrollY - smoothCurrent) > 120) {
-        smoothActive = false;
-        smoothCurrent = window.scrollY;
-        smoothTarget = window.scrollY;
-      }
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false });
     document.addEventListener("click", handleAnchorClick);
-    window.addEventListener("scroll", syncNativeScroll, { passive: true });
+    window.addEventListener("scroll", handleScrollActivity, { passive: true });
 
-    // Single requestAnimationFrame loop driving everything
+    // Single requestAnimationFrame loop driving timeline + build cursors
     let rafId = 0;
     let lastTime = performance.now();
     let tourEndPause = 0;
@@ -433,22 +408,6 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
       lastTime = now;
 
       const state = engineStateRef.current;
-
-      // 0. Silky frame-rate-independent inertia scroll step (desktop wheel & anchor links)
-      if (smoothActive && !state.touring && !state.reducedMotion) {
-        const dtSec = dt / 1000;
-        const alpha = 1 - Math.exp(-9.5 * dtSec);
-        smoothCurrent += (smoothTarget - smoothCurrent) * alpha;
-        if (Math.abs(smoothTarget - smoothCurrent) < 0.6) {
-          smoothCurrent = smoothTarget;
-          smoothActive = false;
-        }
-        window.scrollTo(0, smoothCurrent);
-      } else if (state.touring) {
-        smoothActive = false;
-        smoothCurrent = window.scrollY;
-        smoothTarget = window.scrollY;
-      }
 
       // 1. Update scroll timecode & timeline scrubber (always live, zero React re-renders)
       const docHeight = document.documentElement.scrollHeight;
@@ -736,11 +695,45 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
       window.removeEventListener("touchstart", stopTourOnUserInput);
       window.removeEventListener("suhail:rescan", handleRescan);
       window.removeEventListener("pointermove", handleGlassPointerMove);
-      window.removeEventListener("wheel", handleWheel);
       document.removeEventListener("click", handleAnchorClick);
-      window.removeEventListener("scroll", syncNativeScroll);
+      window.removeEventListener("scroll", handleScrollActivity);
+      if (scrollClearTimer !== null) window.clearTimeout(scrollClearTimer);
+      document.documentElement.classList.remove("is-scrolling");
     };
   }, [hideSlotVisuals]);
+
+  // Reliably scroll to hash target (e.g. /#contact when returning from /more-shorts)
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash === "#top") return;
+    const navEntry = performance.getEntriesByType?.("navigation")?.[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (navEntry?.type === "reload") return;
+
+    const scrollToHash = () => {
+      const target = document.querySelector<HTMLElement>(hash);
+      if (!target) return;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const top = Math.min(
+        maxScroll,
+        Math.max(0, target.getBoundingClientRect().top + window.scrollY - 60)
+      );
+      window.scrollTo({ top, behavior: reducedMotion ? "auto" : "smooth" });
+    };
+
+    if (!loaderDone) {
+      setLoaderDone(true);
+      return;
+    }
+
+    const t1 = window.setTimeout(scrollToHash, 60);
+    const t2 = window.setTimeout(scrollToHash, 350);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [loaderDone, reducedMotion]);
 
   // If animations toggled off or reduced motion enabled, settle everything cleanly
   useEffect(() => {

@@ -95,7 +95,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:01:04:08",
     category: "UI Animations",
     aspect: "16:9",
-    title: "UI Animations — SaaS",
+    title: "LeadGo - SaaS",
     client: "Anand f/o Lead go CRM",
     role: "Sr. Video Editor",
     duration: "00:49",
@@ -107,7 +107,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:02:18:02",
     category: "SpeedRamp",
     aspect: "16:9",
-    title: "SpeedRamp — Real Estate Business",
+    title: "Loft - Real Estate",
     client: "Loft",
     role: "Sr. Video Editor",
     duration: "00:42",
@@ -119,7 +119,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:04:12:15",
     category: "Documentary",
     aspect: "16:9",
-    title: "Documentary — Content Creator",
+    title: "Robin - Content Creator",
     client: "Robin",
     role: "Sr. Video Editor",
     duration: "03:17",
@@ -131,7 +131,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:06:08:21",
     category: "Documentary",
     aspect: "16:9",
-    title: "Documentary — Adv. Influencer",
+    title: "Documentary - Adv. Influencer",
     client: "The Mohit Chauhan",
     role: "Sr. Video Editor",
     duration: "03:37",
@@ -143,7 +143,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:08:44:04",
     category: "AI Visual Story",
     aspect: "16:9",
-    title: "AI Visual Story — Content Creator",
+    title: "Hemang - Content Creator",
     client: "Hemang",
     role: "Sr. Video Editor",
     duration: "11:00",
@@ -155,7 +155,7 @@ const LONG_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:11:19:12",
     category: "Vlog",
     aspect: "16:9",
-    title: "Vlog — Vlogger",
+    title: "Harsh Kanchal - Vlogger",
     client: "Harsh Kanchal",
     role: "Sr. Video Editor",
     duration: "15:12",
@@ -404,11 +404,11 @@ const MORE_SHORTS_CATEGORIES: VaultCategory[] = [
 ];
 
 const EDITED_FOR_BRANDS: EditedForItem[] = [
-  { id: "airtel", initials: "AT", name: "Airtel" },
-  { id: "tide", initials: "TD", name: "Tide" },
-  { id: "mtv-hustle", initials: "MH", name: "MTV Hustle" },
-  { id: "bajaj", initials: "BJ", name: "Bajaj" },
-  { id: "kohler-india", initials: "KI", name: "Kohler India" },
+  { id: "airtel", initials: "AT", logoSrc: "/brands/airtel.jpg", name: "Airtel" },
+  { id: "tide", initials: "TD", logoSrc: "/brands/tide.jpg", name: "Tide" },
+  { id: "mtv-hustle", initials: "MH", logoSrc: "/brands/mtv-hustle.jpg", name: "MTV Hustle" },
+  { id: "bajaj", initials: "BJ", logoSrc: "/brands/bajaj.jpg", name: "Bajaj" },
+  { id: "kohler-india", initials: "KI", logoSrc: "/brands/kohler-india.jpg", name: "Kohler India" },
 ];
 
 const EDITED_FOR_CREATORS: EditedForItem[] = [
@@ -487,13 +487,24 @@ export const SITE_CONTENT = {
 
   hero: {
     eyebrow: "REELS • SHORTS • CORPORATE • CREATIVE",
+    viewsBadge: "300M+ VIEWS GENERATED",
     backdropWord: "PORTFOLIO",
     studioLines: ["KEYFRAME", "STUDIOZZZ"],
-    name: "SUHAIL.EDITZZZ",
-    nameLines: ["SUHAIL.", "EDITZZZ"],
+    name: "SUHAIL EDITZZZ",
+    nameLines: ["SUHAIL", "EDITZZZ"],
     role: "Sr. Video Editor | Content Strategist",
-    portraitSrc: "/suhail-hero-studio.png",
+    portraitSrc: "/suhail-hero-v2.png",
     portraitAlt: "Portrait of Sr. Video Editor Suhail",
+    sloganLines: [
+      "If you're looking for cheap,",
+      "I'm probably not your guy.",
+      "If you're looking for quality,",
+      "results and professionalism.",
+    ],
+    desktopPrimaryCta: {
+      label: "Let's Grow Together!",
+      href: "#long-videos",
+    },
     primaryCta: {
       label: "See my work",
       href: "#long-videos",
@@ -502,10 +513,12 @@ export const SITE_CONTENT = {
       label: "Contact",
       href: "#contact",
     },
+    topBrandsHeading: "TOP 5 BRANDS I'VE WORKED WITH",
+    topBrands: EDITED_FOR_BRANDS,
     highlights: [
       { value: "2", label: "Languages", sub: "English • Hindi" },
-      { value: "3", label: "Services", sub: "Reels • Corporate • Creative" },
-      { value: "4", label: "Editing Tools", sub: "Premiere • CapCut • VN • Filmora" },
+      { value: "9", label: "Services", sub: "Reels • Strategy • Production" },
+      { value: "4", label: "Editing Tools", sub: "Premiere • After Effects • DaVinci • Filmora" },
     ],
   },
 
@@ -579,7 +592,7 @@ export const SITE_CONTENT = {
     bioLabel: "BIO",
     bio: "Crafting high-impact edits that grab attention and drive engagement. I specialize in reels, shorts, and vertical content that tell stories fast and powerfully — but I also work across all video formats, from corporate to creative. Let’s turn your raw footage into scroll-stopping content.",
     softwareLabel: "EDITING TOOLS",
-    software: ["Adobe Premiere Pro", "CapCut", "VN", "Filmora"],
+    software: ["Adobe Premiere Pro", "Adobe After Effects", "DaVinci", "Filmora"],
   },
 
   services: {
@@ -600,6 +613,36 @@ export const SITE_CONTENT = {
         id: "service-3",
         trackCode: "V3",
         title: "Creative edits",
+      },
+      {
+        id: "service-4",
+        trackCode: "V4",
+        title: "Content Strategy",
+      },
+      {
+        id: "service-5",
+        trackCode: "V5",
+        title: "Creative Direction",
+      },
+      {
+        id: "service-6",
+        trackCode: "V6",
+        title: "Visual Storytelling",
+      },
+      {
+        id: "service-7",
+        trackCode: "V7",
+        title: "Shoot Guidance & Consultation",
+      },
+      {
+        id: "service-8",
+        trackCode: "V8",
+        title: "Remote Shoot Supervision",
+      },
+      {
+        id: "service-9",
+        trackCode: "V9",
+        title: "Content Production Direction",
       },
     ],
   },

@@ -7,6 +7,8 @@ interface BrandLogoProps {
   borderWidth?: number;
   /** Optional interactive hover scale (default true) */
   hoverScale?: boolean;
+  /** Show circular black outline + outer cyan ring (default true) */
+  showOutline?: boolean;
   /** Optional id for fly-to-navbar target measurement */
   id?: string;
   alt?: string;
@@ -14,25 +16,30 @@ interface BrandLogoProps {
 
 /**
  * Reusable circular brand logo using /public/logo-teal.png
- * with solid black outline + outer Teal Ocean cyan ring & glow.
+ * with solid black outline + outer cyan ring & glow when enabled.
  */
 export function BrandLogo({
   className = "h-10 w-10",
   borderWidth = 3,
   hoverScale = true,
+  showOutline = true,
   id,
   alt = "SUHAIL.EDITZZZ logo",
 }: BrandLogoProps) {
-  const style: CSSProperties = {
-    border: `${borderWidth}px solid #000`,
-    boxShadow: "0 0 0 2px #0FC0D0, 0 0 20px rgba(15,192,208,0.52)",
-  };
+  const style: CSSProperties | undefined = showOutline
+    ? {
+        border: `${borderWidth}px solid #000`,
+        boxShadow: "0 0 0 2px #0FC0D0, 0 0 20px rgba(15,192,208,0.52)",
+      }
+    : undefined;
 
   return (
     <span
       id={id}
       style={style}
-      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-[#021E22] ${
+      className={`inline-flex shrink-0 overflow-hidden rounded-full ${
+        showOutline ? "bg-[#021E22]" : "bg-transparent"
+      } ${
         hoverScale ? "transition-transform duration-200 ease-out hover:scale-[1.08]" : ""
       } ${className}`}
     >
