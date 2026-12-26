@@ -452,7 +452,7 @@ export function MoreShortsVault() {
           </div>
         </section>
 
-        {/* 13 Separate Category Sections */}
+        {/* 11 Separate Category Sections */}
         {categories.map((category, idx) => (
           <VaultCategorySection
             key={category.slug}

@@ -4,7 +4,7 @@ import { MoreShortsVault } from "@/components/MoreShortsVault";
 export const metadata: Metadata = {
   title: "Shorts Vault — SUHAIL.EDITZZZ",
   description:
-    "Categorized vertical short-form edits across 13 styles including Ads, Advocate, Aesthetic, AI Story, Documentary, Event, Finance, Motion Graphics, SpeedRamps, Talking Heads, UGCs, UI Animations, and Vlogs.",
+    "Categorized vertical short-form edits across 11 styles including Ads, Advocate, Aesthetic, AI Story, Event, Finance, Motion Graphics, SpeedRamps, Talking Heads, UGCs, and Vlogs.",
 };
 
 /**
