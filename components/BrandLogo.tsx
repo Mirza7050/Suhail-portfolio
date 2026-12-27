@@ -15,12 +15,11 @@ interface BrandLogoProps {
 }
 
 /**
- * Reusable circular brand logo using /public/logo-teal.png
- * with solid black outline + outer cyan ring & glow when enabled.
+ * Reusable circular brand logo using /public/logo-v2.png
+ * (the logo itself already has its bold cyan + black circular rings baked in).
  */
 export function BrandLogo({
   className = "h-10 w-10",
-  borderWidth = 3,
   hoverScale = true,
   showOutline = true,
   id,
@@ -28,8 +27,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const style: CSSProperties | undefined = showOutline
     ? {
-        border: `${borderWidth}px solid #000`,
-        boxShadow: "0 0 0 2px #0FC0D0, 0 0 20px rgba(15,192,208,0.52)",
+        boxShadow: "0 0 18px rgba(15,192,208,0.48)",
       }
     : undefined;
 
@@ -37,16 +35,14 @@ export function BrandLogo({
     <span
       id={id}
       style={style}
-      className={`inline-flex shrink-0 overflow-hidden rounded-full ${
-        showOutline ? "bg-[#021E22]" : "bg-transparent"
-      } ${
+      className={`inline-flex shrink-0 overflow-hidden rounded-full bg-transparent ${
         hoverScale ? "transition-transform duration-200 ease-out hover:scale-[1.08]" : ""
       } ${className}`}
     >
       <img
-        src="/logo-teal.png"
+        src="/logo-v2.png"
         alt={alt}
-        className="h-full w-full object-cover"
+        className="block h-full w-full object-cover"
         draggable={false}
       />
     </span>

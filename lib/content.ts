@@ -508,13 +508,17 @@ export const SITE_CONTENT = {
       label: "Let's Grow Together!",
       href: "#services",
     },
-    primaryCta: {
-      label: "See my work",
+    desktopSecondaryCta: {
+      label: "My Projects",
       href: "#long-videos",
     },
+    primaryCta: {
+      label: "Let's Grow Together!",
+      href: "#services",
+    },
     secondaryCta: {
-      label: "Contact",
-      href: "#contact",
+      label: "My Projects",
+      href: "#long-videos",
     },
     topBrandsHeading: "TOP 5 BRANDS I'VE WORKED WITH",
     topBrands: EDITED_FOR_BRANDS,

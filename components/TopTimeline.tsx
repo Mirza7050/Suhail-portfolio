@@ -43,17 +43,21 @@ export function TopTimeline({
           </span>
         </a>
 
-        {/* Navigation (Satoshi Regular — Emerald style) */}
-        <nav className="hidden items-center gap-1 md:flex lg:gap-2" aria-label="Primary navigation">
-          {SITE_CONTENT.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-[14px] font-bold tracking-[-0.02em] text-[#A6DCE3] transition-all hover:bg-[#D6FAFD]/14 hover:text-[#F1FDFF] lg:px-4 lg:text-[15px]"
-            >
-              {item.label}
-            </a>
-          ))}
+        {/* Floating Liquid-Glass Navigation Pill (exact Shorts Vault category bar style) */}
+        <nav className="hidden items-center md:flex" aria-label="Primary navigation">
+          <div className="liquid-glass-pill rounded-full px-2 py-1.5 lg:px-3 lg:py-1.5">
+            <div className="flex items-center gap-1 lg:gap-1.5">
+              {SITE_CONTENT.nav.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#A6DCE3] transition-all hover:bg-[#D6FAFD]/14 hover:text-[#F1FDFF] lg:px-3.5 lg:py-1.5 lg:text-[11px]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
         </nav>
 
         {/* Compact mobile contact jump */}

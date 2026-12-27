@@ -595,8 +595,8 @@ html.build-active [data-build="type"][data-build-state="revealing"]::after {
 html.build-active [data-build="pop"][data-build-state="revealing"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.build-active [data-build="wipe"][data-build-state="revealing"] {

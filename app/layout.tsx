@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   title: SITE_CONTENT.meta.title,
   description: SITE_CONTENT.meta.description,
   icons: {
-    icon: [{ url: "/icon-teal.png", type: "image/png" }],
-    shortcut: ["/icon-teal.png"],
-    apple: [{ url: "/icon-teal.png", type: "image/png" }],
+    icon: [{ url: "/icon-v2.png", type: "image/png" }],
+    shortcut: ["/icon-v2.png"],
+    apple: [{ url: "/icon-v2.png", type: "image/png" }],
   },
 };
 
@@ -57,7 +57,7 @@ export default function RootLayout({
             __html: `try{if('scrollRestoration'in history)history.scrollRestoration='manual';var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||!window.location.hash){if(n&&n.type==='reload'&&window.location.hash){history.replaceState(null,'',window.location.pathname+window.location.search);}window.scrollTo(0,0);}}catch(e){}`,
           }}
         />
-        <link rel="preload" as="image" href="/logo-teal.png" />
+        <link rel="preload" as="image" href="/logo-v2.png" />
         {/* Free official Fontshare CDN for Satoshi (400, 500, 700) + Panchang (700, 800) */}
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link

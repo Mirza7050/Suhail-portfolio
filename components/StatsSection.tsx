@@ -7,7 +7,11 @@ export function StatsSection() {
   return (
     <section
       aria-label="Statistics"
-      className="relative border-y border-[#D6FAFD]/14 bg-[#D6FAFD]/[0.015] py-16 sm:py-24"
+      className="relative border-b border-[#D6FAFD]/14 py-16 sm:py-24"
+      style={{
+        background:
+          "linear-gradient(180deg, rgba(214,250,253,0) 0%, rgba(214,250,253,0.015) 30%, rgba(214,250,253,0.015) 100%)",
+      }}
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
         {/* Section header strip */}
