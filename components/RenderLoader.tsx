@@ -155,7 +155,7 @@ export function RenderLoader({ onComplete, reducedMotion }: RenderLoaderProps) {
           }`}
         >
           <p className="font-display-cinema text-gloss-white text-xl font-black tracking-[-0.02em] sm:text-2xl">
-            {SITE_CONTENT.meta.brand}
+            SUHAILEDITZZZ
           </p>
           <p className="text-xs font-bold tracking-[0.04em] tabular-nums text-[#6EE0EC]/85 sm:text-[13px]">
             {progress}%
