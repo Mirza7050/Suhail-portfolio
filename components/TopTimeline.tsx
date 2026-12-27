@@ -39,7 +39,7 @@ export function TopTimeline({
             borderWidth={3}
           />
           <span className="font-display-cinema truncate text-[11px] font-black leading-none tracking-[-0.01em] text-[#F1FDFF] min-[390px]:text-[13px] sm:text-base lg:text-lg">
-            SUHAILEDITZZZ
+            SUHAIL EDITZZZ
           </span>
         </a>
 

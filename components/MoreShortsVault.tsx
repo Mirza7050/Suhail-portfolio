@@ -371,7 +371,7 @@ export function MoreShortsVault() {
               borderWidth={3}
             />
             <span className="font-display-cinema truncate text-[12px] font-black leading-none tracking-[-0.01em] text-[#F1FDFF] sm:text-base lg:text-lg">
-              SUHAILEDITZZZ
+              SUHAIL EDITZZZ
             </span>
           </Link>
 
