@@ -184,22 +184,22 @@ export function HeroSection() {
 
           {/* Layer 20: Centered portrait (no CSS raster filter pass, sharp rendering) */}
           <div className="pointer-events-none relative z-20 flex w-full items-end justify-center md:absolute md:inset-x-0 md:bottom-0 md:translate-x-[1%] lg:translate-x-[0%]">
-            {/* Primary studio backlight bloom behind hair & shoulders */}
+            {/* Primary studio backlight bloom behind hair & shoulders — pure soft radial gradient, zero clipped edge or circle halo */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[42%] left-1/2 h-[88%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:h-[94%] md:w-[46%]"
+              className="pointer-events-none absolute top-[36%] left-1/2 h-[78%] w-[108%] -translate-x-1/2 -translate-y-1/2 md:h-[88%] md:w-[56%]"
               style={{
                 background:
-                  "radial-gradient(ellipse 68% 72% at 58% 36%, rgba(16,188,202,0.52) 0%, rgba(3,130,137,0.42) 38%, rgba(1,74,81,0.22) 64%, rgba(2,22,23,0) 80%)",
+                  "radial-gradient(ellipse 48% 48% at 54% 44%, rgba(16,188,202,0.44) 0%, rgba(3,130,137,0.24) 36%, rgba(1,74,81,0.08) 58%, transparent 72%)",
               }}
             />
-            {/* Secondary asymmetric rim halo */}
+            {/* Secondary asymmetric rim halo — pure soft radial gradient fading to 0 well above bottom edge */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-[54%] left-[44%] h-[58%] w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl md:w-[24%]"
+              className="pointer-events-none absolute top-[44%] left-[44%] h-[56%] w-[64%] -translate-x-1/2 -translate-y-1/2 md:w-[34%]"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(110,224,236,0.24) 0%, rgba(3,133,144,0.24) 44%, transparent 74%)",
+                  "radial-gradient(circle, rgba(110,224,236,0.2) 0%, rgba(3,133,144,0.12) 38%, transparent 68%)",
               }}
             />
 
@@ -208,6 +208,12 @@ export function HeroSection() {
               data-build-priority="10"
               data-build-label="PORTRAIT"
               className="relative z-20 flex aspect-[42/100] h-[56svh] max-h-[500px] min-h-0 w-auto items-start justify-center overflow-hidden min-[400px]:h-[57svh] md:h-[calc(100svh-84px)] md:max-h-[820px]"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%)",
+              }}
             >
               <img
                 src={hero.portraitSrc}
@@ -277,15 +283,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Gentle bottom fade into continuous .liquid-bg — zero dark cut line into At a Glance */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-28 md:h-36"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(1,22,26,0) 0%, rgba(1,22,26,0.08) 55%, rgba(1,22,26,0) 100%)",
-        }}
-      />
-    </section>
+      </section>
   );
 }

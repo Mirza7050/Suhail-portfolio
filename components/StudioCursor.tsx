@@ -113,34 +113,34 @@ export function StudioCursor() {
 
     const render = (now: number) => {
       rafId = 0;
-      const dt = Math.min(40, Math.max(4, now - lastTime));
+      const dt = Math.min(34, Math.max(4, now - lastTime));
       lastTime = now;
       const k = dt / 16.67;
 
       // Velocity from spring delta
       const dx = targetX - ringX;
       const dy = targetY - ringY;
-      const speed = Math.min(90, Math.hypot(dx, dy));
+      const speed = Math.min(100, Math.hypot(dx, dy));
 
-      // Smooth damped spring interpolation
-      const ringEase = 1 - Math.pow(0.8, k);
-      const auraEase = 1 - Math.pow(0.89, k);
-      const tiltEase = 1 - Math.pow(0.76, k);
+      // Snappy, ultra-responsive damped spring (zero sluggish lag)
+      const ringEase = 1 - Math.pow(0.56, k);
+      const auraEase = 1 - Math.pow(0.68, k);
+      const tiltEase = 1 - Math.pow(0.52, k);
 
       ringX += dx * ringEase;
       ringY += dy * ringEase;
       auraX += (targetX - auraX) * auraEase;
       auraY += (targetY - auraY) * auraEase;
 
-      // 3D banking tilt driven by cursor velocity
-      const targetTiltX = Math.max(-28, Math.min(28, -dy * 0.9));
-      const targetTiltY = Math.max(-28, Math.min(28, dx * 0.9));
+      // Crisp subtle 3D banking tilt
+      const targetTiltX = Math.max(-24, Math.min(24, -dy * 0.72));
+      const targetTiltY = Math.max(-24, Math.min(24, dx * 0.72));
       tiltX += (targetTiltX - tiltX) * tiltEase;
       tiltY += (targetTiltY - tiltY) * tiltEase;
 
-      // Subtle continuous gyroscopic aperture rotation (speeds up on hover/motion)
-      const spinSpeed = mode === "play" ? 1.8 : mode === "interactive" ? 1.15 : 0.42;
-      spinAngle = (spinAngle + (spinSpeed + speed * 0.06) * k) % 360;
+      // Smooth gyroscopic aperture rotation
+      const spinSpeed = mode === "play" ? 2.2 : mode === "interactive" ? 1.4 : 0.6;
+      spinAngle = (spinAngle + (spinSpeed + speed * 0.08) * k) % 360;
 
       // Mode-based target scales
       const desiredRingScale = pressed
@@ -151,10 +151,10 @@ export function StudioCursor() {
             ? 1.48
             : mode === "interactive"
               ? 1.32
-              : 1 + Math.min(0.24, speed * 0.004);
+              : 1 + Math.min(0.18, speed * 0.0028);
 
       const desiredPrismScale = pressed
-        ? 0.78
+        ? 0.8
         : mode === "default"
           ? 1
           : 0.48;
@@ -162,30 +162,25 @@ export function StudioCursor() {
       ringScale += (desiredRingScale - ringScale) * ringEase;
       prismScale += (desiredPrismScale - prismScale) * ringEase;
 
-      // Directional velocity stretch for the floating 3D lens
-      const moveAngle = speed > 1.2 ? Math.atan2(dy, dx) * (180 / Math.PI) : 0;
-      const stretch = mode === "default" ? Math.min(0.22, speed * 0.0038) : 0;
+      // Pure GPU-composited transforms (no filter/backdrop-filter repaints)
+      aura.style.transform = `translate3d(${(auraX - 100).toFixed(1)}px, ${(auraY - 100).toFixed(1)}px, 0)`;
 
-      // Apply GPU-composited transforms only (zero layout thrash)
-      aura.style.transform = `translate3d(${(auraX - 110).toFixed(1)}px, ${(auraY - 110).toFixed(1)}px, 0)`;
-
-      ringWrap.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) perspective(420px) rotateX(${(tiltX * 0.85).toFixed(1)}deg) rotateY(${(tiltY * 0.85).toFixed(1)}deg) rotate(${moveAngle.toFixed(1)}deg) scale(${(ringScale + stretch).toFixed(3)}, ${(ringScale - stretch * 0.55).toFixed(3)}) rotate(${(-moveAngle).toFixed(1)}deg)`;
+      ringWrap.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
 
       ringArc.style.transform = `rotate(${spinAngle.toFixed(1)}deg)`;
 
-      prismWrap.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0)`;
-      prismBody.style.transform = `perspective(320px) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg) scale(${prismScale.toFixed(3)})`;
+      prismBody.style.transform = `perspective(280px) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg) scale(${prismScale.toFixed(3)})`;
 
-      // Click shockwave impulse
+      // Fast crisp click shockwave impulse
       let rippleRunning = false;
       if (rippleStart > 0) {
         const elapsed = now - rippleStart;
-        const dur = 460;
+        const dur = 360;
         if (elapsed < dur) {
           rippleRunning = true;
           const t = elapsed / dur;
           const eased = 1 - Math.pow(1 - t, 3);
-          const sc = 0.45 + eased * 1.95;
+          const sc = 0.45 + eased * 1.85;
           ripple.style.opacity = `${((1 - t) * 0.72).toFixed(3)}`;
           ripple.style.transform = `translate3d(${rippleX.toFixed(1)}px, ${rippleY.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
         } else {
@@ -194,8 +189,8 @@ export function StudioCursor() {
         }
       }
 
-      // Keep running smoothly while visible (continuous crisp gyro drift + zero snap on move)
-      if (visible || rippleRunning || speed > 0.25) {
+      // Keep running smoothly while moving/visible/rippling
+      if (visible || rippleRunning || speed > 0.2) {
         rafId = requestAnimationFrame(render);
       }
     };
@@ -206,12 +201,17 @@ export function StudioCursor() {
       targetX = e.clientX;
       targetY = e.clientY;
 
+      // Zero-latency direct hardware-like update for the pointer tip immediately inside pointermove
+      prismWrap.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+
       if (!active) {
         active = true;
         ringX = targetX;
         ringY = targetY;
         auraX = targetX;
         auraY = targetY;
+        aura.style.transform = `translate3d(${auraX - 100}px, ${auraY - 100}px, 0)`;
+        ringWrap.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
         html.classList.add("studio-cursor-active");
       }
 
