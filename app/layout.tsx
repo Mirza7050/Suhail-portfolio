@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Unbounded, Kaushan_Script } from "next/font/google";
 import { SITE_CONTENT } from "@/lib/content";
+import { StudioCursor } from "@/components/StudioCursor";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -67,6 +68,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased selection:bg-[#0FC0D0] selection:text-[#011316]">
         {children}
+        <StudioCursor />
       </body>
     </html>
   );

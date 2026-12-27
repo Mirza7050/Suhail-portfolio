@@ -7,28 +7,32 @@ export function HeroSection() {
   return (
     <section
       aria-label="Hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-[58px] sm:pt-[66px]"
+      className="relative flex h-[100svh] min-h-[100svh] w-full flex-col justify-between overflow-hidden pt-[58px] sm:pt-[66px] md:h-auto"
     >
-      {/* Layer 0: Deep Midnight Petrol-Cyan studio stage — smoothly masks out at bottom so zero color cut into Stats */}
+      {/* Layer 0: Soft petrol-cyan center glow — fades seamlessly to transparent into .liquid-bg (no dark corner cut or band) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 60% at 52% 48%, rgba(3,133,144,0.34) 0%, rgba(1,74,81,0.42) 44%, rgba(2,22,23,0.72) 100%)",
-          maskImage: "linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%)",
+            "radial-gradient(ellipse 74% 64% at 52% 46%, rgba(3,133,144,0.28) 0%, rgba(1,74,81,0.22) 48%, rgba(2,22,23,0) 100%)",
+          maskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.88) 34%, rgba(0,0,0,0.34) 68%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.88) 34%, rgba(0,0,0,0.34) 68%, transparent 100%)",
         }}
       />
-      {/* Asymmetric lockscreen studio lamp pools — smoothly fade out before bottom seam */}
+      {/* Asymmetric lockscreen studio lamp pools — ultra-soft continuous fade with zero horizontal band */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(38% 46% at 0% 24%, rgba(1,104,109,0.68) 0%, rgba(0,74,81,0.28) 46%, transparent 74%), radial-gradient(36% 44% at 100% 18%, rgba(3,130,137,0.62) 0%, rgba(1,74,81,0.26) 46%, transparent 74%), radial-gradient(40% 42% at 6% 74%, rgba(3,130,137,0.52) 0%, rgba(1,74,81,0.2) 50%, transparent 76%), radial-gradient(36% 38% at 96% 78%, rgba(3,130,137,0.46) 0%, transparent 72%)",
-          maskImage: "linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%)",
+            "radial-gradient(46% 52% at 0% 24%, rgba(1,104,109,0.44) 0%, rgba(0,74,81,0.16) 50%, transparent 78%), radial-gradient(46% 52% at 100% 18%, rgba(3,130,137,0.4) 0%, rgba(1,74,81,0.14) 50%, transparent 78%), radial-gradient(48% 46% at 8% 72%, rgba(3,130,137,0.28) 0%, transparent 74%), radial-gradient(44% 44% at 94% 74%, rgba(3,130,137,0.24) 0%, transparent 72%)",
+          maskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.82) 30%, rgba(0,0,0,0.28) 64%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.82) 30%, rgba(0,0,0,0.28) 64%, transparent 100%)",
         }}
       />
       {/* Deep obsidian top-center pool for crisp SUHAIL EDITZZZ contrast */}
@@ -41,13 +45,15 @@ export function HeroSection() {
         }}
       />
 
-      {/* Glossy diagonal studio sheen drifting softly — fades cleanly before bottom edge */}
+      {/* Glossy diagonal studio sheen drifting softly — fades seamlessly before bottom edge */}
       <div
         aria-hidden="true"
         className="hero-gloss-sweep pointer-events-none absolute inset-0"
         style={{
-          maskImage: "linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.85) 34%, rgba(0,0,0,0.3) 68%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.85) 34%, rgba(0,0,0,0.3) 68%, transparent 100%)",
         }}
       />
 
@@ -201,7 +207,7 @@ export function HeroSection() {
               data-build="wipe"
               data-build-priority="10"
               data-build-label="PORTRAIT"
-              className="relative z-20 flex aspect-[42/100] h-[54svh] max-h-[500px] min-h-[310px] w-auto items-start justify-center overflow-hidden min-[400px]:h-[56svh] md:h-[calc(100svh-84px)] md:max-h-[820px] md:min-h-0"
+              className="relative z-20 flex aspect-[42/100] h-[56svh] max-h-[500px] min-h-0 w-auto items-start justify-center overflow-hidden min-[400px]:h-[57svh] md:h-[calc(100svh-84px)] md:max-h-[820px]"
             >
               <img
                 src={hero.portraitSrc}
@@ -251,10 +257,10 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Monumental bottom-right frosted ice-cyan glass studio wordmark — razor-sharp, no top seam line */}
+      {/* Monumental bottom-right frosted ice-cyan glass studio wordmark — pinned bottom-right on BOTH mobile & desktop so always 100% visible */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-30 w-full pr-3 pb-2.5 select-none sm:pr-5 sm:pb-3 md:absolute md:inset-x-0 md:bottom-0 md:pr-6 md:pb-3.5 lg:pr-8 lg:pb-4"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 w-full pr-3 pb-2.5 select-none sm:pr-5 sm:pb-3 md:pr-6 md:pb-3.5 lg:pr-8 lg:pb-4"
       >
         <div className="flex w-full flex-col items-end text-right">
           {hero.studioLines.map((line) => (
