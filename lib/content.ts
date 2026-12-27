@@ -218,11 +218,11 @@ const SHORT_VIDEO_ITEMS: WorkItem[] = [
     timecode: "00:01:15:22",
     category: "Advocate",
     aspect: "9:16",
-    title: "Advocate Edit #02",
+    title: "Advocate Edit #01",
     client: "[CLIENT]",
     role: "Sr. Video Editor",
-    duration: "01:01",
-    video: r2VideoSource("short-videos/advocate/advocate-02"),
+    duration: "00:58",
+    video: r2VideoSource("short-videos/advocate/advocate-03"),
   },
   {
     id: "short-06",
@@ -242,13 +242,13 @@ function createR2VaultClips(
   slug: string,
   prefix: string,
   categoryLabel: string,
-  entries: readonly { duration: string; title?: string }[]
+  entries: readonly { duration: string; title?: string; fileId?: string }[]
 ): VaultClipItem[] {
   return entries.map((entry, idx) => {
     const num = String(idx + 1).padStart(2, "0");
-    const itemId = `${slug}-${num}`;
+    const itemId = entry.fileId ?? `${slug}-${num}`;
     return {
-      id: itemId,
+      id: `${slug}-${num}`,
       clipCode: `${prefix}_${num}`,
       title: entry.title ?? `${categoryLabel} #${num}`,
       client: "[CLIENT]",
@@ -283,8 +283,9 @@ const MORE_SHORTS_CATEGORIES: VaultCategory[] = [
     title: "Advocate",
     r2Folder: "short-videos/advocate",
     items: createR2VaultClips("advocate", "ADV", "Advocate Edit", [
-      { duration: "00:46", title: "Easy Divorce Final" },
-      { duration: "01:01" },
+      { duration: "00:58", fileId: "advocate-03" },
+      { duration: "00:46", title: "Easy Divorce Final", fileId: "advocate-01" },
+      { duration: "01:01", title: "Advocate Edit #02", fileId: "advocate-02" },
     ]),
   },
   {
@@ -380,6 +381,8 @@ const MORE_SHORTS_CATEGORIES: VaultCategory[] = [
       { duration: "01:29" },
       { duration: "01:33" },
       { duration: "00:44" },
+      { duration: "00:36" },
+      { duration: "00:45" },
     ]),
   },
   {
