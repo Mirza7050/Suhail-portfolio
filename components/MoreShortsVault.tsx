@@ -74,8 +74,8 @@ function VaultClipCard({
 
   return (
     <article className="clip-card group flex flex-col overflow-hidden">
-      {/* Clip header strip */}
-      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3.5 py-2.5 font-mono text-[10px] tracking-[0.14em] md:py-2">
+      {/* Clip header strip (compact on mobile so full card fits comfortably) */}
+      <div className="flex items-center justify-between border-b border-[#D6FAFD]/12 bg-[#021E22]/75 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] md:px-3.5 md:py-2">
         <div className="flex items-center gap-2 text-[#F1FDFF]/85">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -87,14 +87,27 @@ function VaultClipCard({
         <span className="truncate text-[#6EE0EC]/80">{categoryTitle}</span>
       </div>
 
-      {/* Inline one-tap 9:16 player (compact height on laptop/desktop so full card fits viewport; mobile unchanged) */}
+      {/* Inline one-tap 9:16 player (matches BEST SHORT VIDEOS aspect-[4/5] height on mobile; desktop unchanged) */}
       <div
-        className="relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden bg-[#011215]/90 md:aspect-auto md:h-[360px] lg:h-[390px]"
+        className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden bg-[#011215]/90 md:aspect-auto md:h-[360px] lg:h-[390px]"
         style={{
           background:
             "radial-gradient(circle at 50% 40%, rgba(2, 110, 120, 0.34) 0%, rgba(2, 30, 34, 0.94) 74%)",
         }}
       >
+        {/* Ambient blurred poster fill behind centered 9:16 frame on mobile */}
+        {media.poster && !posterFailed && (
+          <img
+            src={media.poster}
+            alt=""
+            aria-hidden="true"
+            onError={() => setPosterFailed(true)}
+            className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-2xl saturate-150 md:hidden"
+            loading="lazy"
+          />
+        )}
+
+        <div className="relative z-10 flex h-full aspect-[9/16] flex-col items-center justify-center overflow-hidden shadow-[0_0_28px_rgba(0,0,0,0.55)] md:w-full md:aspect-auto md:shadow-none">
         {isPlaying && hasVideo ? (
           <>
             <button
@@ -216,10 +229,11 @@ function VaultClipCard({
             )}
           </button>
         )}
+        </div>
       </div>
 
-      {/* Title only (Client removed) */}
-      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 p-4 md:p-3">
+      {/* Title only (compact bottom base on mobile) */}
+      <div className="flex flex-1 items-center border-t border-[#D6FAFD]/12 px-3 py-2.5 md:p-3">
         <div className="text-sm font-bold leading-snug text-[#F1FDFF]">
           <PlaceholderText text={clip.title} />
         </div>

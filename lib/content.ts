@@ -450,13 +450,13 @@ const EDITED_FOR_GROUPS: EditedForGroup[] = [
   {
     id: "brands",
     code: "01",
-    label: "BRANDS",
+    label: "MY TOP 5 BRANDS",
     items: EDITED_FOR_BRANDS,
   },
   {
     id: "creators",
     code: "02",
-    label: "CREATORS",
+    label: "MY TOP 5 CREATORS",
     items: EDITED_FOR_CREATORS,
   },
 ];

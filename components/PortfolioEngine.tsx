@@ -518,6 +518,11 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
           return bestIdx;
         };
 
+        // Batch-read all active target rects BEFORE any DOM writes to eliminate forced synchronous layout thrashing
+        const activeRects: (DOMRect | null)[] = cursorsRef.current.map((c) =>
+          c.busy && c.target ? c.target.el.getBoundingClientRect() : null
+        );
+
         for (let slot = 0; slot < cursorsRef.current.length; slot++) {
           const cursor = cursorsRef.current[slot];
           const cursorEl = cursorElsRef.current[slot];
@@ -541,8 +546,9 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
               cursor.startY = cursor.y;
               cursor.idleTime = 0;
 
-              const rect = nextMeta.el.getBoundingClientRect();
-              const dist = Math.hypot(rect.left - cursor.x, rect.top - cursor.y);
+              const nextRect = nextMeta.el.getBoundingClientRect();
+              activeRects[slot] = nextRect;
+              const dist = Math.hypot(nextRect.left - cursor.x, nextRect.top - cursor.y);
               const isPhone = window.innerWidth < 768;
               cursor.duration = Math.min(isPhone ? 460 : 680, Math.max(280, dist * 0.85));
             }
@@ -560,7 +566,7 @@ export function PortfolioEngine({ children }: { children: React.ReactNode }) {
 
           activeCount++;
           const meta = cursor.target;
-          const rect = meta.el.getBoundingClientRect();
+          const rect = activeRects[slot] ?? meta.el.getBoundingClientRect();
           const pad = 4;
           const left = rect.left - pad;
           const top = rect.top - pad;

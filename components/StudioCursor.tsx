@@ -12,10 +12,8 @@ export function StudioCursor() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const auraRef = useRef<HTMLDivElement | null>(null);
   const ringWrapRef = useRef<HTMLDivElement | null>(null);
-  const ringArcRef = useRef<HTMLDivElement | null>(null);
   const badgeRef = useRef<HTMLSpanElement | null>(null);
   const prismWrapRef = useRef<HTMLDivElement | null>(null);
-  const prismBodyRef = useRef<HTMLDivElement | null>(null);
   const rippleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -27,41 +25,21 @@ export function StudioCursor() {
     const root = rootRef.current;
     const aura = auraRef.current;
     const ringWrap = ringWrapRef.current;
-    const ringArc = ringArcRef.current;
     const badge = badgeRef.current;
     const prismWrap = prismWrapRef.current;
-    const prismBody = prismBodyRef.current;
     const ripple = rippleRef.current;
-    if (!root || !aura || !ringWrap || !ringArc || !badge || !prismWrap || !prismBody || !ripple) {
+    if (!root || !aura || !ringWrap || !badge || !prismWrap || !ripple) {
       return;
     }
 
     const html = document.documentElement;
     let active = false;
     let visible = false;
-    let pressed = false;
     let mode: CursorMode = "default";
     let modeText = "";
+    let rippleRaf = 0;
 
-    // Raw pointer target & spring-interpolated states
-    let targetX = -200;
-    let targetY = -200;
-    let ringX = -200;
-    let ringY = -200;
-    let auraX = -200;
-    let auraY = -200;
-    let tiltX = 0;
-    let tiltY = 0;
-    let spinAngle = 0;
-    let ringScale = 1;
-    let prismScale = 1;
-    let rippleStart = 0;
-    let rippleX = 0;
-    let rippleY = 0;
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const applyModeClasses = (nextMode: CursorMode, nextText: string) => {
+    const applyMode = (nextMode: CursorMode, nextText: string) => {
       if (mode === nextMode && modeText === nextText) return;
       mode = nextMode;
       modeText = nextText;
@@ -71,13 +49,12 @@ export function StudioCursor() {
 
     const detectMode = (el: EventTarget | null) => {
       if (!(el instanceof Element)) {
-        applyModeClasses("default", "");
+        applyMode("default", "");
         return;
       }
 
-      const slider = el.closest('[role="slider"]');
-      if (slider) {
-        applyModeClasses("drag", "SCRUB");
+      if (el.closest('[role="slider"]')) {
+        applyMode("drag", "SCRUB");
         return;
       }
 
@@ -85,162 +62,81 @@ export function StudioCursor() {
       if (videoTarget) {
         const btnLabel = (videoTarget.getAttribute("aria-label") || "").toLowerCase();
         if (btnLabel.includes("play")) {
-          applyModeClasses("play", "PLAY");
+          applyMode("play", "PLAY");
           return;
         }
         if (btnLabel.includes("close")) {
-          applyModeClasses("interactive", "CLOSE");
+          applyMode("interactive", "");
           return;
         }
       }
 
-      const interactive = el.closest(INTERACTIVE_SELECTOR);
-      if (interactive) {
-        // Keep ring crystal-clear over buttons/links so label copy underneath stays 100% readable
-        applyModeClasses("interactive", "");
+      if (el.closest(INTERACTIVE_SELECTOR)) {
+        applyMode("interactive", "");
         return;
       }
 
-      applyModeClasses("default", "");
+      applyMode("default", "");
     };
 
-    const scheduleFrame = () => {
-      if (!rafId) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(render);
-      }
-    };
-
-    const render = (now: number) => {
-      rafId = 0;
-      const dt = Math.min(34, Math.max(4, now - lastTime));
-      lastTime = now;
-      const k = dt / 16.67;
-
-      // Velocity from spring delta
-      const dx = targetX - ringX;
-      const dy = targetY - ringY;
-      const speed = Math.min(100, Math.hypot(dx, dy));
-
-      // Snappy, ultra-responsive damped spring (zero sluggish lag)
-      const ringEase = 1 - Math.pow(0.56, k);
-      const auraEase = 1 - Math.pow(0.68, k);
-      const tiltEase = 1 - Math.pow(0.52, k);
-
-      ringX += dx * ringEase;
-      ringY += dy * ringEase;
-      auraX += (targetX - auraX) * auraEase;
-      auraY += (targetY - auraY) * auraEase;
-
-      // Crisp subtle 3D banking tilt
-      const targetTiltX = Math.max(-24, Math.min(24, -dy * 0.72));
-      const targetTiltY = Math.max(-24, Math.min(24, dx * 0.72));
-      tiltX += (targetTiltX - tiltX) * tiltEase;
-      tiltY += (targetTiltY - tiltY) * tiltEase;
-
-      // Smooth gyroscopic aperture rotation
-      const spinSpeed = mode === "play" ? 2.2 : mode === "interactive" ? 1.4 : 0.6;
-      spinAngle = (spinAngle + (spinSpeed + speed * 0.08) * k) % 360;
-
-      // Mode-based target scales
-      const desiredRingScale = pressed
-        ? 0.84
-        : mode === "play"
-          ? 1.72
-          : mode === "drag"
-            ? 1.48
-            : mode === "interactive"
-              ? 1.32
-              : 1 + Math.min(0.18, speed * 0.0028);
-
-      const desiredPrismScale = pressed
-        ? 0.8
-        : mode === "default"
-          ? 1
-          : 0.48;
-
-      ringScale += (desiredRingScale - ringScale) * ringEase;
-      prismScale += (desiredPrismScale - prismScale) * ringEase;
-
-      // Pure GPU-composited transforms (no filter/backdrop-filter repaints)
-      aura.style.transform = `translate3d(${(auraX - 100).toFixed(1)}px, ${(auraY - 100).toFixed(1)}px, 0)`;
-
-      ringWrap.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) scale(${ringScale.toFixed(3)})`;
-
-      ringArc.style.transform = `rotate(${spinAngle.toFixed(1)}deg)`;
-
-      prismBody.style.transform = `perspective(280px) rotateX(${tiltX.toFixed(1)}deg) rotateY(${tiltY.toFixed(1)}deg) scale(${prismScale.toFixed(3)})`;
-
-      // Fast crisp click shockwave impulse
-      let rippleRunning = false;
-      if (rippleStart > 0) {
-        const elapsed = now - rippleStart;
-        const dur = 360;
-        if (elapsed < dur) {
-          rippleRunning = true;
-          const t = elapsed / dur;
-          const eased = 1 - Math.pow(1 - t, 3);
-          const sc = 0.45 + eased * 1.85;
-          ripple.style.opacity = `${((1 - t) * 0.72).toFixed(3)}`;
-          ripple.style.transform = `translate3d(${rippleX.toFixed(1)}px, ${rippleY.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
-        } else {
-          rippleStart = 0;
-          ripple.style.opacity = "0";
-        }
-      }
-
-      // Keep running smoothly while moving/visible/rippling
-      if (visible || rippleRunning || speed > 0.2) {
-        rafId = requestAnimationFrame(render);
-      }
+    const positionAll = (x: number, y: number) => {
+      const tx = `translate3d(${x}px, ${y}px, 0)`;
+      prismWrap.style.transform = tx;
+      ringWrap.style.transform = tx;
+      aura.style.transform = `translate3d(${x - 100}px, ${y - 100}px, 0)`;
     };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
 
-      targetX = e.clientX;
-      targetY = e.clientY;
-
-      // Zero-latency direct hardware-like update for the pointer tip immediately inside pointermove
-      prismWrap.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+      // 1:1 hardware-instant direct positioning (zero rAF lag, zero spring drag)
+      positionAll(e.clientX, e.clientY);
 
       if (!active) {
         active = true;
-        ringX = targetX;
-        ringY = targetY;
-        auraX = targetX;
-        auraY = targetY;
-        aura.style.transform = `translate3d(${auraX - 100}px, ${auraY - 100}px, 0)`;
-        ringWrap.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
         html.classList.add("studio-cursor-active");
       }
-
       if (!visible) {
         visible = true;
         root.style.opacity = "1";
       }
 
       detectMode(e.target);
-      scheduleFrame();
     };
 
     const handlePointerDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      pressed = true;
-      rippleStart = performance.now();
-      rippleX = e.clientX;
-      rippleY = e.clientY;
-      scheduleFrame();
+      root.dataset.cursorPressed = "true";
+
+      if (rippleRaf) cancelAnimationFrame(rippleRaf);
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startTime = performance.now();
+      const dur = 300;
+
+      const tickRipple = (now: number) => {
+        const t = Math.min(1, (now - startTime) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        ripple.style.opacity = ((1 - t) * 0.7).toFixed(3);
+        ripple.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(${(0.45 + eased * 1.75).toFixed(3)})`;
+        if (t < 1) {
+          rippleRaf = requestAnimationFrame(tickRipple);
+        } else {
+          rippleRaf = 0;
+          ripple.style.opacity = "0";
+        }
+      };
+
+      rippleRaf = requestAnimationFrame(tickRipple);
     };
 
     const handlePointerUp = () => {
-      pressed = false;
-      scheduleFrame();
+      delete root.dataset.cursorPressed;
     };
 
     const handlePointerLeave = () => {
       visible = false;
-      pressed = false;
+      delete root.dataset.cursorPressed;
       root.style.opacity = "0";
     };
 
@@ -248,7 +144,6 @@ export function StudioCursor() {
       if (!active) return;
       visible = true;
       root.style.opacity = "1";
-      scheduleFrame();
     };
 
     const handleMediaChange = () => {
@@ -269,7 +164,7 @@ export function StudioCursor() {
     mqMotion.addEventListener("change", handleMediaChange);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      if (rippleRaf) cancelAnimationFrame(rippleRaf);
       html.classList.remove("studio-cursor-active");
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerdown", handlePointerDown);
@@ -286,9 +181,9 @@ export function StudioCursor() {
       ref={rootRef}
       aria-hidden="true"
       data-cursor-mode="default"
-      className="studio-cursor-layer pointer-events-none fixed inset-0 z-[9999] overflow-hidden opacity-0 transition-opacity duration-200"
+      className="studio-cursor-layer pointer-events-none fixed inset-0 z-[9999] overflow-hidden opacity-0 transition-opacity duration-150"
     >
-      {/* Layer 1: Volumetric petrol-cyan optical light halo */}
+      {/* Layer 1: Soft petrol-cyan optical halo */}
       <div
         ref={auraRef}
         className="studio-cursor-aura pointer-events-none fixed top-0 left-0 will-change-transform"
@@ -300,13 +195,13 @@ export function StudioCursor() {
         className="studio-cursor-ripple pointer-events-none fixed top-0 left-0 opacity-0 will-change-transform"
       />
 
-      {/* Layer 3: Floating 3D gyroscopic liquid-glass lens ring */}
+      {/* Layer 3: Zero-lag 3D gyroscopic liquid-glass lens ring (CSS GPU spin + CSS GPU morph) */}
       <div
         ref={ringWrapRef}
         className="studio-cursor-ring-wrap pointer-events-none fixed top-0 left-0 will-change-transform"
       >
         <div className="studio-cursor-ring">
-          <div ref={ringArcRef} className="studio-cursor-arc" />
+          <div className="studio-cursor-arc" />
           <div className="studio-cursor-specular" />
           <span ref={badgeRef} className="studio-cursor-badge" />
         </div>
@@ -317,7 +212,7 @@ export function StudioCursor() {
         ref={prismWrapRef}
         className="studio-cursor-prism-wrap pointer-events-none fixed top-0 left-0 will-change-transform"
       >
-        <div ref={prismBodyRef} className="studio-cursor-prism">
+        <div className="studio-cursor-prism">
           <svg
             viewBox="0 0 32 32"
             width="28"

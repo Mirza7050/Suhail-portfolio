@@ -4,8 +4,7 @@ function CreditGroupRow({ group }: { group: EditedForGroup }) {
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#6EE0EC]">
-          <span className="text-[#0FC0D0]">{group.code} //</span>
+        <div className="font-mono text-[12px] font-bold uppercase tracking-[0.18em] text-[#6EE0EC] sm:text-[13px]">
           <span>{group.label}</span>
         </div>
         <span className="font-mono text-[10px] tracking-[0.16em] text-[#5C9BA3]">
